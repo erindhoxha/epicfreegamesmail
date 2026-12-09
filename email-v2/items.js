@@ -20,7 +20,12 @@ const getActiveOffer = (game) => {
   return offers.find((o) => o.discountSetting?.discountPercentage === 0) || offers[0];
 };
 
-const fmt = (date) => format(new Date(date), "do 'of' MMMM, h a");
+// Epic's dates are UTC and the email labels them GMT, so format them in UTC whatever
+// time zone the machine is in (date-fns formats in local time).
+const fmt = (date) => {
+  const d = new Date(date);
+  return format(new Date(d.getTime() + d.getTimezoneOffset() * 60000), "do 'of' MMMM, h a");
+};
 
 const pickImage = (game) => {
   const byType = (type) => game.keyImages.find((img) => img.type === type)?.url;

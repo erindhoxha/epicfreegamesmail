@@ -17,23 +17,24 @@ const LIGHT = {
   ink: "#18181B",
   text: "#3F3F46",
   muted: "#71717A",
-  btnBg: "#3B5BDB", // site "Sign up" button
+  btnBg: "#2F6FE0",
   btnText: "#FFFFFF",
-  link: "#3B5BDB",
+  link: "#2F6FE0",
   tagBg: "#F4F4F5",
 };
 
+// Navy and blue, like the free games list page (free-games/page.js).
 const DARK = {
-  page: "#1A1A1C", // same grey as the website
-  card: "#1A1A1C",
-  border: "#2A2A2E",
-  ink: "#FAFAFA",
-  text: "#D4D4D8",
-  muted: "#A1A1AA",
-  btnBg: "#3B5BDB",
+  page: "#0E1424",
+  card: "#111A2E",
+  border: "#1F2A44",
+  ink: "#E6EAF0",
+  text: "#A9B4C4",
+  muted: "#8A97AD",
+  btnBg: "#2F6FE0",
   btnText: "#FFFFFF",
-  link: "#8DA2F5", // lighter blue so links stay readable on dark
-  tagBg: "#27272A",
+  link: "#6EA8FF", // lighter blue so links stay readable on dark
+  tagBg: "#17223A",
 };
 
 const C = LIGHT;

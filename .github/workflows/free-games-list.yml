@@ -1,0 +1,51 @@
+name: Update free games list
+
+# Adds the new week's free games from Epic's feed to free-games/data.json, rebuilds
+# free-games.html and the "Free on Epic right now" part of index.html, and commits them.
+# Only touches those three files; emails nobody.
+# Runs every day, not just Thursdays: over the holidays Epic gives away a new game each day,
+# and each one is a "Mystery Game" until it goes live, so it can only be saved on its own day.
+# It runs after Epic's switch-over (11:00 US Eastern = 15:00 or 16:00 UTC) and only commits
+# when a game was added, so most days change nothing.
+on:
+  schedule:
+    - cron: "37 16 * * *" # daily 16:37 UTC (odd minute: GitHub delays or drops :00/:30 runs)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free-games-list
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Update list and rebuild page
+        run: node free-games/build.js
+
+      - name: Commit if the list changed
+        run: |
+          # The page shows "Last updated", so only commit when a game was added.
+          if git diff --quiet -- free-games/data.json index.html; then
+            echo "No new games"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add free-games/data.json free-games.html index.html
+          git commit -m "Add this week's free games to the list"
+          git push

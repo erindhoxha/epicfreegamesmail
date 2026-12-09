@@ -1,0 +1,781 @@
+{
+  "source": "https://epicfreegamesmail.com",
+  "generated_at": "2026-12-09T19:36:28+00:00",
+  "count": 86,
+  "games": [
+    {
+      "title": "Mystery Game 1 - Holiday Sale 2026",
+      "url": "https://store.epicgames.com/en-US/p/[]",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-12-10T16:00:00+00:00",
+      "free_until": "2026-12-17T16:00:00+00:00"
+    },
+    {
+      "title": "Strange Antiquities",
+      "url": "https://store.epicgames.com/en-US/p/strange-antiquities-e37660",
+      "image": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+      "original_price": 17.99,
+      "currency": "USD",
+      "free_from": "2026-12-03T16:00:00+00:00",
+      "free_until": "2026-12-10T16:00:00+00:00"
+    },
+    {
+      "title": "Bread and Fred",
+      "url": "https://store.epicgames.com/en-US/p/bread-and-fred-1db362",
+      "image": "",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-11-26T16:00:00+00:00",
+      "free_until": "2026-12-03T16:00:00+00:00"
+    },
+    {
+      "title": "Firestone – Idle Clicker Online RPG",
+      "url": "https://store.epicgames.com/en-US/p/firestone-online-idle-rpg-bfd04b",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3063880/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-11-26T16:00:00+00:00",
+      "free_until": "2026-12-03T16:00:00+00:00"
+    },
+    {
+      "title": "Mark of the Deep",
+      "url": "https://store.epicgames.com/en-US/p/mark-of-the-deep-f7dc08",
+      "image": "",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-11-19T16:00:00+00:00",
+      "free_until": "2026-11-26T16:00:00+00:00"
+    },
+    {
+      "title": "Alien: Isolation",
+      "url": "https://store.epicgames.com/en-US/p/alien-isolation",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg",
+      "original_price": 39.99,
+      "currency": "USD",
+      "free_from": "2026-11-19T16:00:00+00:00",
+      "free_until": "2026-11-26T16:00:00+00:00"
+    },
+    {
+      "title": "Knightica",
+      "url": "https://store.epicgames.com/en-US/p/knightica-3be45c",
+      "image": "",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-11-12T16:00:00+00:00",
+      "free_until": "2026-11-19T16:00:00+00:00"
+    },
+    {
+      "title": "Idle Champions of the Forgotten Realms",
+      "url": "https://store.epicgames.com/en-US/p/idle-champions-of-the-forgotten-realms",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/627690/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-11-05T16:00:00+00:00",
+      "free_until": "2026-11-12T16:00:00+00:00"
+    },
+    {
+      "title": "Flotsam",
+      "url": "https://store.epicgames.com/en-US/p/flotsam-266287",
+      "image": "",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-11-05T16:00:00+00:00",
+      "free_until": "2026-11-12T16:00:00+00:00"
+    },
+    {
+      "title": "Sorry We're Closed",
+      "url": "https://store.epicgames.com/en-US/p/sorry-were-closed-724c86",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1796580/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-10-29T15:00:00+00:00",
+      "free_until": "2026-11-05T16:00:00+00:00"
+    },
+    {
+      "title": "Home - A Unique Horror Adventure",
+      "url": "https://store.epicgames.com/en-US/p/home-19212a",
+      "image": "",
+      "original_price": 4.99,
+      "currency": "USD",
+      "free_from": "2026-10-22T15:00:00+00:00",
+      "free_until": "2026-10-29T15:00:00+00:00"
+    },
+    {
+      "title": "Sker Ritual",
+      "url": "https://store.epicgames.com/en-US/p/sker-ritual-aac702",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1492070/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-10-22T15:00:00+00:00",
+      "free_until": "2026-10-29T15:00:00+00:00"
+    },
+    {
+      "title": "Agent A: A puzzle in disguise",
+      "url": "https://store.epicgames.com/en-US/p/agent-a-a-puzzle-in-disguise-42fe5f",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/801480/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-10-15T15:00:00+00:00",
+      "free_until": "2026-10-22T15:00:00+00:00"
+    },
+    {
+      "title": "Bad Cheese",
+      "url": "https://store.epicgames.com/en-US/p/bad-cheese-4256d9",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3094480/header.jpg",
+      "original_price": 12.99,
+      "currency": "USD",
+      "free_from": "2026-10-15T15:00:00+00:00",
+      "free_until": "2026-10-22T15:00:00+00:00"
+    },
+    {
+      "title": "TerraScape",
+      "url": "https://store.epicgames.com/en-US/p/terrascape-2b12b1",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290000/header.jpg",
+      "original_price": 16.99,
+      "currency": "USD",
+      "free_from": "2026-10-08T15:00:00+00:00",
+      "free_until": "2026-10-15T15:00:00+00:00"
+    },
+    {
+      "title": "Out of Sight",
+      "url": "https://store.epicgames.com/en-US/p/out-of-sight-b96ca8",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2526310/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-10-08T15:00:00+00:00",
+      "free_until": "2026-10-15T15:00:00+00:00"
+    },
+    {
+      "title": "BURIED STARS",
+      "url": "https://store.epicgames.com/en-US/p/buried-stars-d7c88c",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1025960/header.jpg",
+      "original_price": 39.99,
+      "currency": "USD",
+      "free_from": "2026-10-01T15:00:00+00:00",
+      "free_until": "2026-10-08T15:00:00+00:00"
+    },
+    {
+      "title": "System Shock 2: 25th Anniversary Remaster",
+      "url": "https://store.epicgames.com/en-US/p/system-shock-2-25th-anniversary-remaster-cb94d9",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/866570/header.jpg",
+      "original_price": 29.99,
+      "currency": "USD",
+      "free_from": "2026-10-01T15:00:00+00:00",
+      "free_until": "2026-10-08T15:00:00+00:00"
+    },
+    {
+      "title": "Astrea Six Sided Oracles",
+      "url": "https://store.epicgames.com/en-US/p/astrea-six-sided-oracles-33c949",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1755830/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-09-24T15:00:00+00:00",
+      "free_until": "2026-10-01T15:00:00+00:00"
+    },
+    {
+      "title": "Mechabellum",
+      "url": "https://store.epicgames.com/en-US/p/mechabellum-88a843",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/669330/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-09-24T15:00:00+00:00",
+      "free_until": "2026-10-01T15:00:00+00:00"
+    },
+    {
+      "title": "Shogun Showdown",
+      "url": "https://store.epicgames.com/en-US/p/shogun-showdown-61832d",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084000/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-09-17T15:00:00+00:00",
+      "free_until": "2026-09-24T15:00:00+00:00"
+    },
+    {
+      "title": "Mindcop",
+      "url": "https://store.epicgames.com/en-US/p/mindcop-78e6c1",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1517180/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-09-17T15:00:00+00:00",
+      "free_until": "2026-09-24T15:00:00+00:00"
+    },
+    {
+      "title": "Astral Ascent",
+      "url": "https://store.epicgames.com/en-US/p/astral-ascent-b33bc2",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1280930/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-09-10T15:00:00+00:00",
+      "free_until": "2026-09-17T15:00:00+00:00"
+    },
+    {
+      "title": "Luftrausers",
+      "url": "https://store.epicgames.com/en-US/p/luftrausers-51e5e9",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233150/header.jpg",
+      "original_price": 9.99,
+      "currency": "USD",
+      "free_from": "2026-09-10T15:00:00+00:00",
+      "free_until": "2026-09-17T15:00:00+00:00"
+    },
+    {
+      "title": "Alone With You",
+      "url": "https://store.epicgames.com/en-US/p/alone-with-you-028a15",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/564940/header.jpg",
+      "original_price": 9.99,
+      "currency": "USD",
+      "free_from": "2026-09-03T15:00:00+00:00",
+      "free_until": "2026-09-10T15:00:00+00:00"
+    },
+    {
+      "title": "Rival Stars Horse Racing : Desktop Edition",
+      "url": "https://store.epicgames.com/en-US/p/rival-stars-horse-racing-dd09de",
+      "image": "",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-08-27T15:00:00+00:00",
+      "free_until": "2026-09-03T15:00:00+00:00"
+    },
+    {
+      "title": "Breathedge",
+      "url": "https://store.epicgames.com/en-US/p/breathedge",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/738520/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-08-27T15:00:00+00:00",
+      "free_until": "2026-09-03T15:00:00+00:00"
+    },
+    {
+      "title": "Epic Mage Bundle",
+      "url": "https://store.epicgames.com/en-US/p/albion-online-7eb24d",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-08-20T15:00:00+00:00",
+      "free_until": "2026-08-27T15:00:00+00:00"
+    },
+    {
+      "title": "Cardpocalypse Standard Edition",
+      "url": "https://store.epicgames.com/en-US/p/cardpocalypse/home",
+      "image": "",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-08-20T15:00:00+00:00",
+      "free_until": "2026-08-27T15:00:00+00:00"
+    },
+    {
+      "title": "Caravan SandWitch",
+      "url": "https://store.epicgames.com/en-US/p/caravan-sandwitch-05ff58",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1582650/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-08-13T15:00:00+00:00",
+      "free_until": "2026-08-20T15:00:00+00:00"
+    },
+    {
+      "title": "We Were Here Together",
+      "url": "https://store.epicgames.com/en-US/p/we-were-here-together-6a6d66",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/865360/header.jpg",
+      "original_price": 12.99,
+      "currency": "USD",
+      "free_from": "2026-08-06T15:00:00+00:00",
+      "free_until": "2026-08-13T15:00:00+00:00"
+    },
+    {
+      "title": "Beacon Pines",
+      "url": "https://store.epicgames.com/en-US/p/beacon-pines-629fc3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1269640/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-08-06T15:00:00+00:00",
+      "free_until": "2026-08-13T15:00:00+00:00"
+    },
+    {
+      "title": "Sol Cesto",
+      "url": "https://store.epicgames.com/en-US/p/sol-cesto-e9b803",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2738490/header.jpg",
+      "original_price": 13.99,
+      "currency": "USD",
+      "free_from": "2026-07-30T15:00:00+00:00",
+      "free_until": "2026-08-06T15:00:00+00:00"
+    },
+    {
+      "title": "OTXO",
+      "url": "https://store.epicgames.com/en-US/p/otxo-396b8b",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1608640/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-07-30T15:00:00+00:00",
+      "free_until": "2026-08-06T15:00:00+00:00"
+    },
+    {
+      "title": "Foretales",
+      "url": "https://store.epicgames.com/en-US/p/foretales-d6c5bd",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1170080/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-07-23T15:00:00+00:00",
+      "free_until": "2026-07-30T15:00:00+00:00"
+    },
+    {
+      "title": "Luto",
+      "url": "https://store.epicgames.com/en-US/p/luto-0a4ab3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1729740/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-07-16T15:00:00+00:00",
+      "free_until": "2026-07-23T15:00:00+00:00"
+    },
+    {
+      "title": "Echo Generation: Midnight Edition",
+      "url": "https://store.epicgames.com/en-US/p/echo-generation-midnight-edition-069026",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1072300/header.jpg",
+      "original_price": 24.99,
+      "currency": "USD",
+      "free_from": "2026-07-16T15:00:00+00:00",
+      "free_until": "2026-07-23T15:00:00+00:00"
+    },
+    {
+      "title": "Tattoo Tycoon",
+      "url": "https://store.epicgames.com/en-US/p/tattoo-tycoon-b4352c",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375260/header.jpg",
+      "original_price": 29.99,
+      "currency": "USD",
+      "free_from": "2026-07-09T15:00:00+00:00",
+      "free_until": "2026-07-16T15:00:00+00:00"
+    },
+    {
+      "title": "Nova Lands",
+      "url": "https://store.epicgames.com/en-US/p/nova-lands-4d1788",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1501610/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-07-09T15:00:00+00:00",
+      "free_until": "2026-07-16T15:00:00+00:00"
+    },
+    {
+      "title": "I Have No Mouth, and I Must Scream",
+      "url": "https://store.epicgames.com/en-US/p/i-have-no-mouth-and-i-must-scream-95c5c2",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/245390/header.jpg",
+      "original_price": 9.99,
+      "currency": "USD",
+      "free_from": "2026-07-02T15:00:00+00:00",
+      "free_until": "2026-07-09T15:00:00+00:00"
+    },
+    {
+      "title": "River City Girls 2",
+      "url": "https://store.epicgames.com/en-US/p/river-city-girls-2-77af3a",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920480/header.jpg",
+      "original_price": 39.99,
+      "currency": "USD",
+      "free_from": "2026-07-02T15:00:00+00:00",
+      "free_until": "2026-07-09T15:00:00+00:00"
+    },
+    {
+      "title": "Voidwrought",
+      "url": "https://store.epicgames.com/en-US/p/voidwrought-ce8f4b",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2014550/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-06-25T15:00:00+00:00",
+      "free_until": "2026-07-02T15:00:00+00:00"
+    },
+    {
+      "title": "RollerCoaster Tycoon 3 Complete Edition",
+      "url": "https://store.epicgames.com/en-US/p/rollercoaster-tycoon-3-complete-edition/home",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1368820/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-06-25T15:00:00+00:00",
+      "free_until": "2026-07-02T15:00:00+00:00"
+    },
+    {
+      "title": "ROBOBEAT",
+      "url": "https://store.epicgames.com/en-US/p/robobeat-5f084b",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1456760/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-06-18T15:00:00+00:00",
+      "free_until": "2026-06-25T15:00:00+00:00"
+    },
+    {
+      "title": "Citizen Sleeper",
+      "url": "https://store.epicgames.com/en-US/p/citizen-sleeper-944858",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1578650/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-06-18T15:00:00+00:00",
+      "free_until": "2026-06-25T15:00:00+00:00"
+    },
+    {
+      "title": "Warhammer 40K Speed Freeks",
+      "url": "https://store.epicgames.com/en-US/p/warhammer-40k-speed-freeks-12879c",
+      "image": "",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-06-11T15:00:00+00:00",
+      "free_until": "2026-06-18T15:00:00+00:00"
+    },
+    {
+      "title": "The Ouroboros King",
+      "url": "https://store.epicgames.com/en-US/p/the-ouroboros-king-e1d547",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096510/header.jpg",
+      "original_price": 9.99,
+      "currency": "USD",
+      "free_from": "2026-06-11T15:00:00+00:00",
+      "free_until": "2026-06-18T15:00:00+00:00"
+    },
+    {
+      "title": "Songs of Conquest",
+      "url": "https://store.epicgames.com/en-US/p/songs-of-conquest",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/867210/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-06-04T15:00:00+00:00",
+      "free_until": "2026-06-11T15:00:00+00:00"
+    },
+    {
+      "title": "Rogue Waters",
+      "url": "https://store.epicgames.com/en-US/p/rogue-waters-9764d6",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1691190/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-06-04T15:00:00+00:00",
+      "free_until": "2026-06-11T15:00:00+00:00"
+    },
+    {
+      "title": "Calico",
+      "url": "https://store.epicgames.com/en-US/p/calico",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1112890/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-28T15:00:00+00:00",
+      "free_until": "2026-06-04T15:00:00+00:00"
+    },
+    {
+      "title": "LONESTAR",
+      "url": "https://store.epicgames.com/en-US/p/lonestar-83f143",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056210/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-28T15:00:00+00:00",
+      "free_until": "2026-06-04T15:00:00+00:00"
+    },
+    {
+      "title": "Tomb Raider I-III Remastered Starring Lara Croft",
+      "url": "https://store.epicgames.com/en-US/p/tomb-raider-iiii-remastered-538640",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2478970/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-21T15:00:00+00:00",
+      "free_until": "2026-05-28T15:00:00+00:00"
+    },
+    {
+      "title": "Down in Bermuda",
+      "url": "https://store.epicgames.com/en-US/p/down-in-bermuda",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1107300/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-21T15:00:00+00:00",
+      "free_until": "2026-05-28T15:00:00+00:00"
+    },
+    {
+      "title": "Sunderfolk - Standard Edition",
+      "url": "https://store.epicgames.com/en-US/p/sunderfolk-standard-edition-83c05e",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-14T15:00:00+00:00",
+      "free_until": "2026-05-21T15:00:00+00:00"
+    },
+    {
+      "title": "The Telltale Batman Shadows Edition",
+      "url": "https://store.epicgames.com/en-US/p/the-telltale-batman",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-05-14T15:00:00+00:00",
+      "free_until": "2026-05-21T15:00:00+00:00"
+    },
+    {
+      "title": "Trash Goblin",
+      "url": "https://store.epicgames.com/en-US/p/trash-goblin-cd5fd7",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2407830/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-05-07T15:00:00+00:00",
+      "free_until": "2026-05-14T15:00:00+00:00"
+    },
+    {
+      "title": "Arranger: A Role-Puzzling Adventure",
+      "url": "https://store.epicgames.com/en-US/p/arranger-a-rolepuzzling-adventure-dbfde7",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2596420/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-05-07T15:00:00+00:00",
+      "free_until": "2026-05-14T15:00:00+00:00"
+    },
+    {
+      "title": "Oddsparks: An Automation Adventure",
+      "url": "https://store.epicgames.com/en-US/p/oddsparks-58440c",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/header.jpg",
+      "original_price": 29.99,
+      "currency": "USD",
+      "free_from": "2026-04-30T15:00:00+00:00",
+      "free_until": "2026-05-07T15:00:00+00:00"
+    },
+    {
+      "title": "Firestone Online Idle RPG",
+      "url": "https://store.epicgames.com/en-US/p/firestone-online-idle-rpg-bfd04b",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3063880/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-04-30T15:00:00+00:00",
+      "free_until": "2026-05-07T15:00:00+00:00"
+    },
+    {
+      "title": "DOOMBLADE",
+      "url": "https://store.epicgames.com/en-US/p/doomblade-afdf9a",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/922050/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-04-23T15:00:00+00:00",
+      "free_until": "2026-04-30T15:00:00+00:00"
+    },
+    {
+      "title": "The Stone of Madness",
+      "url": "https://store.epicgames.com/en-US/p/the-stone-of-madness-7b22f3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1309710/header.jpg",
+      "original_price": 29.99,
+      "currency": "USD",
+      "free_from": "2026-04-16T15:00:00+00:00",
+      "free_until": "2026-04-23T15:00:00+00:00"
+    },
+    {
+      "title": "Prop Sumo",
+      "url": "https://store.epicgames.com/en-US/p/propsumo-ca8bd7",
+      "image": "",
+      "original_price": 9.99,
+      "currency": "USD",
+      "free_from": "2026-04-09T15:00:00+00:00",
+      "free_until": "2026-04-16T15:00:00+00:00"
+    },
+    {
+      "title": "Clone Drone in the Danger Zone",
+      "url": "https://store.epicgames.com/en-US/p/clone-drone-in-the-danger-zone-4daf6e",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/597170/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-04-02T15:00:00+00:00",
+      "free_until": "2026-04-09T15:00:00+00:00"
+    },
+    {
+      "title": "TOMAK: Save the Earth Regeneration",
+      "url": "https://store.epicgames.com/en-US/p/tomak-save-the-earth-regeneration-c1207c",
+      "image": "",
+      "original_price": 8.99,
+      "currency": "USD",
+      "free_from": "2026-04-02T00:00:00+00:00",
+      "free_until": "2026-04-09T00:00:00+00:00"
+    },
+    {
+      "title": "Havendock",
+      "url": "https://store.epicgames.com/en-US/p/havendock-64983e",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2020710/header.jpg",
+      "original_price": 19.99,
+      "currency": "USD",
+      "free_from": "2026-03-26T15:00:00+00:00",
+      "free_until": "2026-04-02T15:00:00+00:00"
+    },
+    {
+      "title": "Hyper Echelon",
+      "url": "https://store.epicgames.com/en-US/p/hyper-echelon-2d23ff",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/953330/header.jpg",
+      "original_price": 12.99,
+      "currency": "USD",
+      "free_from": "2026-03-26T15:00:00+00:00",
+      "free_until": "2026-04-02T15:00:00+00:00"
+    },
+    {
+      "title": "World of Warships — Epic Anniversary Tachibana Pack",
+      "url": "https://store.epicgames.com/en-US/p/world-of-warships",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/header.jpg",
+      "original_price": 25,
+      "currency": "USD",
+      "free_from": "2026-03-19T15:00:00+00:00",
+      "free_until": "2026-03-26T15:00:00+00:00"
+    },
+    {
+      "title": "Electrician Simulator",
+      "url": "https://store.epicgames.com/en-US/p/electrician-simulator-164e9f",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1080020/header.jpg",
+      "original_price": 17.99,
+      "currency": "USD",
+      "free_from": "2026-03-19T15:00:00+00:00",
+      "free_until": "2026-03-26T15:00:00+00:00"
+    },
+    {
+      "title": "Isonzo",
+      "url": "https://store.epicgames.com/en-US/p/isonzo",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1556790/header.jpg",
+      "original_price": 29.99,
+      "currency": "USD",
+      "free_from": "2026-03-12T15:00:00+00:00",
+      "free_until": "2026-03-19T15:00:00+00:00"
+    },
+    {
+      "title": "Cozy Grove",
+      "url": "https://store.epicgames.com/en-US/p/cozy-grove",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1458100/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-03-12T15:00:00+00:00",
+      "free_until": "2026-03-19T15:00:00+00:00"
+    },
+    {
+      "title": "Turnip Boy Robs a Bank",
+      "url": "https://store.epicgames.com/en-US/p/turnip-boy-robs-a-bank-3fae0e",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2097230/header.jpg",
+      "original_price": 14.99,
+      "currency": "USD",
+      "free_from": "2026-03-05T16:00:00+00:00",
+      "free_until": "2026-03-12T15:00:00+00:00"
+    },
+    {
+      "title": "My Night Job",
+      "url": "https://store.epicgames.com/en-US/p/my-night-job-a416a6",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437100/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-26T00:00:00+00:00",
+      "free_until": "2026-03-05T00:00:00+00:00"
+    },
+    {
+      "title": "Boxes: Lost Fragments",
+      "url": "https://store.epicgames.com/en-US/p/boxes-lost-fragments-079041",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2019810/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-26T00:00:00+00:00",
+      "free_until": "2026-03-05T00:00:00+00:00"
+    },
+    {
+      "title": "STALCRAFT: X Starter Edition",
+      "url": "https://store.epicgames.com/en-US/p/stalcraft-x-057c4a",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-19T00:00:00+00:00",
+      "free_until": "2026-02-26T00:00:00+00:00"
+    },
+    {
+      "title": "Return to Ash",
+      "url": "https://store.epicgames.com/en-US/p/return-to-ash-dee3ff",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3445830/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-19T00:00:00+00:00",
+      "free_until": "2026-02-26T00:00:00+00:00"
+    },
+    {
+      "title": "Nobody Wants to Die",
+      "url": "https://store.epicgames.com/en-US/p/nobody-wants-to-die-fe21cd",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1939970/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-12T00:00:00+00:00",
+      "free_until": "2026-02-19T00:00:00+00:00"
+    },
+    {
+      "title": "The Darkside Detective A Fumble in the Dark",
+      "url": "https://store.epicgames.com/en-US/p/the-darkside-detective-a-fumble-in-the-dark-174fcf",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/795420/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-12T00:00:00+00:00",
+      "free_until": "2026-02-19T00:00:00+00:00"
+    },
+    {
+      "title": "Poison Retro Set",
+      "url": "https://store.epicgames.com/en-US/p/pixel-gun-3d-812855",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2869440/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-05T00:00:00+00:00",
+      "free_until": "2026-02-12T00:00:00+00:00"
+    },
+    {
+      "title": "Botany Manor",
+      "url": "https://store.epicgames.com/en-US/p/botany-manor-e7c456",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1425350/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-02-05T00:00:00+00:00",
+      "free_until": "2026-02-12T00:00:00+00:00"
+    },
+    {
+      "title": "Definitely Not Fried Chicken",
+      "url": "https://store.epicgames.com/en-US/p/definitely-not-fried-chicken-a30160",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1036240/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-29T00:00:00+00:00",
+      "free_until": "2026-02-05T00:00:00+00:00"
+    },
+    {
+      "title": "Rustler - Grand Theft Horse",
+      "url": "https://store.epicgames.com/en-US/p/rustler-grand-theft-horse-21a7ca",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844260/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-22T00:00:00+00:00",
+      "free_until": "2026-01-29T00:00:00+00:00"
+    },
+    {
+      "title": "Styx: Shards of Darkness - Deluxe Edition",
+      "url": "https://store.epicgames.com/en-US/p/styx-shards-of-darkness-77c030",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-15T00:00:00+00:00",
+      "free_until": "2026-01-22T00:00:00+00:00"
+    },
+    {
+      "title": "Styx: Master of Shadows",
+      "url": "https://store.epicgames.com/en-US/p/styx-master-of-shadows-4d9ab3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242640/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-15T00:00:00+00:00",
+      "free_until": "2026-01-22T00:00:00+00:00"
+    },
+    {
+      "title": "Bloons TD 6",
+      "url": "https://store.epicgames.com/en-US/p/bloons-td-6-bf95a0",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-08T00:00:00+00:00",
+      "free_until": "2026-01-15T00:00:00+00:00"
+    },
+    {
+      "title": "Total War: THREE KINGDOMS",
+      "url": "https://store.epicgames.com/en-US/p/total-war-three-kingdoms-d3bb7a",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/779340/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-01T00:00:00+00:00",
+      "free_until": "2026-01-08T00:00:00+00:00"
+    },
+    {
+      "title": "Wildgate",
+      "url": "https://store.epicgames.com/en-US/p/wildgate-standard-edition-b886b5",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2026-01-01T00:00:00+00:00",
+      "free_until": "2026-01-08T00:00:00+00:00"
+    }
+  ]
+}

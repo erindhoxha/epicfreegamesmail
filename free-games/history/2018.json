@@ -1,0 +1,25 @@
+{
+  "source": "https://epicfreegamesmail.com",
+  "generated_at": "2026-12-09T19:36:26+00:00",
+  "count": 2,
+  "games": [
+    {
+      "title": "Super Meat Boy",
+      "url": "https://store.epicgames.com/en-US/p/super-meat-boy",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/40800/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2018-12-28T00:00:00+00:00",
+      "free_until": "2019-01-10T00:00:00+00:00"
+    },
+    {
+      "title": "Subnautica",
+      "url": "https://store.epicgames.com/en-US/p/subnautica",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2018-12-14T00:00:00+00:00",
+      "free_until": "2018-12-27T00:00:00+00:00"
+    }
+  ]
+}

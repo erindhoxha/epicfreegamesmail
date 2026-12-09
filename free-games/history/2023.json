@@ -1,0 +1,826 @@
+{
+  "source": "https://epicfreegamesmail.com",
+  "generated_at": "2026-12-09T19:36:28+00:00",
+  "count": 91,
+  "games": [
+    {
+      "title": "Ghostrunner",
+      "url": "https://store.epicgames.com/en-US/p/ghostrunner",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1139900/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-31T00:00:00+00:00",
+      "free_until": "2024-01-01T00:00:00+00:00"
+    },
+    {
+      "title": "Saints Row",
+      "url": "https://store.epicgames.com/en-US/p/saints-row",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/742420/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-30T00:00:00+00:00",
+      "free_until": "2023-12-31T00:00:00+00:00"
+    },
+    {
+      "title": "Snakebird Complete",
+      "url": "https://store.epicgames.com/en-US/p/snakebird-complete-e6f0ae",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-29T00:00:00+00:00",
+      "free_until": "2023-12-30T00:00:00+00:00"
+    },
+    {
+      "title": "Cat Quest",
+      "url": "https://store.epicgames.com/en-US/p/cat-quest-8373e0",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/593280/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-28T00:00:00+00:00",
+      "free_until": "2023-12-29T00:00:00+00:00"
+    },
+    {
+      "title": "Cursed to Golf",
+      "url": "https://store.epicgames.com/en-US/p/cursed-to-golf-a6bc22",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1726120/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-27T00:00:00+00:00",
+      "free_until": "2023-12-28T00:00:00+00:00"
+    },
+    {
+      "title": "Human Resource Machine",
+      "url": "https://store.epicgames.com/en-US/p/human-resource-machine",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/375820/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-26T00:00:00+00:00",
+      "free_until": "2023-12-27T00:00:00+00:00"
+    },
+    {
+      "title": "The Outer Worlds: Spacer's Choice Edition",
+      "url": "https://store.epicgames.com/en-US/p/the-outer-worlds-spacers-choice-edition",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920490/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-25T00:00:00+00:00",
+      "free_until": "2023-12-26T00:00:00+00:00"
+    },
+    {
+      "title": "Ghostwire: Tokyo",
+      "url": "https://store.epicgames.com/en-US/p/ghostwire-tokyo",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1475810/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-24T00:00:00+00:00",
+      "free_until": "2023-12-25T00:00:00+00:00"
+    },
+    {
+      "title": "Fallout 3: Game of the Year Edition",
+      "url": "https://store.epicgames.com/en-US/p/fallout-3-game-of-the-year-edition",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22370/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-23T00:00:00+00:00",
+      "free_until": "2023-12-24T00:00:00+00:00"
+    },
+    {
+      "title": "Art of Rally",
+      "url": "https://store.epicgames.com/en-US/p/art-of-rally",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550320/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-22T00:00:00+00:00",
+      "free_until": "2023-12-23T00:00:00+00:00"
+    },
+    {
+      "title": "Melvor Idle",
+      "url": "https://store.epicgames.com/en-US/p/melvor-idle-b6a9b3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1267910/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-21T00:00:00+00:00",
+      "free_until": "2023-12-22T00:00:00+00:00"
+    },
+    {
+      "title": "DNF Duel",
+      "url": "https://store.epicgames.com/en-US/p/dnf-duel-07d055",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1216060/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-20T00:00:00+00:00",
+      "free_until": "2023-12-21T00:00:00+00:00"
+    },
+    {
+      "title": "Destiny 2: Legacy Collection",
+      "url": "https://store.epicgames.com/en-US/p/destiny-2--legacy-collection-2023",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-13T00:00:00+00:00",
+      "free_until": "2023-12-20T00:00:00+00:00"
+    },
+    {
+      "title": "Predecessor",
+      "url": "https://store.epicgames.com/en-US/p/predecessor",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/961200/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-07T00:00:00+00:00",
+      "free_until": "2023-12-14T00:00:00+00:00"
+    },
+    {
+      "title": "GigaBash",
+      "url": "https://store.epicgames.com/en-US/p/gigabash",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546400/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-12-07T00:00:00+00:00",
+      "free_until": "2023-12-14T00:00:00+00:00"
+    },
+    {
+      "title": "Jitsu Squad",
+      "url": "https://store.epicgames.com/en-US/p/jitsu-squad-af3f2f",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1522080/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-30T00:00:00+00:00",
+      "free_until": "2023-12-07T00:00:00+00:00"
+    },
+    {
+      "title": "Mighty Fight Federation",
+      "url": "https://store.epicgames.com/en-US/p/mighty-fight-federation",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1096690/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-30T00:00:00+00:00",
+      "free_until": "2023-12-07T00:00:00+00:00"
+    },
+    {
+      "title": "Deliver Us Mars",
+      "url": "https://store.epicgames.com/en-US/p/deliver-us-mars",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1345890/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-23T00:00:00+00:00",
+      "free_until": "2023-11-30T00:00:00+00:00"
+    },
+    {
+      "title": "EARTHLOCK",
+      "url": "https://store.epicgames.com/en-US/p/earthlock-e7d979",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/761030/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-16T00:00:00+00:00",
+      "free_until": "2023-11-23T00:00:00+00:00"
+    },
+    {
+      "title": "Surviving the Aftermath",
+      "url": "https://store.epicgames.com/en-US/p/surviving-the-aftermath",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/684450/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-16T00:00:00+00:00",
+      "free_until": "2023-11-23T00:00:00+00:00"
+    },
+    {
+      "title": "Golden Light",
+      "url": "https://store.epicgames.com/en-US/p/golden-light-f543b3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245430/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-09T00:00:00+00:00",
+      "free_until": "2023-11-16T00:00:00+00:00"
+    },
+    {
+      "title": "F.I.S.T.: Forged In S. Torch",
+      "url": "https://store.epicgames.com/en-US/p/fist-forged-in-shadow-torch",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-02T00:00:00+00:00",
+      "free_until": "2023-11-09T00:00:00+00:00"
+    },
+    {
+      "title": "Turnip Boy Commits Tax Evasion",
+      "url": "https://store.epicgames.com/en-US/p/turnip-boy-commits-tax-evasion-fb2084",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1205450/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-11-02T00:00:00+00:00",
+      "free_until": "2023-11-09T00:00:00+00:00"
+    },
+    {
+      "title": "Tandem: A Tale of Shadows",
+      "url": "https://store.epicgames.com/en-US/browse?q=Tandem%3A%20A%20Tale%20of%20Shadows",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-26T00:00:00+00:00",
+      "free_until": "2023-11-02T00:00:00+00:00"
+    },
+    {
+      "title": "The Evil Within 2",
+      "url": "https://store.epicgames.com/en-US/p/the-evil-within-2",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601430/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-26T00:00:00+00:00",
+      "free_until": "2023-11-02T00:00:00+00:00"
+    },
+    {
+      "title": "Eternal Threads",
+      "url": "https://store.epicgames.com/en-US/p/eternal-threads-197169",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046790/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-19T00:00:00+00:00",
+      "free_until": "2023-10-26T00:00:00+00:00"
+    },
+    {
+      "title": "The Evil Within",
+      "url": "https://store.epicgames.com/en-US/p/the-evil-within",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268050/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-19T00:00:00+00:00",
+      "free_until": "2023-10-26T00:00:00+00:00"
+    },
+    {
+      "title": "Q.U.B.E. ULTIMATE BUNDLE",
+      "url": "https://store.epicgames.com/en-US/p/qube-ultimate-bundle",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-12T00:00:00+00:00",
+      "free_until": "2023-10-19T00:00:00+00:00"
+    },
+    {
+      "title": "Blazing Sails",
+      "url": "https://store.epicgames.com/en-US/p/blazing-sails",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158940/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-12T00:00:00+00:00",
+      "free_until": "2023-10-19T00:00:00+00:00"
+    },
+    {
+      "title": "Godlike Burger",
+      "url": "https://store.epicgames.com/en-US/p/godlike-burger-4150a0",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1432910/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-10-05T00:00:00+00:00",
+      "free_until": "2023-10-12T00:00:00+00:00"
+    },
+    {
+      "title": "Soulstice",
+      "url": "https://store.epicgames.com/en-US/p/soulstice",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602080/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-28T00:00:00+00:00",
+      "free_until": "2023-10-05T00:00:00+00:00"
+    },
+    {
+      "title": "Model Builder",
+      "url": "https://store.epicgames.com/en-US/p/model-builder-f9b456",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138320/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-28T00:00:00+00:00",
+      "free_until": "2023-10-05T00:00:00+00:00"
+    },
+    {
+      "title": " The Forest Quartet",
+      "url": "https://store.epicgames.com/en-US/p/forest-quartet-5d03e3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1620720/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-21T00:00:00+00:00",
+      "free_until": "2023-09-28T00:00:00+00:00"
+    },
+    {
+      "title": "Out of Line",
+      "url": "https://store.epicgames.com/en-US/p/out-of-line-209cbb",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1419290/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-21T00:00:00+00:00",
+      "free_until": "2023-09-28T00:00:00+00:00"
+    },
+    {
+      "title": " 911 Operator",
+      "url": "https://store.epicgames.com/en-US/p/911-operator-585edd",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-14T00:00:00+00:00",
+      "free_until": "2023-09-21T00:00:00+00:00"
+    },
+    {
+      "title": "Spelldrifter",
+      "url": "https://store.epicgames.com/en-US/p/spelldrifter",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1766750/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-09-07T00:00:00+00:00",
+      "free_until": "2023-09-14T00:00:00+00:00"
+    },
+    {
+      "title": "Cave Story+",
+      "url": "https://store.epicgames.com/en-US/p/cave-story-plus",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200900/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-31T00:00:00+00:00",
+      "free_until": "2023-09-07T00:00:00+00:00"
+    },
+    {
+      "title": "Homeworld: Deserts of Kharak",
+      "url": "https://store.epicgames.com/en-US/p/homeworld-deserts-of-kharak",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281610/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-24T00:00:00+00:00",
+      "free_until": "2023-08-31T00:00:00+00:00"
+    },
+    {
+      "title": "Dodo Peak",
+      "url": "https://store.epicgames.com/en-US/p/dodo-peak-159276",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2845610/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-17T00:00:00+00:00",
+      "free_until": "2023-08-24T00:00:00+00:00"
+    },
+    {
+      "title": "Black Book",
+      "url": "https://store.epicgames.com/en-US/p/black-book",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1138660/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-17T00:00:00+00:00",
+      "free_until": "2023-08-24T00:00:00+00:00"
+    },
+    {
+      "title": "Orwell: Keeping an Eye on You",
+      "url": "https://store.epicgames.com/en-US/p/orwell-keeping-an-eye-on-you",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/491950/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-10T00:00:00+00:00",
+      "free_until": "2023-08-17T00:00:00+00:00"
+    },
+    {
+      "title": "Europa Universalis IV",
+      "url": "https://store.epicgames.com/en-US/p/europa-universalis-iv",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-10T00:00:00+00:00",
+      "free_until": "2023-08-17T00:00:00+00:00"
+    },
+    {
+      "title": "Bloons TD 6",
+      "url": "https://store.epicgames.com/en-US/p/bloons-td-6-bf95a0",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-03T00:00:00+00:00",
+      "free_until": "2023-08-10T00:00:00+00:00"
+    },
+    {
+      "title": "Loop Hero",
+      "url": "https://store.epicgames.com/en-US/p/loop-hero",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-08-03T00:00:00+00:00",
+      "free_until": "2023-08-10T00:00:00+00:00"
+    },
+    {
+      "title": "Homeworld Remastered Collection",
+      "url": "https://store.epicgames.com/en-US/p/homeworld-remastered-collection",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244160/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-27T00:00:00+00:00",
+      "free_until": "2023-08-03T00:00:00+00:00"
+    },
+    {
+      "title": "Severed Steel",
+      "url": "https://store.epicgames.com/en-US/p/severed-steel",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1227690/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-27T00:00:00+00:00",
+      "free_until": "2023-08-03T00:00:00+00:00"
+    },
+    {
+      "title": "The Elder Scrolls Online",
+      "url": "https://store.epicgames.com/en-US/p/the-elder-scrolls-online",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306130/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-20T00:00:00+00:00",
+      "free_until": "2023-07-27T00:00:00+00:00"
+    },
+    {
+      "title": "Murder by Numbers",
+      "url": "https://store.epicgames.com/en-US/p/murder-by-numbers",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1140290/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-20T00:00:00+00:00",
+      "free_until": "2023-07-27T00:00:00+00:00"
+    },
+    {
+      "title": "Train Valley 2",
+      "url": "https://store.epicgames.com/en-US/p/train-valley-2-3606da",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602320/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-13T00:00:00+00:00",
+      "free_until": "2023-07-20T00:00:00+00:00"
+    },
+    {
+      "title": "GRIME",
+      "url": "https://store.epicgames.com/en-US/p/grime",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1123050/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-07-06T00:00:00+00:00",
+      "free_until": "2023-07-13T00:00:00+00:00"
+    },
+    {
+      "title": "The Dungeon of Naheulbeuk",
+      "url": "https://store.epicgames.com/en-US/p/the-dungeon-of-naheulbeuk",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1491140/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-29T00:00:00+00:00",
+      "free_until": "2023-07-06T00:00:00+00:00"
+    },
+    {
+      "title": "theHunter: Call of the Wild™",
+      "url": "https://store.epicgames.com/en-US/p/thehunter-call-of-the-wild",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-22T00:00:00+00:00",
+      "free_until": "2023-06-29T00:00:00+00:00"
+    },
+    {
+      "title": "Idle Champions of the Forgotten Realms",
+      "url": "https://store.epicgames.com/en-US/p/idle-champions-of-the-forgotten-realms",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/627690/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-22T00:00:00+00:00",
+      "free_until": "2023-06-29T00:00:00+00:00"
+    },
+    {
+      "title": "Guacamelee! 2",
+      "url": "https://store.epicgames.com/en-US/p/guacamelee-2-ac4977",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534550/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-15T00:00:00+00:00",
+      "free_until": "2023-06-22T00:00:00+00:00"
+    },
+    {
+      "title": "Guacamelee! Super Turbo Championship Edition",
+      "url": "https://store.epicgames.com/en-US/p/guacamelee-stce-7cdbc8",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275390/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-15T00:00:00+00:00",
+      "free_until": "2023-06-22T00:00:00+00:00"
+    },
+    {
+      "title": "Payday 2",
+      "url": "https://store.epicgames.com/en-US/p/payday-2-c66369",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-08T00:00:00+00:00",
+      "free_until": "2023-06-15T00:00:00+00:00"
+    },
+    {
+      "title": "Midnight Ghost Hunt",
+      "url": "https://store.epicgames.com/en-US/p/midnight-ghost-hunt",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/915810/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-06-01T00:00:00+00:00",
+      "free_until": "2023-06-08T00:00:00+00:00"
+    },
+    {
+      "title": "Fallout: New Vegas - Ultimate Edition",
+      "url": "https://store.epicgames.com/en-US/p/fallout-new-vegas",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-25T00:00:00+00:00",
+      "free_until": "2023-06-01T00:00:00+00:00"
+    },
+    {
+      "title": "Death Stranding",
+      "url": "https://store.epicgames.com/en-US/p/death-stranding",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-18T00:00:00+00:00",
+      "free_until": "2023-05-25T00:00:00+00:00"
+    },
+    {
+      "title": "The Sims™ 4 The Daring Lifestyle Bundle",
+      "url": "https://www.epicgames.com/store/p/the-sims-4",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-11T00:00:00+00:00",
+      "free_until": "2023-05-18T00:00:00+00:00"
+    },
+    {
+      "title": "Against All Odds",
+      "url": "https://store.epicgames.com/en-US/browse?q=Against%20All%20Odds",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-04T00:00:00+00:00",
+      "free_until": "2023-05-11T00:00:00+00:00"
+    },
+    {
+      "title": "Kao the Kangaroo",
+      "url": "https://store.epicgames.com/en-US/p/kao-the-kangaroo-62abe3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1370140/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-04T00:00:00+00:00",
+      "free_until": "2023-05-11T00:00:00+00:00"
+    },
+    {
+      "title": "Horizon Chase Turbo",
+      "url": "https://store.epicgames.com/en-US/p/horizon-chase-turbo",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-05-04T00:00:00+00:00",
+      "free_until": "2023-05-11T00:00:00+00:00"
+    },
+    {
+      "title": "Breathedge",
+      "url": "https://store.epicgames.com/en-US/p/breathedge",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/738520/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-27T00:00:00+00:00",
+      "free_until": "2023-05-04T00:00:00+00:00"
+    },
+    {
+      "title": "Poker Club",
+      "url": "https://store.epicgames.com/en-US/p/poker-club-6e18ee",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-27T00:00:00+00:00",
+      "free_until": "2023-05-04T00:00:00+00:00"
+    },
+    {
+      "title": "Beyond Blue",
+      "url": "https://store.epicgames.com/en-US/p/beyond-blue",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883360/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-20T00:00:00+00:00",
+      "free_until": "2023-04-27T00:00:00+00:00"
+    },
+    {
+      "title": "Never Alone (Kisima Ingitchuna)",
+      "url": "https://store.epicgames.com/en-US/p/never-alone-kisima-ingitchuna",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/295790/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-20T00:00:00+00:00",
+      "free_until": "2023-04-27T00:00:00+00:00"
+    },
+    {
+      "title": "MORDHAU",
+      "url": "https://store.epicgames.com/en-US/p/mordhau",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/629760/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-13T00:00:00+00:00",
+      "free_until": "2023-04-20T00:00:00+00:00"
+    },
+    {
+      "title": "Second Extinction™",
+      "url": "https://store.epicgames.com/en-US/p/second-extinction",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-13T00:00:00+00:00",
+      "free_until": "2023-04-20T00:00:00+00:00"
+    },
+    {
+      "title": "Dying Light Enhanced Edition",
+      "url": "https://store.epicgames.com/en-US/p/dying-light",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-06T00:00:00+00:00",
+      "free_until": "2023-04-13T00:00:00+00:00"
+    },
+    {
+      "title": "shapez",
+      "url": "https://store.epicgames.com/en-US/p/shapez-0929c9",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1318690/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-04-06T00:00:00+00:00",
+      "free_until": "2023-04-13T00:00:00+00:00"
+    },
+    {
+      "title": "The Silent Age",
+      "url": "https://store.epicgames.com/en-US/p/the-silent-age-eb6972",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352520/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-30T00:00:00+00:00",
+      "free_until": "2023-04-06T00:00:00+00:00"
+    },
+    {
+      "title": "Tunche",
+      "url": "https://store.epicgames.com/en-US/p/tunche",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/887450/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-30T00:00:00+00:00",
+      "free_until": "2023-04-06T00:00:00+00:00"
+    },
+    {
+      "title": "Chess Ultra",
+      "url": "https://store.epicgames.com/en-US/p/chess-ultra-91bba3",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518060/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-23T00:00:00+00:00",
+      "free_until": "2023-03-30T00:00:00+00:00"
+    },
+    {
+      "title": "World of Warships - Starter Pack: Ishizuchi",
+      "url": "https://store.epicgames.com/en-US/p/world-of-warships",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-23T00:00:00+00:00",
+      "free_until": "2023-03-30T00:00:00+00:00"
+    },
+    {
+      "title": "Warhammer 40,000: Gladius - Relics of War",
+      "url": "https://store.epicgames.com/en-US/p/warhammer-40000-gladius-relics-of-war",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489630/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-16T00:00:00+00:00",
+      "free_until": "2023-03-23T00:00:00+00:00"
+    },
+    {
+      "title": "Call of the Sea",
+      "url": "https://store.epicgames.com/en-US/p/call-of-the-sea",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1042490/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-09T00:00:00+00:00",
+      "free_until": "2023-03-16T00:00:00+00:00"
+    },
+    {
+      "title": "Rise of Industry",
+      "url": "https://store.epicgames.com/en-US/p/rise-of-industry-0af838",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/671440/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-03-02T00:00:00+00:00",
+      "free_until": "2023-03-09T00:00:00+00:00"
+    },
+    {
+      "title": "Duskers",
+      "url": "https://store.epicgames.com/en-US/p/duskers-672fdc",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254320/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-02-23T00:00:00+00:00",
+      "free_until": "2023-03-02T00:00:00+00:00"
+    },
+    {
+      "title": "Warpips",
+      "url": "https://store.epicgames.com/en-US/p/warpips-57e2c4",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291010/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-02-16T00:00:00+00:00",
+      "free_until": "2023-02-23T00:00:00+00:00"
+    },
+    {
+      "title": "Recipe for Disaster",
+      "url": "https://store.epicgames.com/en-US/p/recipe-for-disaster-83726f",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-02-09T00:00:00+00:00",
+      "free_until": "2023-02-16T00:00:00+00:00"
+    },
+    {
+      "title": "City of Gangsters",
+      "url": "https://store.epicgames.com/en-US/p/city-of-gangsters-6c2974",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1386780/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-02-02T00:00:00+00:00",
+      "free_until": "2023-02-09T00:00:00+00:00"
+    },
+    {
+      "title": "Dishonored: Death of the Outsider",
+      "url": "https://store.epicgames.com/en-US/p/dishonored-death-of-the-outsider",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/614570/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-02-02T00:00:00+00:00",
+      "free_until": "2023-02-09T00:00:00+00:00"
+    },
+    {
+      "title": "Adios",
+      "url": "https://store.epicgames.com/en-US/p/adios-b378b4",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1271400/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-26T00:00:00+00:00",
+      "free_until": "2023-02-02T00:00:00+00:00"
+    },
+    {
+      "title": "Hell Is Others",
+      "url": "https://store.epicgames.com/en-US/p/hell-is-others-789262",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/964440/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-26T00:00:00+00:00",
+      "free_until": "2023-02-02T00:00:00+00:00"
+    },
+    {
+      "title": "Epistory: Typing Chronicles",
+      "url": "https://store.epicgames.com/en-US/p/epistory-typing-chronicles-445794",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/398850/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-19T00:00:00+00:00",
+      "free_until": "2023-01-26T00:00:00+00:00"
+    },
+    {
+      "title": "Divine Knockout",
+      "url": "https://store.epicgames.com/en-US/p/divine-knockout",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-12T00:00:00+00:00",
+      "free_until": "2023-01-19T00:00:00+00:00"
+    },
+    {
+      "title": "First Class Trouble",
+      "url": "https://store.epicgames.com/en-US/p/first-class-trouble",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/953880/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-12T00:00:00+00:00",
+      "free_until": "2023-01-19T00:00:00+00:00"
+    },
+    {
+      "title": "Gamedec: Definitive Edition",
+      "url": "https://store.epicgames.com/en-US/p/gamedec",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/917720/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-12T00:00:00+00:00",
+      "free_until": "2023-01-19T00:00:00+00:00"
+    },
+    {
+      "title": "Kerbal Space Program 1",
+      "url": "https://store.epicgames.com/en-US/p/kerbal-space-program",
+      "image": "",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-05T00:00:00+00:00",
+      "free_until": "2023-01-12T00:00:00+00:00"
+    },
+    {
+      "title": "Shadow Tactics: Aiko's Choice",
+      "url": "https://store.epicgames.com/en-US/p/shadow-tactics-aikos-choice-5678c1",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1579380/header.jpg",
+      "original_price": null,
+      "currency": null,
+      "free_from": "2023-01-05T00:00:00+00:00",
+      "free_until": "2023-01-12T00:00:00+00:00"
+    }
+  ]
+}
