@@ -22,10 +22,13 @@ const SAMPLE_SPONSOR = {
 // Turns the email into a web page: no search indexing, a bar saying it's an example,
 // and a harmless link in place of Mailjet's unsubscribe placeholder.
 function asWebPage(html, { note, backHref, backLabel }) {
-  const bar = `<div style="padding:12px 16px;background:#27272A;color:#D4D4D8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;text-align:center;">${note} <a href="${backHref}" style="color:#8DA2F5;">${backLabel}</a></div>`;
+  const bar = `<div style="padding:12px 16px;background:#0E1424;border-bottom:1px solid #1F2A44;color:#A9B4C4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;text-align:center;">${note} <a href="${backHref}" style="color:#6EA8FF;">${backLabel}</a></div>`;
+  // Home sits above the email, lined up with its text (the email's 552px column, 16px + 4px in),
+  // styled like the .home link on free-games.html.
+  const home = `<div style="box-sizing:border-box;max-width:584px;margin:0 auto;padding:24px 20px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;"><a href="/" style="display:inline-block;padding:4px 8px;border-radius:6px;background:#17223A;color:#A9B4C4;font-size:16px;font-weight:700;line-height:1.5;text-decoration:none;">Home</a></div>`;
   return html
     .replace("<title>", '<meta name="robots" content="noindex"><title>')
-    .replace(/(<body[^>]*>)/, `$1\n${bar}`)
+    .replace(/(<body[^>]*>)/, `$1\n${bar}\n${home}`)
     .replace("[[UNSUB_LINK_EN]]", "/");
 }
 
