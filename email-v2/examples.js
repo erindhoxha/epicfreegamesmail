@@ -27,6 +27,11 @@ function asWebPage(html, { note, backHref, backLabel }) {
   // styled like the .home link on free-games.html.
   const home = `<div style="box-sizing:border-box;max-width:584px;margin:0 auto;padding:24px 20px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;"><a href="/" style="display:inline-block;padding:4px 8px;border-radius:6px;background:#17223A;color:#A9B4C4;font-size:16px;font-weight:700;line-height:1.5;text-decoration:none;">Home</a></div>`;
   return html
+    // The site is navy only, so the example page always shows the email's dark version.
+    // (The real email still follows the reader's light/dark setting.)
+    .replace('<meta name="color-scheme" content="light dark">', '<meta name="color-scheme" content="dark">')
+    .replace(":root { color-scheme: light dark;", ":root { color-scheme: dark;")
+    .replace("@media (prefers-color-scheme: dark) {", "@media all {")
     .replace("<title>", '<meta name="robots" content="noindex"><title>')
     .replace(/(<body[^>]*>)/, `$1\n${bar}\n${home}`)
     .replace("[[UNSUB_LINK_EN]]", "/");
