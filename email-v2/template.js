@@ -8,6 +8,8 @@
 // Gmail ignores that block and auto-darkens light emails on its own, which looks fine;
 // a dark-first email is what Gmail inverts into white, so don't go back to that.
 
+const { sponsorFor } = require("./sponsor");
+
 const LIGHT = {
   page: "#FFFFFF", // no visible frame around the cards
   card: "#FFFFFF",
@@ -40,6 +42,7 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-s
 const STEAM_URL = "https://steamfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
 const SITE_URL = "https://epicfreegamesmail.com";
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
+const ADVERTISE_URL = "https://epicfreegamesmail.com/advertise.html";
 
 // Each class swaps one colour in dark mode. Outlook's phone apps mark dark mode with
 // [data-ogsc] (text colours) and [data-ogsb] (backgrounds), so the rules are repeated for both.
@@ -139,6 +142,26 @@ function gameCard(item) {
   </td></tr>`;
 }
 
+// Paid spot (see sponsor.js). Same card as a game, with a "Sponsored" tag instead of
+// "Free now", so it's clearly an ad without looking out of place.
+function sponsorCard(s) {
+  const img = s.image
+    ? `<tr><td><a href="${esc(s.url)}" target="_blank"><img src="${esc(s.image)}" width="552" alt="${esc(s.title)}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>`
+    : "";
+  return `
+  <tr><td style="padding:0 0 20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
+      ${img}
+      <tr><td class="pad" style="padding:20px 24px 24px;">
+        <p style="margin:0 0 10px;">${tag("Sponsored")}</p>
+        ${p(esc(s.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.3;" })}
+        ${s.description ? p(esc(truncate(s.description)), { margin: "0 0 16px" }) : ""}
+        ${button(s.url, esc(s.cta || "Learn more"))}
+      </td></tr>
+    </table>
+  </td></tr>`;
+}
+
 const steamNote = () => `
   <tr><td style="padding:12px 4px 8px;">
     ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend. ${link(STEAM_URL, "Sign up here")} if you play on Steam too.`, { margin: "0 0 14px" })}
@@ -151,10 +174,10 @@ const footer = () => `
   <tr><td style="padding:16px 4px 0;">
     ${p(`You're getting this because you signed up at ${link(SITE_URL, "epicfreegamesmail.com", "muted", C.muted)}.`, { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
     ${p(link("[[UNSUB_LINK_EN]]", "Unsubscribe", "muted", C.muted), { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
-    ${p("Not affiliated with Epic Games.", { cls: "muted", size: 12, color: C.muted, margin: "0" })}
+    ${p(`Not affiliated with Epic Games. ${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
   </td></tr>`;
 
-function buildHtml(items) {
+function buildHtml(items, sponsor = sponsorFor()) {
   const free = items.filter((i) => i.isFree);
   const preheader = free.length
     ? `Free on Epic this week: ${free.map((i) => i.title).join(", ")}`
@@ -177,6 +200,7 @@ ${STYLE}
       ${p("Claim them before the deadline and they're yours to keep.", { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
     ${items.map(gameCard).join("")}
+    ${sponsor ? sponsorCard(sponsor) : ""}
     ${steamNote()}
     ${footer()}
   </table>
@@ -184,12 +208,17 @@ ${STYLE}
 </body></html>`;
 }
 
-function buildText(items) {
+function buildText(items, sponsor = sponsorFor()) {
   const lines = ["Free this week on the Epic Games Store", ""];
   for (const item of items) {
     lines.push(item.title, item.status);
     if (item.url) lines.push(item.url);
     lines.push("");
+  }
+  if (sponsor) {
+    lines.push(`Sponsored: ${sponsor.title}`);
+    if (sponsor.description) lines.push(truncate(sponsor.description));
+    lines.push(sponsor.url, "");
   }
   lines.push(
     "P.S. I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend:",
@@ -199,6 +228,7 @@ function buildText(items) {
     "Erind",
     "",
     "Unsubscribe: [[UNSUB_LINK_EN]]",
+    `Advertise in this email: ${ADVERTISE_URL}`,
   );
   return lines.join("\n");
 }
