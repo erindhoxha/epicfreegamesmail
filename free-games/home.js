@@ -61,7 +61,7 @@ function renderHome(games, now) {
           <h2 class="text-xl font-bold text-ink">Free on Epic right now</h2>
           <p class="mt-1 text-sm text-muted">Claim it before it ends and it's yours to keep.</p>${cards}
           <p class="mt-3 text-sm w-full md:max-w-md">${nextLine}</p>
-          <a href="./free-games.html" class="mt-2 inline-block text-sm text-link underline">See every free game since 2018 &rarr;</a>
+          <a href="./free-games.html" class="mt-4 inline-flex items-center gap-2 rounded-md border border-navy-line bg-navy-raised px-4 py-2 font-semibold text-ink hover:border-link hover:bg-navy-hover">See every free game since 2018 <span aria-hidden="true">&rarr;</span></a>
         </div>
         <!-- free-now:end -->`;
 }
