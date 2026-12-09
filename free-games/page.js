@@ -130,11 +130,11 @@ function render(games, now) {
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
         --bg: #0e1424; --raised: #111a2e; --hover: #17223a; --line: #1f2a44;
-        --ink: #e6eaf0; --text: #a9b4c4; --muted: #8a97ad; --link: #6ea8ff;
+        --ink: #d5dce6; --text: #98a4b6; --muted: #8a97ad; --link: #6ea8ff;
         --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
       main { max-width: 640px; margin: 0 auto; padding: 16px 16px 64px; }
       a { color: var(--link); }
 

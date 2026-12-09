@@ -66,7 +66,9 @@
           <p>Weekly free games from Epic Games sent in an email.</p>
           <p class="mt-4">No spam, just the latest free games, summarized and sent to you.</p>
         </div>
-        <div>
+        <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
+             so the gap above and below matches the other sections. -->
+        <div class="-mt-4 -mb-6">
           <iframe
             data-w-type="embedded"
             frameborder="0"
@@ -79,7 +81,7 @@
           <script type="text/javascript" src="https://app.mailjet.com/pas-nc-embedded-v1.js"></script>
           <!-- Shown only if the Mailjet form doesn't appear (ad blocker, Pi-hole, slow network). -->
           <div id="form-fallback" hidden style="border:1px solid #1F2A44;border-radius:8px;padding:16px;margin-top:8px">
-            <p style="margin:0 0 8px;font-weight:600;color:#E6EAF0">The signup form didn't load.</p>
+            <p style="margin:0 0 8px;font-weight:600;color:#D5DCE6">The signup form didn't load.</p>
             <p style="margin:0">
               An ad blocker or Pi-hole is probably blocking it (it's loaded from Mailjet). Try turning it off for this
               site and reloading, or

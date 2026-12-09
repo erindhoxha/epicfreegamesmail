@@ -444,6 +444,11 @@ video {
   display: none;
 }
 
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 *, ::before, ::after {
   --tw-border-spacing-x: 0;
   --tw-border-spacing-y: 0;
@@ -575,6 +580,14 @@ video {
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
+}
+
+.-mb-6 {
+  margin-bottom: -1.5rem;
+}
+
+.-mt-4 {
+  margin-top: -1rem;
 }
 
 .mb-4 {
@@ -899,12 +912,12 @@ video {
 
 .text-body {
   --tw-text-opacity: 1;
-  color: rgb(169 180 196 / var(--tw-text-opacity));
+  color: rgb(152 164 182 / var(--tw-text-opacity));
 }
 
 .text-ink {
   --tw-text-opacity: 1;
-  color: rgb(230 234 240 / var(--tw-text-opacity));
+  color: rgb(213 220 230 / var(--tw-text-opacity));
 }
 
 .text-link {
@@ -923,6 +936,11 @@ video {
 
 .line-through {
   text-decoration-line: line-through;
+}
+
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .shadow {
@@ -958,6 +976,11 @@ video {
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
+.grayscale {
+  --tw-grayscale: grayscale(100%);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
 .filter {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
@@ -979,6 +1002,9 @@ video {
 .duration-150 {
   transition-duration: 150ms;
 }
+
+/* Light text on a dark background looks heavier than dark on light, especially on a Mac.
+   Antialiased smoothing makes it thinner and easier to read. */
 
 .hover\:border-link:hover {
   --tw-border-opacity: 1;

@@ -12,8 +12,8 @@ module.exports = {
           hover: "#17223A", // hover, chips
           line: "#1F2A44", // borders
         },
-        ink: "#E6EAF0", // headings
-        body: "#A9B4C4", // text
+        ink: "#D5DCE6", // headings
+        body: "#98A4B6", // text
         muted: "#8A97AD", // secondary text
         link: "#6EA8FF", // links on navy
         brand: "#2F6FE0", // buttons (same blue as the email)
