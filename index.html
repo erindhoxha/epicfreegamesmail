@@ -25,6 +25,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="./styles/output.css" rel="stylesheet" />
     <link href="./styles/custom.css" rel="stylesheet" />
+    <link href="./styles/nav.css" rel="stylesheet" />
     <link rel="canonical" href="https://epicfreegamesmail.com" />
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +42,17 @@
     <meta name="robots" content="index, follow" />
   </head>
   <body class="bg-navy text-body overflow-x-hidden">
-    <main class="mx-auto mt-[3rem] w-full max-w-screen-sm px-4 sm:mt-[3rem] pb-10">
+    <nav class="site-nav" aria-label="Main">
+      <div class="site-nav-inner">
+        <a class="site-nav-brand" href="/" aria-current="page"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <div class="site-nav-links">
+          <a href="/free-games.html">Free games</a>
+          <a href="/advertise.html">Advertise</a>
+          <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
+        </div>
+      </div>
+    </nav>
+    <main class="mx-auto mt-[2rem] w-full max-w-screen-sm px-4 sm:mt-[3rem] pb-10">
       <section class="flex flex-col justify-start gap-[2rem] sm:gap-[3rem]">
         <div>
           <div class="overflow-x-hidden max-w-[100vw]">
@@ -68,7 +79,7 @@
         </div>
         <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
              so the gap above and below matches the other sections. -->
-        <div class="-mt-4 -mb-6">
+        <div id="subscribe" class="-mt-4 -mb-6 scroll-mt-6">
           <iframe
             data-w-type="embedded"
             frameborder="0"

@@ -17,6 +17,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="./styles/output.css" rel="stylesheet" />
+    <link href="./styles/nav.css" rel="stylesheet" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -40,19 +41,17 @@
     <meta name="robots" content="index, follow" />
   </head>
   <body class="bg-navy text-body overflow-x-hidden">
-    <nav class="z-10 w-full bg-navy/50 mt-[1rem]">
-      <div
-        class="mx-auto flex h-[3.5rem] max-w-screen-sm items-center justify-between gap-3 overflow-auto px-3 sm:h-[4.5rem]">
-        <div class="flex gap-1 sm:gap-3">
-          <a
-            class="bg-navy-hover outline-none outline outline-[3px] relative outline-offset-2 outline-transparent transition-all focus-visible:outline-blue-500 flex items-center justify-center rounded-md border border-transparent px-2 py-1 font-bold duration-150 active:bg-navy-hover"
-            href="/index.html">
-            Home
-          </a>
+    <nav class="site-nav" aria-label="Main">
+      <div class="site-nav-inner">
+        <a class="site-nav-brand" href="/"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <div class="site-nav-links">
+          <a href="/free-games.html">Free games</a>
+          <a href="/advertise.html">Advertise</a>
+          <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
         </div>
       </div>
     </nav>
-    <main class="mx-auto mt-[1rem] w-full max-w-screen-sm px-3 sm:mt-[1rem] pb-10">
+    <main class="mx-auto mt-8 w-full max-w-screen-sm px-3 pb-10">
       <section class="flex flex-col justify-start gap-[2rem] sm:gap-[3rem]">
         <div>
           <h1 class="text-3xl font-bold mb-4 text-ink tracking-tight">Terms and Conditions</h1>

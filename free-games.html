@@ -20,6 +20,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
+    <link href="./styles/nav.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -29,10 +30,9 @@
       }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-      main { max-width: 640px; margin: 0 auto; padding: 16px 16px 64px; }
+      main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
       a { color: var(--link); }
 
-      .home { display: inline-block; margin: 8px 0 32px; padding: 4px 8px; border-radius: 6px; background: var(--hover); color: var(--text); font-weight: 700; text-decoration: none; }
       h1 { margin: 0 0 12px; color: var(--ink); font-size: 30px; line-height: 1.2; }
       .lead { margin: 0; }
       .updated { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
@@ -86,8 +86,17 @@
     </style>
   </head>
   <body>
+    <nav class="site-nav" aria-label="Main">
+      <div class="site-nav-inner">
+        <a class="site-nav-brand" href="/"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <div class="site-nav-links">
+          <a href="/free-games.html" aria-current="page">Free games</a>
+          <a href="/advertise.html">Advertise</a>
+          <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
+        </div>
+      </div>
+    </nav>
     <main>
-      <a class="home" href="./index.html">Home</a>
       <h1>Every free game on the Epic Games Store</h1>
       <p class="lead">All 731 games Epic has given away since December 2018, and when each one was free.</p>
       <p class="updated">Updated December 9, 2026</p>
