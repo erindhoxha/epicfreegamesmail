@@ -42,7 +42,7 @@
   {
     "title": "Mark of the Deep",
     "url": "https://store.epicgames.com/en-US/p/mark-of-the-deep-f7dc08",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1933370/header.jpg",
     "original_price": 19.99,
     "currency": "USD",
     "free_from": "2026-11-19T16:00:00.000Z",
@@ -52,7 +52,7 @@
   {
     "title": "Knightica",
     "url": "https://store.epicgames.com/en-US/p/knightica-3be45c",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3093400/header.jpg",
     "original_price": 14.99,
     "currency": "USD",
     "free_from": "2026-11-12T16:00:00.000Z",
@@ -62,7 +62,7 @@
   {
     "title": "Flotsam",
     "url": "https://store.epicgames.com/en-US/p/flotsam-266287",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/821250/header.jpg",
     "original_price": 24.99,
     "currency": "USD",
     "free_from": "2026-11-05T16:00:00.000Z",
@@ -252,7 +252,7 @@
   {
     "title": "Rival Stars Horse Racing : Desktop Edition",
     "url": "https://store.epicgames.com/en-US/p/rival-stars-horse-racing-dd09de",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1166860/header.jpg",
     "original_price": 24.99,
     "currency": "USD",
     "free_from": "2026-08-27T15:00:00.000Z",
@@ -262,7 +262,7 @@
   {
     "title": "Cardpocalypse Standard Edition",
     "url": "https://store.epicgames.com/en-US/p/cardpocalypse/home",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/904400/header.jpg",
     "original_price": 24.99,
     "currency": "USD",
     "free_from": "2026-08-20T15:00:00.000Z",
@@ -522,7 +522,7 @@
   {
     "title": "Sunderfolk - Standard Edition",
     "url": "https://store.epicgames.com/en-US/p/sunderfolk-standard-edition-83c05e",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2414270/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2026-05-14T15:00:00.000Z",
@@ -812,7 +812,7 @@
   {
     "title": "Styx: Shards of Darkness - Deluxe Edition",
     "url": "https://store.epicgames.com/en-US/p/styx-shards-of-darkness-77c030",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/355790/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2026-01-15T00:00:00.000Z",
@@ -1752,7 +1752,7 @@
   {
     "title": "HUMANKIND™ Standard Edition",
     "url": "https://store.epicgames.com/en-US/p/humankind",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1124300/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2025-02-06T00:00:00.000Z",
@@ -1882,7 +1882,7 @@
   {
     "title": "Control",
     "url": "https://store.epicgames.com/en-US/p/control",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-12-25T00:00:00.000Z",
@@ -2442,7 +2442,7 @@
   {
     "title": "Dragon Age: Inquisition – Game of the Year Edition",
     "url": "https://store.epicgames.com/en-US/p/dragon-age-inquisition-game-of-the-year-edition-2f0cbd",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222690/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-05-16T00:00:00.000Z",
@@ -2872,7 +2872,7 @@
   {
     "title": "Destiny 2: Legacy Collection",
     "url": "https://store.epicgames.com/en-US/p/destiny-2--legacy-collection-2023",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1085660/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-12-13T00:00:00.000Z",
@@ -2982,7 +2982,7 @@
   {
     "title": "Tandem: A Tale of Shadows",
     "url": "https://store.epicgames.com/en-US/browse?q=Tandem%3A%20A%20Tale%20of%20Shadows",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1436920/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-10-26T00:00:00.000Z",
@@ -3272,7 +3272,7 @@
   {
     "title": "theHunter: Call of the Wild™",
     "url": "https://store.epicgames.com/en-US/p/thehunter-call-of-the-wild",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-06-22T00:00:00.000Z",
@@ -3322,7 +3322,7 @@
   {
     "title": "Fallout: New Vegas - Ultimate Edition",
     "url": "https://store.epicgames.com/en-US/p/fallout-new-vegas",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22380/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-05-25T00:00:00.000Z",
@@ -3352,7 +3352,7 @@
   {
     "title": "Against All Odds",
     "url": "https://store.epicgames.com/en-US/browse?q=Against%20All%20Odds",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218890/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-05-04T00:00:00.000Z",
@@ -3392,7 +3392,7 @@
   {
     "title": "Poker Club",
     "url": "https://store.epicgames.com/en-US/p/poker-club-6e18ee",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174460/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-04-27T00:00:00.000Z",
@@ -3442,7 +3442,7 @@
   {
     "title": "Dying Light Enhanced Edition",
     "url": "https://store.epicgames.com/en-US/p/dying-light",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-04-06T00:00:00.000Z",
@@ -3552,7 +3552,7 @@
   {
     "title": "Recipe for Disaster",
     "url": "https://store.epicgames.com/en-US/p/recipe-for-disaster-83726f",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1492360/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-02-09T00:00:00.000Z",
@@ -3642,7 +3642,7 @@
   {
     "title": "Kerbal Space Program 1",
     "url": "https://store.epicgames.com/en-US/p/kerbal-space-program",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220200/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-01-05T00:00:00.000Z",
@@ -3662,7 +3662,7 @@
   {
     "title": "Dishonored: Definitive Edition",
     "url": "https://store.epicgames.com/en-US/p/dishonored-definitive-edition",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205100/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-12-29T00:00:00.000Z",
@@ -3902,7 +3902,7 @@
   {
     "title": "Evil Dead: The Game",
     "url": "https://store.epicgames.com/en-US/p/evil-dead-the-game",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-11-17T00:00:00.000Z",
@@ -4002,7 +4002,7 @@
   {
     "title": "ToeJam & Earl: Back in the Groove!",
     "url": "https://store.epicgames.com/en-US/p/toejam-and-earl-back-in-the-groove-cddc16",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/516110/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-10-13T00:00:00.000Z",
@@ -4352,7 +4352,7 @@
   {
     "title": "BioShock 2 Remastered",
     "url": "https://store.epicgames.com/en-US/p/bioshock-2-remastered",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/409720/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-05-26T00:00:00.000Z",
@@ -4362,7 +4362,7 @@
   {
     "title": "BioShock Infinite: Complete Edition",
     "url": "https://store.epicgames.com/en-US/p/bioshock-infinite-complete-edition",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-05-26T00:00:00.000Z",
@@ -4372,7 +4372,7 @@
   {
     "title": "BioShock Remastered",
     "url": "https://store.epicgames.com/en-US/p/bioshock-remastered",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/409710/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-05-26T00:00:00.000Z",
@@ -4672,7 +4672,7 @@
   {
     "title": "Rise of the Tomb Raider: 20 Year Celebration",
     "url": "https://store.epicgames.com/en-US/p/rise-of-the-tomb-raider",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391220/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-12-30T00:00:00.000Z",
@@ -4692,7 +4692,7 @@
   {
     "title": "Tomb Raider: Game of the Year Edition",
     "url": "https://store.epicgames.com/en-US/p/tomb-raider",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-12-30T00:00:00.000Z",
@@ -4732,7 +4732,7 @@
   {
     "title": "Control",
     "url": "https://store.epicgames.com/en-US/p/control",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-12-26T00:00:00.000Z",
@@ -4842,7 +4842,7 @@
   {
     "title": "Godfall: Challenger Edition",
     "url": "https://store.epicgames.com/en-US/p/godfall",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/928960/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-12-09T00:00:00.000Z",
@@ -4892,7 +4892,7 @@
   {
     "title": "theHunter: Call of the Wild™",
     "url": "https://store.epicgames.com/en-US/p/thehunter-call-of-the-wild",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-11-25T00:00:00.000Z",
@@ -5052,7 +5052,7 @@
   {
     "title": "Nioh: The Complete Edition",
     "url": "https://store.epicgames.com/en-US/p/nioh-the-complete-edition",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/485510/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-09-09T00:00:00.000Z",
@@ -5092,7 +5092,7 @@
   {
     "title": "Saints Row: The Third Remastered",
     "url": "https://store.epicgames.com/en-US/p/saints-row-the-third-remastered",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/978300/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-08-26T00:00:00.000Z",
@@ -5282,7 +5282,7 @@
   {
     "title": "Control",
     "url": "https://store.epicgames.com/en-US/p/control",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-06-10T00:00:00.000Z",
@@ -5452,7 +5452,7 @@
   {
     "title": "Surviving Mars",
     "url": "https://store.epicgames.com/en-US/p/surviving-mars",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-03-11T00:00:00.000Z",
@@ -5552,7 +5552,7 @@
   {
     "title": "Star Wars Battlefront II: Celebration Edition",
     "url": "https://store.epicgames.com/en-US/p/star-wars-battlefront-2",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1237950/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-01-14T00:00:00.000Z",
@@ -5722,7 +5722,7 @@
   {
     "title": "Pillars of Eternity: Definitive Edition",
     "url": "https://store.epicgames.com/en-US/p/pillars-of-eternity",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291650/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2020-12-10T00:00:00.000Z",
@@ -5732,7 +5732,7 @@
   {
     "title": "Tyranny - Gold Edition",
     "url": "https://store.epicgames.com/en-US/p/tyranny",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362960/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2020-12-10T00:00:00.000Z",
@@ -5992,7 +5992,7 @@
   {
     "title": "A Total War Saga: TROY",
     "url": "https://store.epicgames.com/en-US/p/a-total-war-saga-troy",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1099410/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2020-08-13T00:00:00.000Z",
@@ -6712,7 +6712,7 @@
   {
     "title": "TowerFall Ascension",
     "url": "https://store.epicgames.com/en-US/p/towerfall-ascension",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251470/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2019-12-20T00:00:00.000Z",
@@ -6832,7 +6832,7 @@
   {
     "title": "Layers of Fear: Masterpiece Edition",
     "url": "https://store.epicgames.com/en-US/p/layers-of-fear",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391720/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2019-10-24T00:00:00.000Z",
@@ -6872,7 +6872,7 @@
   {
     "title": "Surviving Mars",
     "url": "https://store.epicgames.com/en-US/p/surviving-mars",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2019-10-10T00:00:00.000Z",
