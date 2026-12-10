@@ -41,6 +41,7 @@ const C = LIGHT;
 // Same stack as the website (styles/custom.css).
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const STEAM_URL = "https://steamfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
+const GOG_URL = "https://gogfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
 const SITE_URL = "https://epicfreegamesmail.com";
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
 const ADVERTISE_URL = "https://epicfreegamesmail.com/advertise.html";
@@ -165,7 +166,7 @@ function sponsorCard(s) {
 
 const steamNote = () => `
   <tr><td style="padding:12px 4px 8px;">
-    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend. ${link(STEAM_URL, "Sign up here")} if you play on Steam too.`, { margin: "0 0 14px" })}
+    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a ${link(STEAM_URL, "Steam version")} that emails you when Steam games go 100% off or are free for the weekend, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too.`, { margin: "0 0 14px" })}
     ${p(`If these emails save you some money, you can ${link(COFFEE_URL, "buy me a coffee")}. Thanks for reading!`, { margin: "0 0 4px" })}
     ${p("Erind", { cls: "ink", color: C.ink, margin: "0", extra: "font-weight:600;" })}
   </td></tr>`;
@@ -222,8 +223,9 @@ function buildText(items, sponsor = sponsorFor()) {
     lines.push(sponsor.url, "");
   }
   lines.push(
-    "P.S. I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend:",
-    STEAM_URL,
+    "P.S. I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend, and a GOG version for free GOG games:",
+    `Steam: ${STEAM_URL}`,
+    `GOG: ${GOG_URL}`,
     "",
     `Buy me a coffee: ${COFFEE_URL}`,
     "Erind",
