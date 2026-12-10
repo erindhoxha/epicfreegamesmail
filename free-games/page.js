@@ -73,6 +73,36 @@ function row(g, now) {
             <li data-name="${search}"><div class="row">${inner}</div></li>`;
 }
 
+// Structured data for the list page: a collection page within the site, and a breadcrumb trail
+// (Home > Free games) that Google can show in search results. "<" is escaped so a game name can't
+// close the script tag.
+function structuredData(url, name, description) {
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Free games", item: url },
+        ],
+      },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 function render(games, now) {
   const years = group(games);
   const yearList = [...years.keys()];
@@ -190,6 +220,7 @@ function render(games, now) {
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
       a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     </style>
+    ${structuredData(`${SITE}/free-games.html`, title, description)}
   </head>
   <body>
     <nav class="site-nav" aria-label="Main">

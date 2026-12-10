@@ -197,38 +197,83 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://epicfreegamesmail.com/#website",
-        "name": "Epic Free Games Mail",
-        "url": "https://epicfreegamesmail.com/",
-        "description": "A free weekly email with the games that are free on the Epic Games Store, sent every Thursday.",
-        "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SubscribeAction",
-          "name": "Subscribe to Weekly Free Games Email",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://epicfreegamesmail.com/#subscribe",
-            "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://epicfreegamesmail.com/#organization",
+            "name": "Epic Free Games Mail",
+            "url": "https://epicfreegamesmail.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://epicfreegamesmail.com/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "hello@erindhoxha.dev",
+              "contactType": "customer support",
+              "availableLanguage": [
+                "English"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://epicfreegamesmail.com/#website",
+            "name": "Epic Free Games Mail",
+            "url": "https://epicfreegamesmail.com/",
+            "description": "A free weekly email with the games that are free on the Epic Games Store, sent every Thursday.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://epicfreegamesmail.com/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://epicfreegamesmail.com/#faq",
+            "url": "https://epicfreegamesmail.com/",
+            "isPartOf": {
+              "@id": "https://epicfreegamesmail.com/#website"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When does Epic give away free games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every Thursday at 11 AM Eastern (4 PM UK time). Each game stays free for a week, until the next ones go live."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I keep the free games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Claim a game on the Epic Games Store while it's free and it stays in your library for good."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get notified about free Epic games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sign up with the form above. You'll get one email every Thursday with the free games and when they end."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the newsletter cost anything?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It's free, and you can unsubscribe from any email."
+                }
+              }
+            ]
           }
-        }
+        ]
       }
     </script>
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Epic Free Games Mail",
-        "url": "https://epicfreegamesmail.com/",
-        "logo": "https://epicfreegamesmail.com/favicon-32x32.png",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "hello@erindhoxha.dev",
-          "contactType": "customer support",
-          "availableLanguage": ["English"]
-        }
-      }
-    </script>
   </body>
 </html>
