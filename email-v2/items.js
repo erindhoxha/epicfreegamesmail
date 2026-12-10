@@ -1,5 +1,5 @@
 // Builds the list of games for the email from the Epic free games feed.
-// Same logic as server/mailjet-send-template.js, copied so importing it never sends anything.
+// Fetches this week's games from Epic's feed. Sends nothing.
 const axios = require("axios");
 const { format } = require("date-fns");
 

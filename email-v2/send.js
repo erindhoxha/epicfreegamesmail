@@ -1,5 +1,5 @@
 // Sends the new email design to the WHOLE EpicFreeGamesMail list.
-// Same list, batch size and pacing as server/mailjet-send-template.js.
+// Goes out in batches, with a pause between them.
 // Refuses to run without --confirm so it can't go out by accident.
 // Usage (from the repo root): node email-v2/send.js --confirm
 const path = require("path");

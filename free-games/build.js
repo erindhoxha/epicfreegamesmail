@@ -1,6 +1,6 @@
 // Adds this week's and next week's free games from Epic's own feed to free-games/data.json,
 // then writes free-games.html (page.js) and the "Free on Epic right now" part of index.html (home.js).
-// Runs every Thursday from .github/workflows/free-games-list.yml. Sends nothing.
+// Runs daily from .github/workflows/free-games-list.yml, and after each Mailjet draft. Sends nothing.
 // Usage (from the repo root): node free-games/build.js [--no-fetch]
 const fs = require("fs");
 const path = require("path");
