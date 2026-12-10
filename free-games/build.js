@@ -72,6 +72,19 @@ function updateHome(games, now) {
   fs.writeFileSync(INDEX, updated);
 }
 
+// Both pages change on every build, so tell search engines when they were last updated.
+const SITEMAP = path.join(__dirname, "..", "sitemap.xml");
+function updateSitemap(now) {
+  const day = now.toISOString().slice(0, 10);
+  let xml = fs.readFileSync(SITEMAP, "utf8");
+  for (const loc of ["https://epicfreegamesmail.com/", "https://epicfreegamesmail.com/free-games.html"]) {
+    const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
+    if (!entry.test(xml)) throw new Error(`${loc} missing from sitemap.xml`);
+    xml = xml.replace(entry, `$1${day}$2`);
+  }
+  fs.writeFileSync(SITEMAP, xml);
+}
+
 (async () => {
   let games = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   if (!process.argv.includes("--no-fetch")) {
@@ -82,6 +95,7 @@ function updateHome(games, now) {
   }
   fs.writeFileSync(OUT, render(games, new Date()));
   updateHome(games, new Date());
+  updateSitemap(new Date());
   console.log(`${games.length} games -> free-games.html`);
 })().catch((err) => {
   console.error(err.message);
