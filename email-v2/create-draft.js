@@ -45,6 +45,20 @@ async function createDraft(mailjet, { subject, title, html, text }) {
   return id;
 }
 
+// GitHub sometimes starts the scheduled run hours late, so a draft may already have been made by
+// hand for this week's games. Returns that draft (made in the last 6 days for the same games), if any.
+// The list filter isn't applied by Mailjet, so Steam and GOG drafts are in the results too; the title match
+// picks out Epic ones.
+async function findExistingDraft(mailjet, games) {
+  const res = await mailjet
+    .get("campaigndraft", { version: "v3" })
+    .request({}, { ContactsListID: CONTACT_LIST_ID, Sort: "ID DESC", Limit: 100 });
+  const since = Date.now() - 6 * 24 * 60 * 60 * 1000;
+  return res.body.Data.find(
+    (d) => new Date(d.CreatedAt).getTime() > since && String(d.Title).replace(/^Epic \d{4}-\d{2}-\d{2}: /, "") === games,
+  );
+}
+
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
 async function sendReminder(mailjet, { id, subject, items }) {
   const lines = items.map((i) => `- ${i.title}: ${i.status}`);
@@ -82,9 +96,16 @@ async function sendReminder(mailjet, { id, subject, items }) {
 
   const date = new Date().toDateString();
   const subject = `Claim this week's games - ${date}`;
-  const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${items.map((i) => i.title).join(", ")}`;
+  const games = items.map((i) => i.title).join(", ");
+  const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${games}`;
 
   const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
+  // FORCE=1 makes a new draft anyway.
+  const existing = process.env.FORCE === "1" ? null : await findExistingDraft(mailjet, games.slice(0, 250 - 16));
+  if (existing) {
+    console.log(`draft ${existing.ID} "${existing.Title}" already exists for these games; not creating another (FORCE=1 to override)`);
+    return;
+  }
   const id = await createDraft(mailjet, { subject, title, html: buildHtml(items), text: buildText(items) });
   console.log(`created draft ${id} "${subject}" with ${items.length} games, test sent to ${REVIEWER}`);
 
