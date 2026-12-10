@@ -11,8 +11,8 @@
 ## Pages
 
 - [Home and signup](https://epicfreegamesmail.com/): What the newsletter is, what's free on Epic right now, how it works, FAQ and the signup form
-- [Every free Epic game](https://epicfreegamesmail.com/free-games.html): Every Epic Games Store giveaway since 2018, by year and month, with dates and normal prices
-- [Example email](https://epicfreegamesmail.com/example-email.html): What a weekly email looks like
+- [Every free Epic game](https://epicfreegamesmail.com/free-games): Every Epic Games Store giveaway since 2018, by year and month, with dates and normal prices
+- [Example email](https://epicfreegamesmail.com/example-email): What a weekly email looks like
 
 ## Sister newsletters
 
@@ -21,6 +21,6 @@
 
 ## Optional
 
-- [Advertise](https://epicfreegamesmail.com/advertise.html): Sponsorships in the weekly email
-- [Privacy policy](https://epicfreegamesmail.com/privacy-policy.html)
-- [Terms and conditions](https://epicfreegamesmail.com/terms-and-conditions.html)
+- [Advertise](https://epicfreegamesmail.com/advertise): Sponsorships in the weekly email
+- [Privacy policy](https://epicfreegamesmail.com/privacy-policy)
+- [Terms and conditions](https://epicfreegamesmail.com/terms-and-conditions)

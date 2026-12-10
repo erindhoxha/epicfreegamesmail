@@ -145,10 +145,10 @@ function render(games, now) {
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${SITE}/img/og-image.jpg" />
-    <meta property="og:url" content="${SITE}/free-games.html" />
+    <meta property="og:url" content="${SITE}/free-games" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Epic Free Games Mail" />
-    <link rel="canonical" href="${SITE}/free-games.html" />
+    <link rel="canonical" href="${SITE}/free-games" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -220,15 +220,15 @@ function render(games, now) {
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
       a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     </style>
-    ${structuredData(`${SITE}/free-games.html`, title, description)}
+    ${structuredData(`${SITE}/free-games`, title, description)}
   </head>
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
         <a class="site-nav-brand" href="/"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/free-games.html" aria-current="page">Free games</a>
-          <a href="/advertise.html">Advertise</a>
+          <a href="/free-games" aria-current="page">Free games</a>
+          <a href="/advertise">Advertise</a>
           <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
         </div>
       </div>
@@ -248,11 +248,11 @@ ${sections}
       <div class="signup">
         <p><strong>Want the next ones in your inbox?</strong></p>
         <p>Epic Free Games Mail emails you the new free games every Thursday.</p>
-        <a href="./index.html">Sign up for free &rarr;</a>
+        <a href="/">Sign up for free &rarr;</a>
       </div>
       <footer>
         Images from Steam and the Epic Games Store. Not affiliated with Epic Games or Valve.
-        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="/privacy-policy">Privacy Policy</a>
       </footer>
     </main>
     <script>

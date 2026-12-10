@@ -15,7 +15,7 @@ const SAMPLE_SPONSOR = {
   description:
     "This is where your ad goes: a short description of your game or product, up to about 170 characters, with your own image and button.",
   image: "https://epicfreegamesmail.com/img/example-sponsor.svg",
-  url: "https://epicfreegamesmail.com/advertise.html",
+  url: "https://epicfreegamesmail.com/advertise",
   cta: "Your button text",
 };
 
@@ -52,7 +52,7 @@ function asWebPage(html, { note, backHref, backLabel }) {
     path.join(ROOT, "example-email-sponsored.html"),
     asWebPage(buildHtml(items, SAMPLE_SPONSOR), {
       note: "Example email with a sponsored spot.",
-      backHref: "/advertise.html",
+      backHref: "/advertise",
       backLabel: "Back to advertising details",
     }),
   );

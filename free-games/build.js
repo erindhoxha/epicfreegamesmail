@@ -91,7 +91,7 @@ const SITEMAP = path.join(__dirname, "..", "sitemap.xml");
 function updateSitemap(now) {
   const day = now.toISOString().slice(0, 10);
   let xml = fs.readFileSync(SITEMAP, "utf8");
-  for (const loc of ["https://epicfreegamesmail.com/", "https://epicfreegamesmail.com/free-games.html"]) {
+  for (const loc of ["https://epicfreegamesmail.com/", "https://epicfreegamesmail.com/free-games"]) {
     const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
     if (!entry.test(xml)) throw new Error(`${loc} missing from sitemap.xml`);
     xml = xml.replace(entry, `$1${day}$2`);

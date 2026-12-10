@@ -44,7 +44,7 @@ const STEAM_URL = "https://steamfreegamesmail.com/?utm_source=efgm&utm_medium=em
 const GOG_URL = "https://gogfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
 const SITE_URL = "https://epicfreegamesmail.com";
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
-const ADVERTISE_URL = "https://epicfreegamesmail.com/advertise.html";
+const ADVERTISE_URL = "https://epicfreegamesmail.com/advertise";
 
 // Each class swaps one colour in dark mode. Outlook's phone apps mark dark mode with
 // [data-ogsc] (text colours) and [data-ogsb] (backgrounds), so the rules are repeated for both.
