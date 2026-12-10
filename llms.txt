@@ -1,0 +1,26 @@
+# Epic Free Games Mail
+
+> A free email newsletter that sends you the free games on the Epic Games Store every Thursday, with the deadline to claim each one. No spam, unsubscribe any time.
+
+- Epic Games Store gives away new games every Thursday at 11 AM Eastern (4 PM UK time). Each game usually stays free for a week, until the next ones go live; holiday giveaways can be shorter.
+- A game claimed while it's free stays in the player's Epic library for good.
+- The newsletter email arrives the same Thursday the new games go live. Signing up takes an email address and a confirmation click.
+- The site keeps a full list of every game Epic has given away since 2018, updated daily.
+- Not affiliated with Epic Games, Inc.
+
+## Pages
+
+- [Home and signup](https://epicfreegamesmail.com/): What the newsletter is, what's free on Epic right now, how it works, FAQ and the signup form
+- [Every free Epic game](https://epicfreegamesmail.com/free-games.html): Every Epic Games Store giveaway since 2018, by year and month, with dates and normal prices
+- [Example email](https://epicfreegamesmail.com/example-email.html): What a weekly email looks like
+
+## Sister newsletters
+
+- [Steam Free Games Mail](https://steamfreegamesmail.com/llms.txt): An email when a paid Steam game is free to keep
+- [GOG Free Games Mail](https://gogfreegamesmail.com/llms.txt): An email when a paid GOG game is free to keep
+
+## Optional
+
+- [Advertise](https://epicfreegamesmail.com/advertise.html): Sponsorships in the weekly email
+- [Privacy policy](https://epicfreegamesmail.com/privacy-policy.html)
+- [Terms and conditions](https://epicfreegamesmail.com/terms-and-conditions.html)
