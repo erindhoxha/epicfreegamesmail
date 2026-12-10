@@ -41,6 +41,7 @@ function merge(existing, incoming) {
       // Fill in what the existing entry lacks, e.g. Epic's image for a game imported without one.
       if (g.image && !match.image) match.image = g.image;
       if (g.url && !match.url) match.url = g.url;
+      if (g.original_price && !match.original_price) Object.assign(match, { original_price: g.original_price, currency: g.currency });
       continue;
     }
     games.push(g);

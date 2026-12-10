@@ -2,6 +2,7 @@
 // Fetches this week's games from Epic's feed. Sends nothing.
 const axios = require("axios");
 const { format } = require("date-fns");
+const { steamPrice } = require("../free-games/steam-price");
 
 const SKIP_TITLES = new Set([
   "LISA: The Definitive Edition",
@@ -91,10 +92,21 @@ async function fetchItems() {
   const res = await axios.get("https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions", {
     params: { locale: "en-gb", includeAll: "true" },
   });
-  return sortFreeFirst(res.data.data.Catalog.searchStore.elements)
+  const items = sortFreeFirst(res.data.data.Catalog.searchStore.elements)
     .filter((game) => game.promotions)
     .filter((game) => !SKIP_TITLES.has(game.title))
     .map(toItem);
+
+  // A free game with no price in Epic's feed (the holiday Mystery Games): take the normal
+  // price, and the description if that's missing too, from Steam when it sells the game.
+  for (const item of items) {
+    if (!item.isFree || item.price || item.title === "Mystery Game") continue;
+    const steam = await steamPrice(item.title);
+    if (!steam) continue;
+    item.price = `US$${(steam.cents / 100).toFixed(2)}`;
+    if (!item.description) item.description = steam.description;
+  }
+  return items;
 }
 
 module.exports = { fetchItems };

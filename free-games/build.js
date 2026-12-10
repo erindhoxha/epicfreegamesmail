@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
+const { steamPrice } = require("./steam-price");
 const { DATA_FILE, normalise, merge } = require("./data");
 
 const OUT = path.join(__dirname, "..", "free-games.html");
@@ -55,6 +56,12 @@ async function fetchFromEpic() {
       });
       if (entry) entries.push(entry);
     }
+  }
+  // A giveaway with no price in Epic's feed (the holiday Mystery Games): use Steam's normal price.
+  for (const entry of entries) {
+    if (entry.original_price) continue;
+    const steam = await steamPrice(entry.title);
+    if (steam) Object.assign(entry, { original_price: steam.cents / 100, currency: "USD" });
   }
   return entries;
 }
