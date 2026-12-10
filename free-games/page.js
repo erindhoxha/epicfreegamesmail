@@ -1,6 +1,6 @@
 // HTML for free-games.html: every Epic giveaway as a compact list, styled like the rest
 // of the site (narrow column) on the navy of the email's dark mode. Months open and close on click, a year
-// picker shows one year at a time, and a search box finds a game across all years.
+// picker (all years by default) narrows it to one year, and a search box finds a game across all years.
 // Everything is in the HTML, so search engines see the whole list; the controls only hide parts.
 const SITE = "https://epicfreegamesmail.com";
 
@@ -81,8 +81,8 @@ function render(games, now) {
   const updated = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
   const options = [
-    `<option value="all">All years</option>`,
-    ...yearList.map((y) => `<option value="${y}"${y === newest ? " selected" : ""}>${y}</option>`),
+    `<option value="all" selected>All years</option>`,
+    ...yearList.map((y) => `<option value="${y}">${y}</option>`),
   ].join("");
 
   const sections = yearList
@@ -254,10 +254,7 @@ ${sections}
 
       // A link to #march-2024 opens that month.
       var linked = location.hash && document.getElementById(location.hash.slice(1));
-      if (linked && linked.dataset.year) {
-        year.value = linked.dataset.year;
-        linked.open = true;
-      }
+      if (linked && linked.dataset.year) linked.open = true;
       update();
       if (linked) linked.scrollIntoView();
     </script>
