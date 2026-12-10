@@ -1,8 +1,9 @@
 name: Update free games list
 
 # Adds the new week's free games from Epic's feed to free-games/data.json, rebuilds
-# free-games.html and the "Free on Epic right now" part of index.html, and commits them.
-# Only touches those three files; emails nobody.
+# free-games.html and the "Free on Epic right now" part of index.html, and when a game was
+# added also redraws the email cards on the home page (img/email.png) and the example emails.
+# Emails nobody. Also run by "Create Mailjet Draft (V2)", so the site updates with the draft.
 # Runs every day, not just Thursdays: over the holidays Epic gives away a new game each day,
 # and each one is a "Mystery Game" until it goes live, so it can only be saved on its own day.
 # It runs after Epic's switch-over (11:00 US Eastern = 15:00 or 16:00 UTC) and only commits
@@ -11,6 +12,12 @@ on:
   schedule:
     - cron: "37 16 * * *" # daily 16:37 UTC (odd minute: GitHub delays or drops :00/:30 runs)
   workflow_dispatch:
+    inputs:
+      redraw:
+        description: "Redraw the email cards and example emails even if no game was added"
+        type: boolean
+        default: false
+  workflow_call:
 
 permissions:
   contents: write
@@ -40,13 +47,22 @@ jobs:
       - name: Commit if the list changed
         run: |
           # The page shows "Last updated", so only commit when a game was added.
-          if git diff --quiet -- free-games/data.json index.html; then
+          if git diff --quiet -- free-games/data.json index.html && [ "${{ inputs.redraw }}" != "true" ]; then
             echo "No new games"
             exit 0
           fi
+          # New games: redraw the home page's email cards and the example emails too. If one of
+          # these fails, the old version stays and the list is still committed.
+          node email-v2/card.js || echo "::warning::Couldn't redraw img/email.png"
+          node email-v2/examples.js || echo "::warning::Couldn't rebuild the example emails"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add free-games/data.json free-games.html index.html welcome.html sitemap.xml
+          git add free-games/data.json free-games.html index.html welcome.html sitemap.xml \
+            img/email.png example-email.html example-email-sponsored.html
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
           git commit -m "Add this week's free games to the list"
           git pull --rebase --autostash
           git push
