@@ -46,7 +46,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add free-games/data.json free-games.html index.html sitemap.xml
+          git add free-games/data.json free-games.html index.html welcome.html sitemap.xml
           git commit -m "Add this week's free games to the list"
           git pull --rebase --autostash
           git push

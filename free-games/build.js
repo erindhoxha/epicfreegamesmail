@@ -70,6 +70,13 @@ function updateHome(games, now) {
   const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now));
   if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
   fs.writeFileSync(INDEX, updated);
+
+  // The welcome page (shown after confirming a subscription) has the same section.
+  const WELCOME = path.join(__dirname, "..", "welcome.html");
+  if (fs.existsSync(WELCOME)) {
+    const welcome = fs.readFileSync(WELCOME, "utf8");
+    fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now)));
+  }
 }
 
 // Both pages change on every build, so tell search engines when they were last updated.
