@@ -1,11 +1,14 @@
 // Creates this week's Mailjet campaign draft with the V2 email, sends a test copy and
 // a "review and send" reminder. Nothing reaches subscribers until you open the draft
 // in Mailjet and click Send.
-// Usage (from the repo root): node email-v2/create-draft.js
+// Runs every day, but makes a draft only on Thursdays (Epic's weekly switch-over) or during
+// the holiday event, when Epic gives away a new game each day: then there's a draft a day,
+// with a festive subject. Other days it stops without doing anything.
+// Usage (from the repo root): node email-v2/create-draft.js   (FORCE=1: any day, even a repeat)
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const Mailjet = require("node-mailjet");
-const { fetchItems } = require("./items");
+const { fetchItems, isHoliday } = require("./items");
 const { buildHtml, buildText } = require("./template");
 
 const CONTACT_LIST_ID = 10422731; // EpicFreeGamesMail list
@@ -59,8 +62,20 @@ async function findExistingDraft(mailjet, games) {
   );
 }
 
+// Holiday subjects, one per day in turn, so two days running don't look the same.
+const FESTIVE = [
+  (g) => `🎁 Today's free holiday game: ${g}`,
+  (g) => `🎄 Unwrap today's free game: ${g}`,
+  (g) => `❄️ Free on Epic today only: ${g}`,
+  (g) => `⛄ Your free holiday game is here: ${g}`,
+  (g) => `🎅 Ho ho ho, a free game: ${g}`,
+  (g) => `✨ Today's holiday gift from Epic: ${g}`,
+];
+
+const nyWeekday = () => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/New_York" }).format(new Date());
+
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
-async function sendReminder(mailjet, { id, subject, items }) {
+async function sendReminder(mailjet, { id, subject, items, holiday }) {
   const lines = items.map((i) => `- ${i.title}: ${i.status}`);
   await mailjet.post("send", { version: "v3.1" }).request({
     Messages: [
@@ -69,7 +84,7 @@ async function sendReminder(mailjet, { id, subject, items }) {
         To: [{ Email: REVIEWER }],
         Subject: `Review needed: Epic draft ready (${new Date().toDateString()})`,
         TextPart: [
-          "This week's Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.",
+          `${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.`,
           "",
           `Draft #${id}: "${subject}"`,
           ...lines,
@@ -78,7 +93,7 @@ async function sendReminder(mailjet, { id, subject, items }) {
           `2. Open Mailjet > Campaigns > Drafts: ${MAILJET_CAMPAIGNS_URL}`,
           "3. Click Send (or schedule it).",
         ].join("\n"),
-        HTMLPart: `<p>This week's Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
+        HTMLPart: `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
 <p><b>Draft #${id}:</b> ${esc(subject)}</p>
 <ul>${items.map((i) => `<li><b>${esc(i.title)}</b>: ${esc(i.status)}</li>`).join("")}</ul>
 <ol><li>Check the test copy in your inbox.</li><li>Open <a href="${MAILJET_CAMPAIGNS_URL}">Mailjet &rsaquo; Campaigns &rsaquo; Drafts</a>.</li><li>Click <b>Send</b> (or schedule it).</li></ol>`,
@@ -94,14 +109,24 @@ async function sendReminder(mailjet, { id, subject, items }) {
   const items = await fetchItems();
   if (items.length === 0) throw new Error("No games found in the Epic feed; not creating an empty draft.");
 
+  const holiday = isHoliday(items);
+  const forced = process.env.FORCE === "1";
+  if (!holiday && !forced && nyWeekday() !== "Thu") {
+    console.log(`not Thursday in New York (${nyWeekday()}) and no holiday giveaway; no draft today`);
+    return;
+  }
+
   const date = new Date().toDateString();
-  const subject = `Claim this week's games - ${date}`;
+  const today = items.filter((i) => i.isDaily).map((i) => i.title).join(" + ");
+  const subject = holiday
+    ? FESTIVE[Math.floor(Date.now() / 864e5) % FESTIVE.length](today)
+    : `Claim this week's games - ${date}`;
   const games = items.map((i) => i.title).join(", ");
   const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${games}`;
 
   const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
   // FORCE=1 makes a new draft anyway.
-  const existing = process.env.FORCE === "1" ? null : await findExistingDraft(mailjet, games.slice(0, 250 - 16));
+  const existing = forced ? null : await findExistingDraft(mailjet, games.slice(0, 250 - 16));
   if (existing) {
     console.log(`draft ${existing.ID} "${existing.Title}" already exists for these games; not creating another (FORCE=1 to override)`);
     return;
@@ -110,7 +135,7 @@ async function sendReminder(mailjet, { id, subject, items }) {
   console.log(`created draft ${id} "${subject}" with ${items.length} games, test sent to ${REVIEWER}`);
 
   try {
-    await sendReminder(mailjet, { id, subject, items });
+    await sendReminder(mailjet, { id, subject, items, holiday });
     console.log(`reminder sent to ${REVIEWER}`);
   } catch (err) {
     // The draft exists either way, so don't fail the run over the reminder.

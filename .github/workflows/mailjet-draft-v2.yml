@@ -3,12 +3,19 @@ name: Create Mailjet Draft (V2)
 # Creates this week's Mailjet campaign draft with the new code-built email (email-v2/),
 # emails a test copy and a reminder, then updates the website (free games list, home page,
 # email cards). Nothing reaches subscribers until the draft is sent by hand in Mailjet > Campaigns.
-# Epic's free games switch over on Thursdays at 11:00 US Eastern (16:00 UTC in winter,
-# 15:00 UTC in summer), so this runs after that.
+# Epic's free games switch over at 11:00 US Eastern (16:00 UTC in winter, 15:00 UTC in
+# summer), so this runs after that, every day: create-draft.js makes a draft on Thursdays, and
+# every day during the holiday event (a new game each day). Other days it does nothing.
+# cron-job.org also starts it (GitHub's schedule runs late), at 11:17 New York time.
 on:
   schedule:
-    - cron: "17 16 * * 4" # Thursdays 16:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)
+    - cron: "17 16 * * *" # daily 16:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Make a draft now, even on a normal non-Thursday or for games already drafted"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +30,7 @@ jobs:
     env:
       MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
       MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      FORCE: ${{ inputs.force == true && '1' || '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

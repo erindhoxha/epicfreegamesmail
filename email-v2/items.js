@@ -62,6 +62,9 @@ function toItem(game) {
   const description = isMystery || game.description === title ? "" : game.description;
 
   const isFree = activeOffer?.discountSetting?.discountPercentage === 0;
+  // Over the holidays Epic gives away a new game each day, free for 24 hours (the usual ones last a week).
+  const isDaily =
+    isFree && activeOffer?.endDate && new Date(activeOffer.endDate) - new Date(activeOffer.startDate) <= 36 * 60 * 60 * 1000;
   const isDiscount = activeOffer?.discountSetting?.discountPercentage > 0;
   const price = isFree || isDiscount ? game.price?.totalPrice?.fmtPrice.originalPrice : "";
   const discountedPrice = isDiscount ? game.price?.totalPrice?.fmtPrice.discountPrice || "" : "";
@@ -84,6 +87,8 @@ function toItem(game) {
     price: price === "0" ? "" : price || "",
     discountedPrice: discountedPrice !== "0" ? discountedPrice : "",
     isFree,
+    isDaily: Boolean(isDaily),
+    isMystery,
     isDiscount: isDiscount && discountedPrice !== "0",
   };
 }
@@ -109,4 +114,7 @@ async function fetchItems() {
   return items;
 }
 
-module.exports = { fetchItems };
+// The holiday event is on when a free game is a one-day giveaway.
+const isHoliday = (items) => items.some((i) => i.isDaily);
+
+module.exports = { fetchItems, isHoliday };

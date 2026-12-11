@@ -102,8 +102,10 @@ const tag = (label) =>
   `<span class="tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:${C.tagBg};font-family:${FONT};font-size:12px;font-weight:600;color:${C.text};">${label}</span>`;
 
 function tagFor(item) {
+  if (item.isDaily) return "Free today";
   if (item.isFree) return "Free now";
   if (item.isDiscount) return "On sale";
+  if (item.isMystery) return "Coming soon";
   return "Next week";
 }
 
@@ -179,11 +181,20 @@ const footer = () => `
     ${p(`Not affiliated with Epic Games. ${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
   </td></tr>`;
 
+// Over the holidays (a one-day giveaway in the list) the email is about today's game.
+const MYSTERY_URL = "https://epicfreegamesmail.com/epic-mystery-games";
+const heading = (holiday) =>
+  holiday ? "Today's free holiday game on the Epic Games Store" : "Free this week on the Epic Games Store";
+
 function buildHtml(items, sponsor = sponsorFor()) {
   const free = items.filter((i) => i.isFree);
+  const holiday = items.some((i) => i.isDaily);
   const preheader = free.length
-    ? `Free on Epic this week: ${free.map((i) => i.title).join(", ")}`
+    ? `Free on Epic ${holiday ? "today" : "this week"}: ${free.map((i) => i.title).join(", ")}`
     : "This week's Epic Games Store deals";
+  const intro = holiday
+    ? `Epic is giving away a new game every day over the holidays, and each one is free for 24 hours. Claim today's before it ends and it's yours to keep. ${link(MYSTERY_URL, "See every holiday game so far")}.`
+    : "Claim them before the deadline and they're yours to keep.";
 
   return `<!doctype html>
 <html lang="en"><head>
@@ -198,8 +209,8 @@ ${STYLE}
   <table role="presentation" width="552" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:552px;">
     <tr><td style="padding:0 4px 24px;">
       ${p("Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
-      ${p("Free this week on the Epic Games Store", { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
-      ${p("Claim them before the deadline and they're yours to keep.", { cls: "muted", color: C.muted, margin: "0" })}
+      ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
+      ${p(intro, { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
     ${items.map(gameCard).join("")}
     ${sponsor ? sponsorCard(sponsor) : ""}
@@ -211,7 +222,9 @@ ${STYLE}
 }
 
 function buildText(items, sponsor = sponsorFor()) {
-  const lines = ["Free this week on the Epic Games Store", ""];
+  const holiday = items.some((i) => i.isDaily);
+  const lines = [heading(holiday), ""];
+  if (holiday) lines.push(`Epic is giving away a new game every day over the holidays, each free for 24 hours. Every holiday game so far: ${MYSTERY_URL}`, "");
   for (const item of items) {
     lines.push(item.title, item.status);
     if (item.url) lines.push(item.url);
