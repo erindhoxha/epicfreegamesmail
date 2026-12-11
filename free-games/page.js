@@ -260,7 +260,7 @@ function render(allGames, now, year) {
     <meta name="description" content="${esc(description)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/img/og-image.jpg" />
+    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=2" />
     <meta property="og:url" content="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Epic Free Games Mail" />
