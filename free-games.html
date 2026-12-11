@@ -52,6 +52,12 @@
       .tools input::placeholder { color: var(--muted); }
       .empty { color: var(--muted); }
 
+      .years { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+      .years a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); color: var(--text);
+                 font-size: 14px; text-decoration: none; }
+      .years a:hover { border-color: #2c3d63; color: var(--ink); }
+      .years a[aria-current] { border-color: var(--link); color: var(--ink); font-weight: 600; }
+
       details.month { border-bottom: 1px solid var(--line); }
       details.month[hidden] { display: none; }
       summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px -8px; padding: 12px; border-radius: 8px;
@@ -100,7 +106,19 @@
     <main>
       <h1>Every free game on the Epic Games Store</h1>
       <p class="lead">All 732 games Epic has given away since December 2018, and when each one was free.</p>
-      <p class="updated">Updated December 10, 2026</p>
+      <p class="updated">Updated December 11, 2026</p>
+      <nav class="years" aria-label="Free games by year">
+        <a href="/free-games" aria-current="page">All years</a>
+        <a href="/epic-free-games-2026">2026</a>
+        <a href="/epic-free-games-2025">2025</a>
+        <a href="/epic-free-games-2024">2024</a>
+        <a href="/epic-free-games-2023">2023</a>
+        <a href="/epic-free-games-2022">2022</a>
+        <a href="/epic-free-games-2021">2021</a>
+        <a href="/epic-free-games-2020">2020</a>
+        <a href="/epic-free-games-2019">2019</a>
+        <a href="/epic-mystery-games">Holiday mystery games</a>
+      </nav>
 
       <div class="tools">
         <input type="search" id="q" placeholder="Search 732 games" aria-label="Search games" />
@@ -6035,16 +6053,16 @@
             li.hidden = !match;
             if (match) shown++;
           });
-          var inYear = term || year.value === "all" || m.dataset.year === year.value;
+          var inYear = term || !year || year.value === "all" || m.dataset.year === year.value;
           m.hidden = !inYear || shown === 0;
           if (term && shown) m.open = true;
           if (!m.hidden) any = true;
         });
-        year.disabled = !!term;
+        if (year) year.disabled = !!term;
         empty.hidden = any;
       }
       q.addEventListener("input", update);
-      year.addEventListener("change", update);
+      if (year) year.addEventListener("change", update);
 
       // A link to #march-2024 opens that month.
       var linked = location.hash && document.getElementById(location.hash.slice(1));

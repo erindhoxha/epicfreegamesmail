@@ -1,5 +1,6 @@
 // Adds this week's and next week's free games from Epic's own feed to free-games/data.json,
-// then writes free-games.html (page.js) and the "Free on Epic right now" part of index.html (home.js).
+// then writes free-games.html and one page per year (page.js), epic-mystery-games.html (mystery.js)
+// and the "Epic free games this week" part of index.html (home.js).
 // Runs daily from .github/workflows/free-games-list.yml, and after each Mailjet draft. Sends nothing.
 // Usage (from the repo root): node free-games/build.js [--no-fetch]
 const fs = require("fs");
@@ -66,7 +67,9 @@ async function fetchFromEpic() {
   return entries;
 }
 
-const { render } = require("./page");
+const { render, yearPath, years } = require("./page");
+const mystery = require("./mystery");
+const ROOT = path.join(__dirname, "..");
 const { renderHome } = require("./home");
 
 const INDEX = path.join(__dirname, "..", "index.html");
@@ -86,15 +89,23 @@ function updateHome(games, now) {
   }
 }
 
-// Both pages change on every build, so tell search engines when they were last updated.
-const SITEMAP = path.join(__dirname, "..", "sitemap.xml");
-function updateSitemap(now) {
+// Tells search engines when the pages that change were last updated, and adds pages that
+// aren't listed yet (a new year's page). Past years' pages keep the date they were added.
+const SITE = "https://epicfreegamesmail.com";
+const SITEMAP = path.join(ROOT, "sitemap.xml");
+function updateSitemap(now, newestYear, allYears) {
   const day = now.toISOString().slice(0, 10);
   let xml = fs.readFileSync(SITEMAP, "utf8");
-  for (const loc of ["https://epicfreegamesmail.com/", "https://epicfreegamesmail.com/free-games"]) {
+  const changing = ["/", "/free-games", yearPath(newestYear), "/epic-mystery-games"];
+  const listed = [...changing, ...allYears.map(yearPath)];
+  for (const page of new Set(listed)) {
+    const loc = `${SITE}${page}`;
     const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
-    if (!entry.test(xml)) throw new Error(`${loc} missing from sitemap.xml`);
-    xml = xml.replace(entry, `$1${day}$2`);
+    if (!entry.test(xml)) {
+      xml = xml.replace("</urlset>", `<url>\n  <loc>${loc}</loc>\n  <lastmod>${day}</lastmod>\n</url>\n</urlset>`);
+    } else if (changing.includes(page)) {
+      xml = xml.replace(entry, `$1${day}$2`);
+    }
   }
   fs.writeFileSync(SITEMAP, xml);
 }
@@ -107,10 +118,14 @@ function updateSitemap(now) {
     fs.writeFileSync(DATA_FILE, `${JSON.stringify(games, null, 2)}\n`);
     console.log(`${result.added} new from Epic`);
   }
-  fs.writeFileSync(OUT, render(games, new Date()));
-  updateHome(games, new Date());
-  updateSitemap(new Date());
-  console.log(`${games.length} games -> free-games.html`);
+  const now = new Date();
+  fs.writeFileSync(OUT, render(games, now));
+  const allYears = years(games);
+  for (const y of allYears) fs.writeFileSync(path.join(ROOT, `${yearPath(y).slice(1)}.html`), render(games, now, y));
+  fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
+  updateHome(games, now);
+  updateSitemap(now, allYears[0], allYears);
+  console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html`);
 })().catch((err) => {
   console.error(err.message);
   process.exit(1);

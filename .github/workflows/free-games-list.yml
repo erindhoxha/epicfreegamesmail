@@ -2,7 +2,7 @@ name: Update free games list
 
 # Adds the new week's free games from Epic's feed to free-games/data.json, rebuilds
 # free-games.html and the "Free on Epic right now" part of index.html, and when a game was
-# added also redraws the email cards on the home page (img/email.png) and the example emails.
+# added also redraws the email cards on the home page (img/email.webp) and the example emails.
 # Emails nobody. Also run by "Create Mailjet Draft (V2)", so the site updates with the draft.
 # Runs every day, not just Thursdays: over the holidays Epic gives away a new game each day,
 # and each one is a "Mystery Game" until it goes live, so it can only be saved on its own day.
@@ -53,12 +53,13 @@ jobs:
           fi
           # New games: redraw the home page's email cards and the example emails too. If one of
           # these fails, the old version stays and the list is still committed.
-          node email-v2/card.js || echo "::warning::Couldn't redraw img/email.png"
+          node email-v2/card.js || echo "::warning::Couldn't redraw img/email.webp"
           node email-v2/examples.js || echo "::warning::Couldn't rebuild the example emails"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add free-games/data.json free-games.html index.html welcome.html sitemap.xml \
-            img/email.png example-email.html example-email-sponsored.html
+          git add free-games/data.json free-games.html epic-free-games-*.html epic-mystery-games.html \
+            index.html welcome.html sitemap.xml \
+            img/email.webp example-email.html example-email-sponsored.html
           if git diff --cached --quiet; then
             echo "Nothing changed"
             exit 0

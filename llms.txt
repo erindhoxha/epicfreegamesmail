@@ -12,6 +12,8 @@
 
 - [Home and signup](https://epicfreegamesmail.com/): What the newsletter is, what's free on Epic right now, how it works, FAQ and the signup form
 - [Every free Epic game](https://epicfreegamesmail.com/free-games): Every Epic Games Store giveaway since 2018, by year and month, with dates and normal prices
+- [Epic free games by year](https://epicfreegamesmail.com/epic-free-games-2026): One page per year, from 2019 to now, e.g. /epic-free-games-2025
+- [Epic mystery games](https://epicfreegamesmail.com/epic-mystery-games): The daily holiday giveaways each December, this year's and every past year's, day by day
 - [Example email](https://epicfreegamesmail.com/example-email): What a weekly email looks like
 
 ## Sister newsletters

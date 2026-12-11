@@ -1,4 +1,4 @@
-// Screenshots this week's email into img/email.png: the tilted email cards next to the
+// Screenshots this week's email into img/email.webp: the tilted email cards next to the
 // headline on the home page. Uses the same games and template as the Mailjet draft, in the
 // email's dark version (the site is navy only). Sends nothing.
 // Needs Chrome or Chromium: set CHROME to its path, or it's looked up in the usual places.
@@ -9,8 +9,10 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { fetchItems } = require("./items");
 const { buildHtml } = require("./template");
+const sharp = require("sharp");
 
-const OUT = path.join(__dirname, "..", "img", "email.png");
+// WebP, about a tenth of the PNG's size: it's the biggest thing on the home page.
+const OUT = path.join(__dirname, "..", "img", "email.webp");
 // 600x780 CSS pixels at 2x gives the 1200x1560 image the page is styled for: the header and
 // the first game, which is all the cards show.
 const WIDTH = 600;
@@ -67,9 +69,9 @@ function darkOnly(html) {
   );
   if (!fs.existsSync(shot) || fs.statSync(shot).size < 50000) throw new Error("Screenshot missing or blank; keeping the old card.");
 
-  fs.copyFileSync(shot, OUT);
+  await sharp(shot).webp({ quality: 80 }).toFile(OUT);
   fs.rmSync(dir, { recursive: true, force: true });
-  console.log(`${items[0].title} -> img/email.png`);
+  console.log(`${items[0].title} -> img/email.webp`);
 })().catch((err) => {
   console.error(err.message);
   process.exit(1);
