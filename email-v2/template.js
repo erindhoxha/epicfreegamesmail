@@ -1,7 +1,8 @@
 // Email HTML built in code for Epic Free Games Mail.
 //
 // Card per game (image, title, date, description, button), in a restrained
-// black/white/grey palette. No coloured badges or accent borders.
+// black/white/grey palette. No coloured badges or accent borders, except in the holiday
+// edition (a one-day giveaway in the list): a garland banner, green tag and button, and a ribbon.
 //
 // Light is the default (inline styles). Dark mode comes from a prefers-color-scheme
 // <style> block, which Apple Mail, iOS Mail and Outlook (mac/iOS) honour.
@@ -90,9 +91,9 @@ const p = (html, { cls = "txt", size = 15, color = C.text, margin = "0 0 12px", 
 const link = (href, label, cls = "link", color = C.link) =>
   `<a class="${cls}" href="${esc(href)}" target="_blank" style="color:${color};text-decoration:underline;text-underline-offset:2px;">${label}</a>`;
 
-const button = (href, label) => `
+const button = (href, label, bg) => `
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-    <td class="btn" bgcolor="${C.btnBg}" style="border-radius:6px;background:${C.btnBg};background-image:linear-gradient(${C.btnBg},${C.btnBg});">
+    <td${bg ? "" : ' class="btn"'} bgcolor="${bg || C.btnBg}" style="border-radius:6px;background:${bg || C.btnBg};background-image:linear-gradient(${bg || C.btnBg},${bg || C.btnBg});">
       <a href="${esc(href)}" target="_blank" style="display:inline-block;padding:12px 22px;font-family:${FONT};font-size:15px;font-weight:600;color:${C.btnText};text-decoration:none;"><span class="gm-screen"><span class="gm-diff">${label}&nbsp;&rarr;</span></span></a>
     </td>
   </tr></table>`;
@@ -100,6 +101,18 @@ const button = (href, label) => `
 // Small neutral label, e.g. "Free now" / "Next week". Grey, never coloured.
 const tag = (label) =>
   `<span class="tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:${C.tagBg};font-family:${FONT};font-size:12px;font-weight:600;color:${C.text};">${label}</span>`;
+
+// Holiday colours: green tag and button, a red and green ribbon (a red tag looked like an error). Same in light and dark mode,
+// so they have no dark-mode class.
+const RED = "#C8323C";
+const GREEN = "#1F7A4D";
+const holidayTag = (label) =>
+  `<span style="display:inline-block;padding:3px 8px;border-radius:4px;background:${GREEN};font-family:${FONT};font-size:12px;font-weight:600;color:#FFFFFF;">${label}</span>`;
+const ribbon = () =>
+  `<tr><td style="padding:0 4px 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${Array.from(
+    { length: 24 },
+    (_, i) => `<td height="6" bgcolor="${i % 2 ? GREEN : RED}" style="height:6px;line-height:6px;font-size:0;background:${i % 2 ? GREEN : RED};${i === 0 ? "border-radius:3px 0 0 3px;" : i === 23 ? "border-radius:0 3px 3px 0;" : ""}">&nbsp;</td>`,
+  ).join("")}</tr></table></td></tr>`;
 
 function tagFor(item) {
   if (item.isDaily) return "Free today";
@@ -135,12 +148,12 @@ function gameCard(item) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
       ${img}
       <tr><td class="pad" style="padding:20px 24px 24px;">
-        <p style="margin:0 0 10px;">${tag(tagFor(item))}</p>
+        <p style="margin:0 0 10px;">${item.isDaily ? holidayTag(tagFor(item)) : tag(tagFor(item))}</p>
         ${p(esc(item.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 4px", extra: "font-weight:700;line-height:1.3;" })}
         ${p(esc(dateLine(item.status)), { cls: "muted", size: 14, color: C.muted, margin: "0 0 12px" })}
         ${item.description ? p(esc(truncate(item.description)), { margin: "0 0 16px" }) : ""}
         ${priceLine(item)}
-        ${item.url ? button(item.url, item.isFree ? "Claim on Epic" : "See the deal") : ""}
+        ${item.url ? button(item.url, item.isFree ? "Claim on Epic" : "See the deal", item.isDaily ? GREEN : undefined) : ""}
       </td></tr>
     </table>
   </td></tr>`;
@@ -183,6 +196,11 @@ const footer = () => `
 
 // Over the holidays (a one-day giveaway in the list) the email is about today's game.
 const MYSTERY_URL = "https://epicfreegamesmail.com/epic-mystery-games";
+// A garland with baubles across the top (drawn by holiday-banner.js). An image, because most
+// email clients drop anything positioned at the sides. Transparent, for light and dark mode.
+const HOLIDAY_BANNER = "https://epicfreegamesmail.com/img/holiday-banner.png";
+const banner = () =>
+  `<tr><td style="padding:0 0 20px;"><img src="${HOLIDAY_BANNER}" width="552" height="75" alt="" style="display:block;width:100%;max-width:552px;height:auto;border:0;"></td></tr>`;
 const heading = (holiday) =>
   holiday ? "Today's free holiday game on the Epic Games Store" : "Free this week on the Epic Games Store";
 
@@ -207,11 +225,13 @@ ${STYLE}
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="${C.page}" style="background:${C.page};"><tr><td align="center" style="padding:32px 16px 40px;">
   <table role="presentation" width="552" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:552px;">
+    ${holiday ? banner() : ""}
     <tr><td style="padding:0 4px 24px;">
-      ${p("Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
+      ${p(holiday ? "Epic Free Games Mail &middot; Holiday edition" : "Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
       ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
       ${p(intro, { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
+    ${holiday ? ribbon() : ""}
     ${items.map(gameCard).join("")}
     ${sponsor ? sponsorCard(sponsor) : ""}
     ${steamNote()}
