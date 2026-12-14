@@ -44,10 +44,13 @@ jobs:
       - name: Update list and rebuild page
         run: node free-games/build.js
 
+      - name: Rebuild the welcome email
+        run: node email-v2/welcome-file.js || echo "::warning::Couldn't rebuild welcome-email.json"
+
       - name: Commit if the list changed
         run: |
           # The page shows "Last updated", so only commit when a game was added.
-          if git diff --quiet -- free-games/data.json index.html && [ "${{ inputs.redraw }}" != "true" ]; then
+          if git diff --quiet -- free-games/data.json index.html welcome-email.json && [ "${{ inputs.redraw }}" != "true" ]; then
             echo "No new games"
             exit 0
           fi
@@ -58,7 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add free-games/data.json free-games.html epic-free-games-*.html epic-mystery-games.html \
-            index.html welcome.html sitemap.xml \
+            index.html welcome.html welcome-email.json sitemap.xml \
             img/email.webp example-email.html example-email-sponsored.html
           if git diff --cached --quiet; then
             echo "Nothing changed"

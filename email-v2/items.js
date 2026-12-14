@@ -86,6 +86,7 @@ function toItem(game) {
     url: isFree || isDiscount ? `https://store.epicgames.com/en-US/${slugInner}/${pageSlug}` : "",
     price: price === "0" ? "" : price || "",
     discountedPrice: discountedPrice !== "0" ? discountedPrice : "",
+    endsAt: activeOffer?.endDate ? Date.parse(activeOffer.endDate) : null,
     isFree,
     isDaily: Boolean(isDaily),
     isMystery,
