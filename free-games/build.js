@@ -81,7 +81,7 @@ function updateHome(games, now) {
   if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
   fs.writeFileSync(INDEX, updated);
 
-  // The welcome page (shown after confirming a subscription) has the same section.
+  // The welcome page (shown after signing up) has the same section.
   const WELCOME = path.join(__dirname, "..", "welcome.html");
   if (fs.existsSync(WELCOME)) {
     const welcome = fs.readFileSync(WELCOME, "utf8");
