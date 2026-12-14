@@ -279,7 +279,6 @@ function buildText(items, sponsor = sponsorFor()) {
 
 // The welcome email for a new subscriber (send-welcome.js), with the games that are free right
 // now. Without any (Epic's feed is down) it links to the website's list instead.
-const SENDER_ADDRESS = "hello@epicfreegamesmail.com";
 const WELCOME_HEADING = "Thanks for signing up to Epic Free Games Mail";
 const welcomeIntro = (holiday) =>
   holiday
@@ -294,8 +293,7 @@ function buildWelcomeHtml(items) {
     `
     <tr><td style="padding:0 4px 24px;">
       ${p(WELCOME_HEADING, { cls: "ink", size: 20, color: C.ink, margin: "0 0 12px", extra: "font-weight:600;line-height:1.35;" })}
-      ${p(welcomeIntro(holiday), { margin: "0 0 12px" })}
-      ${p(`To keep the emails out of spam, add <strong class="ink" style="color:${C.ink};">${SENDER_ADDRESS}</strong> to your contacts.`, { margin: "0" })}
+      ${p(welcomeIntro(holiday), { margin: "0" })}
     </td></tr>
     <tr><td style="padding:0 4px 16px;">
       ${
@@ -317,8 +315,6 @@ function buildWelcomeText(items) {
     WELCOME_HEADING,
     "",
     welcomeIntro(free.some((i) => i.isDaily)),
-    "",
-    `To keep the emails out of spam, add ${SENDER_ADDRESS} to your contacts.`,
     "",
   ];
   if (free.length) {
