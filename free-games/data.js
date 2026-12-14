@@ -51,4 +51,4 @@ function merge(existing, incoming) {
   return { games, added };
 }
 
-module.exports = { DATA_FILE, normalise, merge };
+module.exports = { DATA_FILE, normalise, merge, isPlaceholder };

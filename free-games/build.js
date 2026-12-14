@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
 const { steamPrice } = require("./steam-price");
-const { DATA_FILE, normalise, merge } = require("./data");
+const { DATA_FILE, normalise, merge, isPlaceholder } = require("./data");
 
 const OUT = path.join(__dirname, "..", "free-games.html");
 
@@ -42,7 +42,8 @@ async function fetchFromEpic() {
     timeout: 30000,
   });
   const entries = [];
-  for (const game of res.data.data.Catalog.searchStore.elements) {
+  const elements = res.data.data.Catalog.searchStore.elements;
+  for (const game of elements) {
     const price = game.price?.totalPrice;
     for (const offer of freeOffers(game)) {
       const entry = normalise({
@@ -64,7 +65,15 @@ async function fetchFromEpic() {
     const steam = await steamPrice(entry.title);
     if (steam) Object.assign(entry, { original_price: steam.cents / 100, currency: "USD" });
   }
-  return entries;
+  // For the home page's timer. Counts Mystery Games, which aren't saved until they're revealed.
+  const starts = elements
+    .flatMap((game) => freeOffers(game).map((o) => ({ at: new Date(o.startDate).toISOString(), title: game.title })))
+    .filter((s) => new Date(s.at) > new Date())
+    .sort((a, b) => a.at.localeCompare(b.at));
+  const upcoming = starts.length
+    ? { at: starts[0].at, mystery: starts.some((s) => s.at === starts[0].at && isPlaceholder(s.title)) }
+    : null;
+  return { entries, upcoming };
 }
 
 const { render, yearPath, years } = require("./page");
@@ -75,9 +84,9 @@ const { renderHome } = require("./home");
 const INDEX = path.join(__dirname, "..", "index.html");
 
 // Replaces the "Free on Epic right now" section of the home page.
-function updateHome(games, now) {
+function updateHome(games, now, upcoming) {
   const html = fs.readFileSync(INDEX, "utf8");
-  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now));
+  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming));
   if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
   fs.writeFileSync(INDEX, updated);
 
@@ -85,7 +94,7 @@ function updateHome(games, now) {
   const WELCOME = path.join(__dirname, "..", "welcome.html");
   if (fs.existsSync(WELCOME)) {
     const welcome = fs.readFileSync(WELCOME, "utf8");
-    fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now)));
+    fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming)));
   }
 }
 
@@ -112,8 +121,11 @@ function updateSitemap(now, newestYear, allYears) {
 
 (async () => {
   let games = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+  let upcoming = null;
   if (!process.argv.includes("--no-fetch")) {
-    const result = merge(games, await fetchFromEpic());
+    const epic = await fetchFromEpic();
+    upcoming = epic.upcoming;
+    const result = merge(games, epic.entries);
     games = result.games;
     fs.writeFileSync(DATA_FILE, `${JSON.stringify(games, null, 2)}\n`);
     console.log(`${result.added} new from Epic`);
@@ -123,7 +135,7 @@ function updateSitemap(now, newestYear, allYears) {
   const allYears = years(games);
   for (const y of allYears) fs.writeFileSync(path.join(ROOT, `${yearPath(y).slice(1)}.html`), render(games, now, y));
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
-  updateHome(games, now);
+  updateHome(games, now, upcoming);
   updateSitemap(now, allYears[0], allYears);
   console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html`);
 })().catch((err) => {
