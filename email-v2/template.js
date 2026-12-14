@@ -280,12 +280,11 @@ function buildText(items, sponsor = sponsorFor()) {
 // The welcome email for a new subscriber (send-welcome.js), with the games that are free right
 // now. Without any (Epic's feed is down) it links to the website's list instead.
 const SENDER_ADDRESS = "hello@epicfreegamesmail.com";
-const WELCOME_HEADING = "You're subscribed";
+const WELCOME_HEADING = "Thanks for signing up to Epic Free Games Mail";
 const welcomeIntro = (holiday) =>
-  "Thanks for signing up to Epic Free Games Mail. " +
-  (holiday
+  holiday
     ? "Epic is giving away a new game every day over the holidays, so you'll get an email for each one. After that it's back to every Thursday."
-    : "Every Thursday, when the new free games go live on the Epic Games Store, you'll get an email with what's free and how long you have to claim it.");
+    : "Every Thursday, when the new free games go live on the Epic Games Store, you'll get an email with what's free and how long you have to claim it.";
 
 function buildWelcomeHtml(items) {
   const free = items.filter((i) => i.isFree);
@@ -294,15 +293,14 @@ function buildWelcomeHtml(items) {
     free.length ? `Free on Epic right now: ${free.map((i) => i.title).join(", ")}` : "Here's what to expect",
     `
     <tr><td style="padding:0 4px 24px;">
-      ${p("Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
-      ${p(WELCOME_HEADING, { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
+      ${p(WELCOME_HEADING, { cls: "ink", size: 20, color: C.ink, margin: "0 0 12px", extra: "font-weight:600;line-height:1.35;" })}
       ${p(welcomeIntro(holiday), { margin: "0 0 12px" })}
       ${p(`To keep the emails out of spam, add <strong class="ink" style="color:${C.ink};">${SENDER_ADDRESS}</strong> to your contacts.`, { margin: "0" })}
     </td></tr>
     <tr><td style="padding:0 4px 16px;">
       ${
         free.length
-          ? p("Free right now", { cls: "ink", size: 20, color: C.ink, margin: "0", extra: "font-weight:700;line-height:1.3;" })
+          ? p("Free right now:", { margin: "0" })
           : button(`${SITE_URL}/free-games`, "See the free games")
       }
     </td></tr>

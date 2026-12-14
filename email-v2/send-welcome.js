@@ -22,6 +22,10 @@ const WELCOMED = "efgm_welcomed"; // contact property in Mailjet: when the welco
 const LOOK_BACK = 3 * 24 * 60 * 60 * 1000; // signups older than this are left alone
 const MAX_PER_RUN = 25; // more than this at once is an import or bots, not normal signups
 const PAGE = 1000;
+// freegamesmail.com adds people to this list too, and sends its own welcome email for all the
+// stores they picked. They're skipped here, so signing up there means one email, not four.
+const COMBINED_SUBJECT = "Welcome to Free Games Mail";
+const MIN_AGE = 60 * 1000; // gives that email time to show up in Mailjet before we look for it
 
 const status = (err) => err.statusCode || err.response?.status;
 // Only the status: Mailjet's error messages can quote the address.
@@ -38,7 +42,18 @@ async function recentSignups(mailjet, since) {
     found.push(...res.body.Data);
     if (res.body.Data.length < PAGE) break;
   }
-  return found.filter((r) => r.IsActive && !r.IsUnsubscribed && Date.parse(r.SubscribedAt) >= since);
+  return found.filter((r) => {
+    const at = Date.parse(r.SubscribedAt);
+    return r.IsActive && !r.IsUnsubscribed && at >= since && at <= Date.now() - MIN_AGE;
+  });
+}
+
+async function gotCombinedWelcome(mailjet, { ContactID, SubscribedAt }) {
+  const from = Math.floor(Date.parse(SubscribedAt) / 1000) - 5 * 60;
+  const res = await mailjet
+    .get("message", v3)
+    .request({}, { Contact: ContactID, ShowSubject: true, FromTS: from, Limit: 100 });
+  return res.body.Data.some((m) => m.Subject === COMBINED_SUBJECT);
 }
 
 async function isWelcomed(mailjet, id) {
@@ -96,7 +111,7 @@ const gamesOrNone = () =>
 
   const recent = await recentSignups(mailjet, Math.max(start, Date.now() - LOOK_BACK));
   const waiting = [];
-  for (const r of recent) if (!(await isWelcomed(mailjet, r.ContactID))) waiting.push(r.ContactID);
+  for (const r of recent) if (!(await isWelcomed(mailjet, r.ContactID))) waiting.push(r);
   console.log(`${recent.length} recent signups, ${waiting.length} not welcomed yet`);
   if (!args.includes("--send") || waiting.length === 0) return;
   if (waiting.length > MAX_PER_RUN)
@@ -108,11 +123,17 @@ const gamesOrNone = () =>
   await ensureProperty(mailjet);
   const items = await gamesOrNone();
   let failed = 0;
-  for (const id of waiting) {
+  for (const signup of waiting) {
+    const id = signup.ContactID;
     let marked = false;
     try {
       const contact = (await mailjet.get("contact", v3).id(id).request()).body.Data[0];
       if (contact.IsExcludedFromCampaigns || contact.IsSpamComplaining) continue;
+      if (await gotCombinedWelcome(mailjet, signup)) {
+        await setWelcomed(mailjet, id, "freegamesmail.com");
+        console.log(`contact ${id} was welcomed by freegamesmail.com`);
+        continue;
+      }
       // Marked first: if the run dies here, someone misses a welcome email rather than getting it twice.
       await setWelcomed(mailjet, id, new Date().toISOString());
       marked = true;
