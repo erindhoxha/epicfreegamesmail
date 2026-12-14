@@ -204,16 +204,8 @@ const banner = () =>
 const heading = (holiday) =>
   holiday ? "Today's free holiday game on the Epic Games Store" : "Free this week on the Epic Games Store";
 
-function buildHtml(items, sponsor = sponsorFor()) {
-  const free = items.filter((i) => i.isFree);
-  const holiday = items.some((i) => i.isDaily);
-  const preheader = free.length
-    ? `Free on Epic ${holiday ? "today" : "this week"}: ${free.map((i) => i.title).join(", ")}`
-    : "This week's Epic Games Store deals";
-  const intro = holiday
-    ? `Epic is giving away a new game every day over the holidays, and each one is free for 24 hours. Claim today's before it ends and it's yours to keep. ${link(MYSTERY_URL, "See every holiday game so far")}.`
-    : "Claim them before the deadline and they're yours to keep.";
-
+// The page around the rows: styles, hidden preview text and the 552px column.
+function page(preheader, rows) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -225,7 +217,24 @@ ${STYLE}
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="${C.page}" style="background:${C.page};"><tr><td align="center" style="padding:32px 16px 40px;">
   <table role="presentation" width="552" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:552px;">
-    ${holiday ? banner() : ""}
+${rows}  </table>
+</td></tr></table>
+</body></html>`;
+}
+
+function buildHtml(items, sponsor = sponsorFor()) {
+  const free = items.filter((i) => i.isFree);
+  const holiday = items.some((i) => i.isDaily);
+  const preheader = free.length
+    ? `Free on Epic ${holiday ? "today" : "this week"}: ${free.map((i) => i.title).join(", ")}`
+    : "This week's Epic Games Store deals";
+  const intro = holiday
+    ? `Epic is giving away a new game every day over the holidays, and each one is free for 24 hours. Claim today's before it ends and it's yours to keep. ${link(MYSTERY_URL, "See every holiday game so far")}.`
+    : "Claim them before the deadline and they're yours to keep.";
+
+  return page(
+    preheader,
+    `    ${holiday ? banner() : ""}
     <tr><td style="padding:0 4px 24px;">
       ${p(holiday ? "Epic Free Games Mail &middot; Holiday edition" : "Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
       ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
@@ -236,9 +245,8 @@ ${STYLE}
     ${sponsor ? sponsorCard(sponsor) : ""}
     ${steamNote()}
     ${footer()}
-  </table>
-</td></tr></table>
-</body></html>`;
+`,
+  );
 }
 
 function buildText(items, sponsor = sponsorFor()) {
@@ -269,4 +277,65 @@ function buildText(items, sponsor = sponsorFor()) {
   return lines.join("\n");
 }
 
-module.exports = { buildHtml, buildText };
+// The welcome email for a new subscriber (send-welcome.js), with the games that are free right
+// now. Without any (Epic's feed is down) it links to the website's list instead.
+const SENDER_ADDRESS = "hello@epicfreegamesmail.com";
+const WELCOME_HEADING = "You're subscribed";
+const welcomeIntro = (holiday) =>
+  "Thanks for signing up to Epic Free Games Mail. " +
+  (holiday
+    ? "Epic is giving away a new game every day over the holidays, so you'll get an email for each one. After that it's back to every Thursday."
+    : "Every Thursday, when the new free games go live on the Epic Games Store, you'll get an email with what's free and how long you have to claim it.");
+
+function buildWelcomeHtml(items) {
+  const free = items.filter((i) => i.isFree);
+  const holiday = free.some((i) => i.isDaily);
+  return page(
+    free.length ? `Free on Epic right now: ${free.map((i) => i.title).join(", ")}` : "Here's what to expect",
+    `
+    <tr><td style="padding:0 4px 24px;">
+      ${p("Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
+      ${p(WELCOME_HEADING, { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
+      ${p(welcomeIntro(holiday), { margin: "0 0 12px" })}
+      ${p(`To keep the emails out of spam, add <strong class="ink" style="color:${C.ink};">${SENDER_ADDRESS}</strong> to your contacts.`, { margin: "0" })}
+    </td></tr>
+    <tr><td style="padding:0 4px 16px;">
+      ${
+        free.length
+          ? p("Free right now", { cls: "ink", size: 20, color: C.ink, margin: "0", extra: "font-weight:700;line-height:1.3;" })
+          : button(`${SITE_URL}/free-games`, "See the free games")
+      }
+    </td></tr>
+    ${free.map(gameCard).join("")}
+    ${steamNote()}
+    ${footer()}
+`,
+  );
+}
+
+function buildWelcomeText(items) {
+  const free = items.filter((i) => i.isFree);
+  const lines = [
+    WELCOME_HEADING,
+    "",
+    welcomeIntro(free.some((i) => i.isDaily)),
+    "",
+    `To keep the emails out of spam, add ${SENDER_ADDRESS} to your contacts.`,
+    "",
+  ];
+  if (free.length) {
+    lines.push("Free right now:", "");
+    for (const item of free) lines.push(item.title, item.status, item.url, "");
+  } else lines.push(`See the free games: ${SITE_URL}/free-games`, "");
+  lines.push(
+    `I also run a Steam version: ${STEAM_URL}`,
+    `and a GOG version: ${GOG_URL}`,
+    "",
+    "Erind",
+    "",
+    "Unsubscribe: [[UNSUB_LINK_EN]]",
+  );
+  return lines.join("\n");
+}
+
+module.exports = { buildHtml, buildText, buildWelcomeHtml, buildWelcomeText };

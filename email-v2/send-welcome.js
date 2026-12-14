@@ -1,0 +1,132 @@
+// Sends the welcome email to people who just signed up to the Epic list, once each.
+// Started every 10 minutes by cron-job.org (.github/workflows/welcome-email.yml).
+//
+// Usage (from the repo root):
+//   node email-v2/send-welcome.js                  count who would get it; sends nothing
+//   node email-v2/send-welcome.js --test [address] send one copy to you (TEST_EMAIL)
+//   node email-v2/send-welcome.js --send           email the new subscribers
+//
+// WELCOME_SINCE (an ISO date, a repository variable on GitHub) is the on switch: only signups
+// after it get the email, and without it nobody does. The repo and its logs are public, so
+// never print an address here; contacts are logged by their Mailjet ID.
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
+const Mailjet = require("node-mailjet");
+const { fetchItems } = require("./items");
+const { buildWelcomeHtml, buildWelcomeText } = require("./template");
+
+const CONTACT_LIST_ID = 10422731; // EpicFreeGamesMail list
+const FROM = { Email: "hello@epicfreegamesmail.com", Name: "EFGM Newsletter" };
+const SUBJECT = "You're subscribed to Epic Free Games Mail";
+const WELCOMED = "efgm_welcomed"; // contact property in Mailjet: when the welcome email was sent
+const LOOK_BACK = 3 * 24 * 60 * 60 * 1000; // signups older than this are left alone
+const MAX_PER_RUN = 25; // more than this at once is an import or bots, not normal signups
+const PAGE = 1000;
+
+const status = (err) => err.statusCode || err.response?.status;
+// Only the status: Mailjet's error messages can quote the address.
+const reason = (err) => (status(err) ? `Mailjet ${status(err)}` : err.code || "no response");
+
+const v3 = { version: "v3" };
+
+async function recentSignups(mailjet, since) {
+  const found = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const res = await mailjet
+      .get("listrecipient", v3)
+      .request({}, { ContactsList: CONTACT_LIST_ID, Limit: PAGE, Offset: offset });
+    found.push(...res.body.Data);
+    if (res.body.Data.length < PAGE) break;
+  }
+  return found.filter((r) => r.IsActive && !r.IsUnsubscribed && Date.parse(r.SubscribedAt) >= since);
+}
+
+async function isWelcomed(mailjet, id) {
+  const res = await mailjet.get("contactdata", v3).id(id).request();
+  return (res.body.Data[0]?.Data || []).some((d) => d.Name === WELCOMED && d.Value);
+}
+
+const setWelcomed = (mailjet, id, value) =>
+  mailjet.put("contactdata", v3).id(id).request({ Data: [{ Name: WELCOMED, Value: value }] });
+
+async function ensureProperty(mailjet) {
+  const res = await mailjet.get("contactmetadata", v3).request({}, { Limit: 1000 });
+  if (res.body.Data.some((d) => d.Name === WELCOMED)) return;
+  await mailjet.post("contactmetadata", v3).request({ Datatype: "str", Name: WELCOMED, NameSpace: "static" });
+}
+
+const sendTo = (mailjet, email, items, subject = SUBJECT) =>
+  mailjet.post("send", { version: "v3.1" }).request({
+    Messages: [
+      {
+        From: FROM,
+        To: [{ Email: email }],
+        Subject: subject,
+        HTMLPart: buildWelcomeHtml(items),
+        TextPart: buildWelcomeText(items),
+        TemplateLanguage: true, // lets Mailjet fill in [[UNSUB_LINK_EN]]
+        CustomCampaign: subject === SUBJECT ? "efgm-welcome" : "efgm-welcome-test",
+      },
+    ],
+  });
+
+// The welcome email is still worth sending if Epic's feed is down.
+const gamesOrNone = () =>
+  fetchItems().catch(() => {
+    console.error("Epic feed failed; sending without games");
+    return [];
+  });
+
+(async () => {
+  const { MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE, WELCOME_SINCE } = process.env;
+  if (!MJ_APIKEY_PUBLIC || !MJ_APIKEY_PRIVATE) throw new Error("MJ_APIKEY_PUBLIC / MJ_APIKEY_PRIVATE missing");
+  const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
+
+  const args = process.argv.slice(2);
+  if (args.includes("--test")) {
+    const to = args.find((a) => a.includes("@")) || process.env.TEST_EMAIL || "hello@erindhoxha.dev";
+    const res = await sendTo(mailjet, to, await gamesOrNone(), `[TEST] ${SUBJECT}`);
+    console.log(`test: ${res.body.Messages[0].Status}`);
+    return;
+  }
+
+  if (!WELCOME_SINCE) return console.log("WELCOME_SINCE is not set, so welcome emails are off.");
+  const start = Date.parse(WELCOME_SINCE);
+  if (Number.isNaN(start)) throw new Error("WELCOME_SINCE is not a date, e.g. 2026-12-14T18:00:00Z");
+
+  const recent = await recentSignups(mailjet, Math.max(start, Date.now() - LOOK_BACK));
+  const waiting = [];
+  for (const r of recent) if (!(await isWelcomed(mailjet, r.ContactID))) waiting.push(r.ContactID);
+  console.log(`${recent.length} recent signups, ${waiting.length} not welcomed yet`);
+  if (!args.includes("--send") || waiting.length === 0) return;
+  if (waiting.length > MAX_PER_RUN)
+    throw new Error(
+      `${waiting.length} at once is over the limit of ${MAX_PER_RUN}, so nothing was sent. ` +
+        "If it was an import, set WELCOME_SINCE to a time after it.",
+    );
+
+  await ensureProperty(mailjet);
+  const items = await gamesOrNone();
+  let failed = 0;
+  for (const id of waiting) {
+    let marked = false;
+    try {
+      const contact = (await mailjet.get("contact", v3).id(id).request()).body.Data[0];
+      if (contact.IsExcludedFromCampaigns || contact.IsSpamComplaining) continue;
+      // Marked first: if the run dies here, someone misses a welcome email rather than getting it twice.
+      await setWelcomed(mailjet, id, new Date().toISOString());
+      marked = true;
+      await sendTo(mailjet, contact.Email, items);
+      console.log(`welcomed contact ${id}`);
+    } catch (err) {
+      failed++;
+      console.error(`contact ${id} failed: ${reason(err)}`);
+      // Mailjet refused it, so it wasn't sent: try again next run. With no answer it may have been.
+      if (marked && status(err)) await setWelcomed(mailjet, id, "").catch(() => {});
+    }
+  }
+  if (failed) throw new Error(`${failed} of ${waiting.length} failed`);
+})().catch((err) => {
+  console.error(status(err) ? reason(err) : err.message);
+  process.exit(1);
+});
