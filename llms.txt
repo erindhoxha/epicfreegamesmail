@@ -4,7 +4,7 @@
 
 - Epic Games Store gives away new games every Thursday at 11 AM Eastern (4 PM UK time). Each game usually stays free for a week, until the next ones go live; holiday giveaways can be shorter.
 - A game claimed while it's free stays in the player's Epic library for good.
-- The newsletter email arrives the same Thursday the new games go live. Signing up takes just an email address.
+- The newsletter email arrives the same Thursday the new games go live. Signing up takes an email address and a confirmation click.
 - The site keeps a full list of every game Epic has given away since 2018, updated daily.
 - Not affiliated with Epic Games, Inc.
 
