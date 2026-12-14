@@ -2,9 +2,8 @@ name: Weekly sponsor leads email
 
 # Emails a list of indie games launching soon on Steam, with their public contact
 # details, to TEST_EMAIL. Nothing is sent to developers or subscribers from here.
+# cron-job.org starts it on Saturdays at 09:00 Berlin time (GitHub's schedule runs hours late).
 on:
-  schedule:
-    - cron: "37 8 * * 6" # Saturdays 08:37 UTC (odd minute: GitHub delays or drops :00/:30 runs)
   workflow_dispatch:
 
 permissions:
