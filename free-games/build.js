@@ -67,12 +67,11 @@ async function fetchFromEpic() {
   }
   // For the home page's timer. Counts Mystery Games, which aren't saved until they're revealed.
   const starts = elements
-    .flatMap((game) => freeOffers(game).map((o) => ({ at: new Date(o.startDate).toISOString(), title: game.title })))
+    .flatMap((game) => freeOffers(game).map((o) => ({ at: new Date(o.startDate).toISOString(), title: game.title, image: pickImage(game) })))
     .filter((s) => new Date(s.at) > new Date())
     .sort((a, b) => a.at.localeCompare(b.at));
-  const upcoming = starts.length
-    ? { at: starts[0].at, mystery: starts.some((s) => s.at === starts[0].at && isPlaceholder(s.title)) }
-    : null;
+  const mystery = starts.find((s) => s.at === starts[0].at && isPlaceholder(s.title));
+  const upcoming = starts.length ? { at: starts[0].at, mystery: Boolean(mystery), image: mystery?.image || "" } : null;
   return { entries, upcoming };
 }
 

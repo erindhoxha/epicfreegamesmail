@@ -236,7 +236,7 @@ function buildHtml(items, sponsor = sponsorFor()) {
     preheader,
     `    ${holiday ? banner() : ""}
     <tr><td style="padding:0 4px 24px;">
-      ${p(holiday ? "Epic Free Games Mail &middot; Holiday edition" : "Epic Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
+      ${p("Epic Free Games Mail", { cls: "muted", size: 16, color: C.muted, margin: "0 0 10px" })}
       ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
       ${p(intro, { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
