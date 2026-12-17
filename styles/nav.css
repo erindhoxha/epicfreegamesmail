@@ -64,8 +64,8 @@
   background: #2a63c9;
   color: #fff;
 }
-/* Narrow phones: keep the logo, drop the name so the links fit on one line. */
-@media (max-width: 480px) {
+/* Narrow screens: keep the logo, drop the name so the links fit on one line. */
+@media (max-width: 560px) {
   .site-nav-brand span {
     display: none;
   }
