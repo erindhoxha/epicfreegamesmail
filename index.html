@@ -144,24 +144,34 @@
             </span>
             <span class="hidden shrink-0 pr-2 text-sm font-semibold text-link group-hover:underline sm:inline">Claim &rarr;</span>
           </a>
-          <div id="countdown" data-next="2026-12-18T16:00:00.000Z" class="mt-4 w-full md:max-w-md rounded-lg border border-navy-line bg-navy-raised p-3">
+          <div id="countdown" data-next="2026-12-18T16:00:00.000Z" class="mt-4 w-full md:max-w-md">
             <div data-running>
-              <h3 class="font-bold text-ink">Next free game: Mystery Game</h3>
-              <p data-when class="text-sm text-muted">Dec 18, 4 PM GMT</p>
-              <p class="mt-1 text-sm text-muted">Secret until it goes live. <a href="/epic-mystery-games" class="text-link underline">Past mystery games</a></p>
-              <div data-clock hidden>
-                <div role="timer" class="mt-3 grid grid-cols-4 gap-2 text-center">
-                  <span class="rounded-md bg-navy-hover py-1"><span data-days class="block text-xl font-bold tabular-nums text-ink">00</span><span class="block text-xs text-muted">days</span></span>
-                  <span class="rounded-md bg-navy-hover py-1"><span data-hours class="block text-xl font-bold tabular-nums text-ink">00</span><span class="block text-xs text-muted">hours</span></span>
-                  <span class="rounded-md bg-navy-hover py-1"><span data-minutes class="block text-xl font-bold tabular-nums text-ink">00</span><span class="block text-xs text-muted">min</span></span>
-                  <span class="rounded-md bg-navy-hover py-1"><span data-seconds class="block text-xl font-bold tabular-nums text-ink">00</span><span class="block text-xs text-muted">sec</span></span>
-                </div>
-              </div>
+              <a href="/epic-mystery-games" class="flex items-center gap-4 rounded-lg border border-dashed border-muted p-3 hover:border-link">
+                <span class="relative flex h-[63px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-navy-hover text-xl font-bold text-muted" aria-hidden="true">?</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-bold text-ink">Mystery Game</span>
+                  <span data-when class="block text-sm text-muted">Free Dec 18, 4 PM GMT</span>
+                  <span data-clock hidden><span role="timer" class="block text-xl font-bold tabular-nums text-white"></span></span>
+                </span>
+              </a>
             </div>
             <p data-live hidden>The next free game should be live now. <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener" class="text-link underline">See it on Epic</a></p>
           </div>
           <script src="/countdown.js" defer></script>
-          <a href="/free-games" class="mt-4 inline-flex items-center gap-2 rounded-md border border-navy-line bg-navy-raised px-4 py-2 font-semibold text-ink hover:border-link hover:bg-navy-hover">See every free game since 2018 <span aria-hidden="true">&rarr;</span></a>
+          <nav aria-labelledby="by-year" class="mt-6 w-full md:max-w-md">
+            <h3 id="by-year" class="font-bold text-ink">Every free game since 2018</h3>
+            <div class="mt-3 grid grid-cols-4 gap-px overflow-hidden rounded-lg border border-navy-line bg-navy-line text-center">
+              <a href="/epic-free-games-2026" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2026</span> <span class="block text-xs text-muted">87 games</span></a>
+              <a href="/epic-free-games-2025" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2025</span> <span class="block text-xs text-muted">97 games</span></a>
+              <a href="/epic-free-games-2024" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2024</span> <span class="block text-xs text-muted">93 games</span></a>
+              <a href="/epic-free-games-2023" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2023</span> <span class="block text-xs text-muted">91 games</span></a>
+              <a href="/epic-free-games-2022" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2022</span> <span class="block text-xs text-muted">101 games</span></a>
+              <a href="/epic-free-games-2021" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2021</span> <span class="block text-xs text-muted">90 games</span></a>
+              <a href="/epic-free-games-2020" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2020</span> <span class="block text-xs text-muted">103 games</span></a>
+              <a href="/epic-free-games-2019" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">2019</span> <span class="block text-xs text-muted">69 games</span></a>
+            </div>
+            <a href="/free-games" class="mt-3 inline-block text-sm text-link underline">See them all in one list</a>
+          </nav>
         </div>
         <!-- free-now:end -->
         <div>

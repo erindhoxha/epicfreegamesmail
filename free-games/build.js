@@ -84,9 +84,9 @@ const { renderHome } = require("./home");
 const INDEX = path.join(__dirname, "..", "index.html");
 
 // Replaces the "Free on Epic right now" section of the home page.
-function updateHome(games, now, upcoming) {
+function updateHome(games, now, upcoming, allYears) {
   const html = fs.readFileSync(INDEX, "utf8");
-  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming));
+  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, allYears));
   if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
   fs.writeFileSync(INDEX, updated);
 
@@ -135,7 +135,7 @@ function updateSitemap(now, newestYear, allYears) {
   const allYears = years(games);
   for (const y of allYears) fs.writeFileSync(path.join(ROOT, `${yearPath(y).slice(1)}.html`), render(games, now, y));
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
-  updateHome(games, now, upcoming);
+  updateHome(games, now, upcoming, allYears);
   updateSitemap(now, allYears[0], allYears);
   console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html`);
 })().catch((err) => {

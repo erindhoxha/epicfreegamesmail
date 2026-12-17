@@ -1,6 +1,8 @@
 // The "Epic free games this week" section of the home page. build.js writes it into index.html
 // between the <!-- free-now:start --> and <!-- free-now:end --> markers every Thursday,
 // so it's plain HTML (no loading, and search engines see it). Same card style as the email.
+const { yearPath } = require("./page");
+
 const esc = (value = "") =>
   String(value).replace(
     /[&<>"']/g,
@@ -42,41 +44,63 @@ function card(g) {
           </a>`;
 }
 
-// The next free game, with a timer. countdown.js runs the timer; without it, only the time shows.
-function nextGame({ at, titles, mystery }) {
-  const unit = (name, label) =>
-    `<span class="rounded-md bg-navy-hover py-1"><span data-${name} class="block text-xl font-bold tabular-nums text-ink">00</span><span class="block text-xs text-muted">${label}</span></span>`;
-  const name = [...titles, ...(mystery ? ["Mystery Game"] : [])].map(esc).join(", ");
-  const note = mystery
-    ? `
-              <p class="mt-1 text-sm text-muted">Secret until it goes live. <a href="/epic-mystery-games" class="text-link underline">Past mystery games</a></p>`
-    : "";
+// The next free game, with a timer: the same shape as the card above it, but with a dashed border
+// and no fill, as it isn't out yet. A Mystery Game has a "?" for a picture and links to the past ones.
+// countdown.js runs the timer; without it, only the time shows.
+function nextGame({ at, next, mystery }) {
+  const name = [...next.map((g) => g.title), ...(mystery ? ["Mystery Game"] : [])].join(", ") || "Next free game";
+  const game = mystery ? null : next[0];
+  const href = mystery ? "/epic-mystery-games" : game?.url || "https://store.epicgames.com/en-US/free-games";
+  const target = mystery ? "" : ' target="_blank" rel="noopener"';
+  const img = game?.image ? `<img src="${esc(game.image)}" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
   return `
-          <div id="countdown" data-next="${at}" class="mt-4 w-full md:max-w-md rounded-lg border border-navy-line bg-navy-raised p-3">
+          <div id="countdown" data-next="${at}" class="mt-4 w-full md:max-w-md">
             <div data-running>
-              <h3 class="font-bold text-ink">${name ? `Next free game: ${name}` : "Next free game"}</h3>
-              <p data-when class="text-sm text-muted">${esc(when(at))}</p>${note}
-              <div data-clock hidden>
-                <div role="timer" class="mt-3 grid grid-cols-4 gap-2 text-center">
-                  ${[["days", "days"], ["hours", "hours"], ["minutes", "min"], ["seconds", "sec"]].map((u) => unit(...u)).join("\n                  ")}
-                </div>
-              </div>
+              <a href="${esc(href)}"${target} class="flex items-center gap-4 rounded-lg border border-dashed border-muted p-3 hover:border-link">
+                <span class="relative flex h-[63px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-navy-hover text-xl font-bold text-muted" aria-hidden="true">?${img}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-bold text-ink">${esc(name)}</span>
+                  <span data-when class="block text-sm text-muted">Free ${esc(when(at))}</span>
+                  <span data-clock hidden><span role="timer" class="block text-xl font-bold tabular-nums text-white"></span></span>
+                </span>
+              </a>
             </div>
             <p data-live hidden>The next free game should be live now. <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener" class="text-link underline">See it on Epic</a></p>
           </div>
           <script src="/countdown.js" defer></script>`;
 }
 
+// A panel linking to each year's page, with how many games it has, so visitors and search engines
+// can reach them from the home page. Latest 8 only, to fill two rows; the full list links to the rest.
+function yearGrid(games, years) {
+  const count = (y) => games.filter((g) => new Date(g.free_from).getUTCFullYear() === y).length;
+  return `
+          <nav aria-labelledby="by-year" class="mt-6 w-full md:max-w-md">
+            <h3 id="by-year" class="font-bold text-ink">Every free game since 2018</h3>
+            <div class="mt-3 grid grid-cols-4 gap-px overflow-hidden rounded-lg border border-navy-line bg-navy-line text-center">${years
+              .slice(0, 8)
+              .map((y) => `
+              <a href="${yearPath(y)}" class="bg-navy-raised py-2 hover:bg-navy-hover"><span class="block font-bold text-ink">${y}</span> <span class="block text-xs text-muted">${count(y)} games</span></a>`)
+              .join("")}
+            </div>
+            <a href="/free-games" class="mt-3 inline-block text-sm text-link underline">See them all in one list</a>
+          </nav>`;
+}
+
+const LIST_BUTTON = `
+          <a href="/free-games" class="mt-4 inline-flex items-center gap-2 rounded-md border border-navy-line bg-navy-raised px-4 py-2 font-semibold text-ink hover:border-link hover:bg-navy-hover">See every free game since 2018 <span aria-hidden="true">&rarr;</span></a>`;
+
+// years: the years to link to (home page only; the welcome page has a button to the full list instead).
 // upcoming: { at, mystery } from Epic's feed: when the next free game starts, and whether it's a
 // Mystery Game (those aren't in games). Without it, the next one starts when a current one ends.
-function renderHome(games, now, upcoming) {
+function renderHome(games, now, upcoming, years = []) {
   const current = games
     .filter((g) => g.url && new Date(g.free_from) <= now && (!g.free_until || new Date(g.free_until) > now))
     .sort((a, b) => a.free_from.localeCompare(b.free_from));
   const starts = games.map((g) => g.free_from).filter((iso) => new Date(iso) > now);
   const ends = current.map((g) => g.free_until).filter(Boolean);
   const at = upcoming?.at || [...starts, ...ends].sort()[0];
-  const titles = games.filter((g) => g.free_from === at).map((g) => g.title);
+  const next = games.filter((g) => g.free_from === at);
 
   const cards = current.length
     ? current.map(card).join("")
@@ -86,8 +110,7 @@ function renderHome(games, now, upcoming) {
   return `<!-- free-now:start (generated by free-games/build.js, don't edit by hand) -->
         <div>
           <h2 class="text-xl font-bold text-ink">Epic free games this week</h2>
-          <p class="mt-1 text-sm text-muted">Claim it before it ends and it's yours to keep.</p>${cards}${at ? nextGame({ at, titles, mystery: upcoming?.mystery }) : ""}
-          <a href="/free-games" class="mt-4 inline-flex items-center gap-2 rounded-md border border-navy-line bg-navy-raised px-4 py-2 font-semibold text-ink hover:border-link hover:bg-navy-hover">See every free game since 2018 <span aria-hidden="true">&rarr;</span></a>
+          <p class="mt-1 text-sm text-muted">Claim it before it ends and it's yours to keep.</p>${cards}${at ? nextGame({ at, next, mystery: upcoming?.mystery }) : ""}${years.length ? yearGrid(games, years) : LIST_BUTTON}
         </div>
         <!-- free-now:end -->`;
 }

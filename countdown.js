@@ -5,6 +5,7 @@
   if (!box) return;
   var next = new Date(box.dataset.next);
   var part = function (name) { return box.querySelector("[data-" + name + "]"); };
+  var clock = box.querySelector("[role=timer]");
   var timer;
 
   function show() {
@@ -16,12 +17,14 @@
       part("live").hidden = false;
       return;
     }
-    var values = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
-    for (var name in values) part(name).textContent = String(values[name]).padStart(2, "0");
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var days = Math.floor(left / 86400);
+    clock.textContent =
+      (days ? days + "d " : "") + pad(Math.floor(left / 3600) % 24) + "h " + pad(Math.floor(left / 60) % 60) + "m " + pad(left % 60) + "s";
   }
 
   part("when").textContent =
-    next.toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " your time";
+    "Free " + next.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " your time";
   part("clock").hidden = false;
   timer = setInterval(show, 1000);
   show();
