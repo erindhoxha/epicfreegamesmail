@@ -179,6 +179,44 @@ function sponsorCard(s) {
   </td></tr>`;
 }
 
+// Other games free on Epic that aren't its own giveaway (free-games/extras.js): a small two-column
+// grid, so they don't compete with the main game. GamerPower's terms ask for a link back: it's in the footer.
+const GAMERPOWER_URL = "https://www.gamerpower.com";
+const shortDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const dollars = (g) => (g.original_price ? `$${g.original_price.toFixed(2)}` : "");
+
+function extraCell(g) {
+  const url = esc(g.url);
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
+          ${g.image ? `<tr><td><a href="${url}" target="_blank"><img src="${esc(g.image)}" width="268" alt="" style="display:block;width:100%;max-width:268px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>` : ""}
+          <tr><td style="padding:10px 12px 12px;">
+            <p class="ink" style="margin:0 0 2px;font-family:${FONT};font-size:15px;font-weight:600;line-height:1.35;color:${C.ink};"><a href="${url}" target="_blank" style="color:${C.ink};text-decoration:none;">${esc(g.title)}</a></p>
+            ${p(`${dollars(g) ? `<span style="text-decoration:line-through;">${dollars(g)}</span>&nbsp; ` : ""}Until ${shortDate(g.free_until)}`, { cls: "muted", size: 13, color: C.muted, margin: "0" })}
+          </td></tr>
+        </table>`;
+}
+
+function extrasGrid(extras) {
+  if (!extras.length) return "";
+  const rows = [];
+  for (let i = 0; i < extras.length; i += 2) rows.push(extras.slice(i, i + 2));
+  return `
+  <tr><td style="padding:12px 4px 12px;">
+    ${p("Also free on Epic", { cls: "ink", size: 18, color: C.ink, margin: "0 0 2px", extra: "font-weight:700;line-height:1.3;" })}
+    ${p("Smaller games you can claim and keep too.", { cls: "muted", size: 14, color: C.muted, margin: "0" })}
+  </td></tr>
+  <tr><td style="padding:0 0 8px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">${rows
+      .map(([a, b]) => `
+      <tr>
+        <td width="50%" valign="top" style="padding:0 6px 12px 0;">${extraCell(a)}</td>
+        <td width="50%" valign="top" style="padding:0 0 12px 6px;">${b ? extraCell(b) : "&nbsp;"}</td>
+      </tr>`)
+      .join("")}
+    </table>
+  </td></tr>`;
+}
+
 const steamNote = () => `
   <tr><td style="padding:12px 4px 8px;">
     ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a ${link(STEAM_URL, "Steam version")} that emails you when Steam games go 100% off or are free for the weekend, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too.`, { margin: "0 0 14px" })}
@@ -186,12 +224,13 @@ const steamNote = () => `
     ${p("Erind", { cls: "ink", color: C.ink, margin: "0", extra: "font-weight:600;" })}
   </td></tr>`;
 
-const footer = () => `
+// credit: adds the link to GamerPower, for an email with the extra games.
+const footer = (credit) => `
   <tr><td style="padding:24px 4px 0;"><div class="rule" style="border-top:1px solid ${C.border};font-size:0;line-height:0;">&nbsp;</div></td></tr>
   <tr><td style="padding:16px 4px 0;">
     ${p(`You're getting this because you signed up at ${link(SITE_URL, "epicfreegamesmail.com", "muted", C.muted)}.`, { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
     ${p(link("[[UNSUB_LINK_EN]]", "Unsubscribe", "muted", C.muted), { cls: "muted", size: 12, color: C.muted, margin: "0 0 4px" })}
-    ${p(`Not affiliated with Epic Games. ${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
+    ${p(`Not affiliated with Epic Games. ${credit ? `Extra games via ${link(GAMERPOWER_URL, "GamerPower", "muted", C.muted)}. ` : ""}${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
   </td></tr>`;
 
 // Over the holidays (a one-day giveaway in the list) the email is about today's game.
@@ -222,7 +261,8 @@ ${rows}  </table>
 </body></html>`;
 }
 
-function buildHtml(items, sponsor = sponsorFor()) {
+// extras: the small "Also free on Epic" grid, from fetchExtras() in free-games/extras.js.
+function buildHtml(items, sponsor = sponsorFor(), extras = []) {
   const free = items.filter((i) => i.isFree);
   const holiday = items.some((i) => i.isDaily);
   const preheader = free.length
@@ -243,13 +283,14 @@ function buildHtml(items, sponsor = sponsorFor()) {
     ${holiday ? ribbon() : ""}
     ${items.map(gameCard).join("")}
     ${sponsor ? sponsorCard(sponsor) : ""}
+    ${extrasGrid(extras)}
     ${steamNote()}
-    ${footer()}
+    ${footer(extras.length > 0)}
 `,
   );
 }
 
-function buildText(items, sponsor = sponsorFor()) {
+function buildText(items, sponsor = sponsorFor(), extras = []) {
   const holiday = items.some((i) => i.isDaily);
   const lines = [heading(holiday), ""];
   if (holiday) lines.push(`Epic is giving away a new game every day over the holidays, each free for 24 hours. Every holiday game so far: ${MYSTERY_URL}`, "");
@@ -263,6 +304,10 @@ function buildText(items, sponsor = sponsorFor()) {
     if (sponsor.description) lines.push(truncate(sponsor.description));
     lines.push(sponsor.url, "");
   }
+  if (extras.length) {
+    lines.push("Also free on Epic:", "");
+    for (const g of extras) lines.push(`${g.title}, until ${shortDate(g.free_until)}`, g.url, "");
+  }
   lines.push(
     "P.S. I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend, and a GOG version for free GOG games:",
     `Steam: ${STEAM_URL}`,
@@ -273,6 +318,7 @@ function buildText(items, sponsor = sponsorFor()) {
     "",
     "Unsubscribe: [[UNSUB_LINK_EN]]",
     `Advertise in this email: ${ADVERTISE_URL}`,
+    ...(extras.length ? [`Extra games via GamerPower: ${GAMERPOWER_URL}`] : []),
   );
   return lines.join("\n");
 }

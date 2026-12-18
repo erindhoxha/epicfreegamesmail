@@ -6,6 +6,7 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const Mailjet = require("node-mailjet");
 const { fetchItems } = require("./items");
+const { fetchExtras } = require("../free-games/extras");
 const { buildHtml, buildText } = require("./template");
 
 const CONTACT_LIST_ID = 10422731;
@@ -24,9 +25,10 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const items = await fetchItems();
   if (items.length === 0) throw new Error("No games found in the Epic feed; not sending an empty email.");
 
+  const extras = await fetchExtras(items);
   const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
-  const html = buildHtml(items);
-  const text = buildText(items);
+  const html = buildHtml(items, undefined, extras);
+  const text = buildText(items, undefined, extras);
   const subject = `Claim this week's games - ${new Date().toDateString()}`;
 
   let offset = 0;

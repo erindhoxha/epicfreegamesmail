@@ -1,6 +1,7 @@
 name: Update free games list
 
-# Adds the new week's free games from Epic's feed to free-games/data.json, rebuilds
+# Adds the new week's free games from Epic's feed to free-games/data.json, finds other free games on
+# Epic through GamerPower (free-games/extras.json), rebuilds
 # free-games.html and the "Free on Epic right now" part of index.html, and when a game was
 # added also redraws the email cards on the home page (img/email.webp) and the example emails.
 # Emails nobody. Also run by "Create Mailjet Draft (V2)", so the site updates with the draft.
@@ -60,7 +61,7 @@ jobs:
           node email-v2/examples.js || echo "::warning::Couldn't rebuild the example emails"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add free-games/data.json free-games.html epic-free-games-*.html epic-mystery-games.html \
+          git add free-games/data.json free-games/extras.json free-games.html epic-free-games-*.html epic-mystery-games.html \
             index.html welcome.html welcome-email.json sitemap.xml \
             img/email.webp example-email.html example-email-sponsored.html
           if git diff --cached --quiet; then

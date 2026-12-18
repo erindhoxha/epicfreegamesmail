@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const { fetchItems } = require("./items");
+const { fetchExtras } = require("../free-games/extras");
 const { buildHtml } = require("./template");
 
 const ROOT = path.join(__dirname, "..");
@@ -39,10 +40,11 @@ function asWebPage(html, { note, backHref, backLabel }) {
 
 (async () => {
   const items = await fetchItems();
+  const extras = await fetchExtras(items);
 
   fs.writeFileSync(
     path.join(ROOT, "example-email.html"),
-    asWebPage(buildHtml(items, null), {
+    asWebPage(buildHtml(items, null, extras), {
       note: "This is an example of the weekly email.",
       backHref: "/",
       backLabel: "Sign up to get it every Thursday",
@@ -50,7 +52,7 @@ function asWebPage(html, { note, backHref, backLabel }) {
   );
   fs.writeFileSync(
     path.join(ROOT, "example-email-sponsored.html"),
-    asWebPage(buildHtml(items, SAMPLE_SPONSOR), {
+    asWebPage(buildHtml(items, SAMPLE_SPONSOR, extras), {
       note: "Example email with a sponsored spot.",
       backHref: "/advertise",
       backLabel: "Back to advertising details",

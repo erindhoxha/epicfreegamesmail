@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
 const { steamPrice } = require("./steam-price");
+const { fetchExtras, EXTRAS_FILE } = require("./extras");
 const { DATA_FILE, normalise, merge, isPlaceholder } = require("./data");
 
 const OUT = path.join(__dirname, "..", "free-games.html");
@@ -83,9 +84,9 @@ const { renderHome } = require("./home");
 const INDEX = path.join(__dirname, "..", "index.html");
 
 // Replaces the "Free on Epic right now" section of the home page.
-function updateHome(games, now, upcoming, allYears) {
+function updateHome(games, now, upcoming, extras, allYears) {
   const html = fs.readFileSync(INDEX, "utf8");
-  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, allYears));
+  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras, allYears));
   if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
   fs.writeFileSync(INDEX, updated);
 
@@ -93,7 +94,7 @@ function updateHome(games, now, upcoming, allYears) {
   const WELCOME = path.join(__dirname, "..", "welcome.html");
   if (fs.existsSync(WELCOME)) {
     const welcome = fs.readFileSync(WELCOME, "utf8");
-    fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming)));
+    fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras)));
   }
 }
 
@@ -121,20 +122,23 @@ function updateSitemap(now, newestYear, allYears) {
 (async () => {
   let games = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   let upcoming = null;
+  let extras = fs.existsSync(EXTRAS_FILE) ? JSON.parse(fs.readFileSync(EXTRAS_FILE, "utf8")) : [];
   if (!process.argv.includes("--no-fetch")) {
     const epic = await fetchFromEpic();
     upcoming = epic.upcoming;
     const result = merge(games, epic.entries);
     games = result.games;
     fs.writeFileSync(DATA_FILE, `${JSON.stringify(games, null, 2)}\n`);
-    console.log(`${result.added} new from Epic`);
+    extras = await fetchExtras(games.filter((g) => g.free_until && new Date(g.free_until) > new Date()));
+    fs.writeFileSync(EXTRAS_FILE, `${JSON.stringify(extras, null, 2)}\n`);
+    console.log(`${result.added} new from Epic, ${extras.length} other free games`);
   }
   const now = new Date();
   fs.writeFileSync(OUT, render(games, now));
   const allYears = years(games);
   for (const y of allYears) fs.writeFileSync(path.join(ROOT, `${yearPath(y).slice(1)}.html`), render(games, now, y));
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
-  updateHome(games, now, upcoming, allYears);
+  updateHome(games, now, upcoming, extras, allYears);
   updateSitemap(now, allYears[0], allYears);
   console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html`);
 })().catch((err) => {

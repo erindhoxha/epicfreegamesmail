@@ -4,6 +4,7 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const Mailjet = require("node-mailjet");
 const { fetchItems } = require("./items");
+const { fetchExtras } = require("../free-games/extras");
 const { buildHtml, buildText } = require("./template");
 
 const TO = process.argv[2] || process.env.TEST_EMAIL || "hello@erindhoxha.dev";
@@ -14,6 +15,7 @@ const TO = process.argv[2] || process.env.TEST_EMAIL || "hello@erindhoxha.dev";
     throw new Error("MJ_APIKEY_PUBLIC / MJ_APIKEY_PRIVATE missing from .env");
 
   const items = await fetchItems();
+  const extras = await fetchExtras(items);
   const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
 
   const result = await mailjet.post("send", { version: "v3.1" }).request({
@@ -22,8 +24,8 @@ const TO = process.argv[2] || process.env.TEST_EMAIL || "hello@erindhoxha.dev";
         From: { Email: "hello@epicfreegamesmail.com", Name: "EFGM Newsletter" },
         To: [{ Email: TO }],
         Subject: `[TEST v2] Claim this week's games - ${new Date().toDateString()}`,
-        HTMLPart: buildHtml(items),
-        TextPart: buildText(items),
+        HTMLPart: buildHtml(items, undefined, extras),
+        TextPart: buildText(items, undefined, extras),
         TemplateLanguage: true, // lets Mailjet fill in [[UNSUB_LINK_EN]]
         CustomCampaign: "efgm-v2-test",
       },

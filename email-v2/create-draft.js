@@ -9,6 +9,7 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const Mailjet = require("node-mailjet");
 const { fetchItems, isHoliday } = require("./items");
+const { fetchExtras } = require("../free-games/extras");
 const { buildHtml, buildText } = require("./template");
 
 const CONTACT_LIST_ID = 10422731; // EpicFreeGamesMail list
@@ -75,8 +76,10 @@ const FESTIVE = [
 const nyWeekday = () => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/New_York" }).format(new Date());
 
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
-async function sendReminder(mailjet, { id, subject, items, holiday }) {
-  const lines = items.map((i) => `- ${i.title}: ${i.status}`);
+async function sendReminder(mailjet, { id, subject, items, extras, holiday }) {
+  const also = extras.map((g) => ({ title: `Also free: ${g.title}`, status: g.url }));
+  const listed = [...items, ...also];
+  const lines = listed.map((i) => `- ${i.title}: ${i.status}`);
   await mailjet.post("send", { version: "v3.1" }).request({
     Messages: [
       {
@@ -95,7 +98,7 @@ async function sendReminder(mailjet, { id, subject, items, holiday }) {
         ].join("\n"),
         HTMLPart: `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
 <p><b>Draft #${id}:</b> ${esc(subject)}</p>
-<ul>${items.map((i) => `<li><b>${esc(i.title)}</b>: ${esc(i.status)}</li>`).join("")}</ul>
+<ul>${listed.map((i) => `<li><b>${esc(i.title)}</b>: ${esc(i.status)}</li>`).join("")}</ul>
 <ol><li>Check the test copy in your inbox.</li><li>Open <a href="${MAILJET_CAMPAIGNS_URL}">Mailjet &rsaquo; Campaigns &rsaquo; Drafts</a>.</li><li>Click <b>Send</b> (or schedule it).</li></ol>`,
       },
     ],
@@ -131,11 +134,14 @@ async function sendReminder(mailjet, { id, subject, items, holiday }) {
     console.log(`draft ${existing.ID} "${existing.Title}" already exists for these games; not creating another (FORCE=1 to override)`);
     return;
   }
-  const id = await createDraft(mailjet, { subject, title, html: buildHtml(items), text: buildText(items) });
-  console.log(`created draft ${id} "${subject}" with ${items.length} games, test sent to ${REVIEWER}`);
+  // Other free games on Epic, for the small grid. They don't count as new games above, so a change here
+  // alone doesn't make another draft.
+  const extras = await fetchExtras(items);
+  const id = await createDraft(mailjet, { subject, title, html: buildHtml(items, undefined, extras), text: buildText(items, undefined, extras) });
+  console.log(`created draft ${id} "${subject}" with ${items.length} games and ${extras.length} extras, test sent to ${REVIEWER}`);
 
   try {
-    await sendReminder(mailjet, { id, subject, items, holiday });
+    await sendReminder(mailjet, { id, subject, items, extras, holiday });
     console.log(`reminder sent to ${REVIEWER}`);
   } catch (err) {
     // The draft exists either way, so don't fail the run over the reminder.
