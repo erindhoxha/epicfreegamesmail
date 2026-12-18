@@ -32,7 +32,7 @@
   {
     "title": "Bread and Fred",
     "url": "https://store.epicgames.com/en-US/p/bread-and-fred-1db362",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1607680/header.jpg",
     "original_price": 14.99,
     "currency": "USD",
     "free_from": "2026-11-26T16:00:00.000Z",
@@ -112,7 +112,7 @@
   {
     "title": "Home - A Unique Horror Adventure",
     "url": "https://store.epicgames.com/en-US/p/home-19212a",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/215670/header.jpg",
     "original_price": 4.99,
     "currency": "USD",
     "free_from": "2026-10-22T15:00:00.000Z",
@@ -292,7 +292,7 @@
   {
     "title": "Epic Mage Bundle",
     "url": "https://store.epicgames.com/en-US/p/albion-online-7eb24d",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/761890/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2026-08-20T15:00:00.000Z",
@@ -472,7 +472,7 @@
   {
     "title": "Warhammer 40K Speed Freeks",
     "url": "https://store.epicgames.com/en-US/p/warhammer-40k-speed-freeks-12879c",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2078450/header.jpg",
     "original_price": 19.99,
     "currency": "USD",
     "free_from": "2026-06-11T15:00:00.000Z",
@@ -552,7 +552,7 @@
   {
     "title": "The Telltale Batman Shadows Edition",
     "url": "https://store.epicgames.com/en-US/p/the-telltale-batman",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/Diesel%2Fproductv2%2Fthe-telltale-batman%2Fhome%2FEGS_LCGEntertainmentInc_TheTelltaleBatmanShadowsEdition_S1-2560x1440-619d732c8593aed6e643f6cd937926e43f61e448.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2026-05-14T15:00:00.000Z",
@@ -622,7 +622,7 @@
   {
     "title": "Prop Sumo",
     "url": "https://store.epicgames.com/en-US/p/propsumo-ca8bd7",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3089420/61bb501ec41d3bdd52f15558970f7cd80d48dbd7/header.jpg?t=1783329505",
     "original_price": 9.99,
     "currency": "USD",
     "free_from": "2026-04-09T15:00:00.000Z",
@@ -752,7 +752,7 @@
   {
     "title": "STALCRAFT: X Starter Edition",
     "url": "https://store.epicgames.com/en-US/p/stalcraft-x-057c4a",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1818450/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2026-02-19T00:00:00.000Z",
@@ -862,7 +862,7 @@
   {
     "title": "Wildgate",
     "url": "https://store.epicgames.com/en-US/p/wildgate-standard-edition-b886b5",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3504780/95f1381dac57ce601d5260de3c792f8a2ee2bc93/header.jpg?t=1795128105",
     "original_price": null,
     "currency": null,
     "free_from": "2026-01-01T00:00:00.000Z",
@@ -882,7 +882,7 @@
   {
     "title": "Trine Classic Collection",
     "url": "https://store.epicgames.com/en-US/bundles/trine-classic-collection",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/trine-enchanted-edition-1x8v1-2560x1440-bc95040ad3e8.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2025-12-30T00:00:00.000Z",
@@ -1162,7 +1162,7 @@
   {
     "title": "Albion Online: Rogue Journeyman Bundle",
     "url": "https://store.epicgames.com/en-US/p/albion-online-7eb24d",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/761890/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2025-10-09T00:00:00.000Z",
@@ -1592,7 +1592,7 @@
   {
     "title": "Albion Online Free Welcome Gift",
     "url": "https://store.epicgames.com/en-US/p/albion-online-7eb24d",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/761890/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2025-04-24T00:00:00.000Z",
@@ -1742,7 +1742,7 @@
   {
     "title": "Apex Legends™: Loba Free Unlock Bundle",
     "url": "https://store.epicgames.com/en-US/p/apex-legends-006cde",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2025-02-13T00:00:00.000Z",
@@ -2032,7 +2032,7 @@
   {
     "title": "Snakebird Complete",
     "url": "https://store.epicgames.com/en-US/p/snakebird-complete-e6f0ae",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/357300/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-11-14T00:00:00.000Z",
@@ -2042,7 +2042,7 @@
   {
     "title": "Apex Legends™: Ash Free Unlock Bundle",
     "url": "https://store.epicgames.com/en-US/p/apex-legends-006cde",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-11-07T00:00:00.000Z",
@@ -2212,7 +2212,7 @@
   {
     "title": "Fallout® Classic Collection",
     "url": "https://store.epicgames.com/en-US/bundles/fallout-classic-collection",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-falloutclassiccollection-bethesdagamestudios-s1-2560x1440-3d1b4012ce03.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2024-08-29T00:00:00.000Z",
@@ -2222,7 +2222,7 @@
   {
     "title": "Wild Card Football",
     "url": "https://store.epicgames.com/en-US/p/wild-card-football",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206370/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-08-29T00:00:00.000Z",
@@ -2272,7 +2272,7 @@
   {
     "title": "Apex Legends™: Conduit Free Unlock Bundle",
     "url": "https://store.epicgames.com/en-US/p/apex-legends-006cde",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-08-08T00:00:00.000Z",
@@ -2372,7 +2372,7 @@
   {
     "title": "The Falconeer: Standard Edition",
     "url": "https://store.epicgames.com/en-US/p/the-falconeer",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135260/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-07-04T00:00:00.000Z",
@@ -2402,7 +2402,7 @@
   {
     "title": "Rumble Club - Free Game of the Week Bonus",
     "url": "https://store.epicgames.com/en-US/p/rumble-club-674364",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2639810/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2024-06-20T00:00:00.000Z",
@@ -2522,7 +2522,7 @@
   {
     "title": "LISA: The Definitive Edition",
     "url": "https://store.epicgames.com/en-US/bundles/lisa-the-definitive-edition",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-lisathedefinitiveedition-dingalingproductions-bundles-s1-2560x1440-5be18c558828.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2024-04-25T00:00:00.000Z",
@@ -2792,7 +2792,7 @@
   {
     "title": "Snakebird Complete",
     "url": "https://store.epicgames.com/en-US/p/snakebird-complete-e6f0ae",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/357300/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-12-29T00:00:00.000Z",
@@ -3052,7 +3052,7 @@
   {
     "title": "Q.U.B.E. ULTIMATE BUNDLE",
     "url": "https://store.epicgames.com/en-US/p/qube-ultimate-bundle",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1564220/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-10-12T00:00:00.000Z",
@@ -3362,7 +3362,7 @@
   {
     "title": "The Sims™ 4 The Daring Lifestyle Bundle",
     "url": "https://www.epicgames.com/store/p/the-sims-4",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-thesims4-electronicarts-s1-2560x1440-2084ef3dfbae.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2023-05-11T00:00:00.000Z",
@@ -3452,7 +3452,7 @@
   {
     "title": "Second Extinction™",
     "url": "https://store.epicgames.com/en-US/p/second-extinction",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-secondextinction-systemicreaction-s1-2560x1440-5e63bed41497.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2023-04-13T00:00:00.000Z",
@@ -3632,7 +3632,7 @@
   {
     "title": "Divine Knockout",
     "url": "https://store.epicgames.com/en-US/p/divine-knockout",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1294660/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2023-01-12T00:00:00.000Z",
@@ -4122,7 +4122,7 @@
   {
     "title": "Realm Royale Reforged Epic Launch Bundle",
     "url": "https://store.epicgames.com/en-US/p/realm-royale-reforged",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813820/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-09-08T00:00:00.000Z",
@@ -4132,7 +4132,7 @@
   {
     "title": "Knockout City - Armazillo DLC Pack",
     "url": "https://store.epicgames.com/en-US/p/knockout-city--beta",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1301210/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-09-01T00:00:00.000Z",
@@ -4232,7 +4232,7 @@
   {
     "title": "Shop Titans - Exclusive Giveaway Package",
     "url": "https://store.epicgames.com/en-US/p/shop-titans-d95c1c",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1258080/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-07-21T00:00:00.000Z",
@@ -4302,7 +4302,7 @@
   {
     "title": "Hood: Outlaws & Legends",
     "url": "https://store.epicgames.com/en-US/p/hood-outlaws-and-legends",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/927350/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-06-30T00:00:00.000Z",
@@ -4602,7 +4602,7 @@
   {
     "title": "Dauntless Epic Slayer Kit",
     "url": "https://store.epicgames.com/en-US/p/dauntless",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/331370/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2022-03-03T00:00:00.000Z",
@@ -4802,7 +4802,7 @@
   {
     "title": "Second Extinction™",
     "url": "https://store.epicgames.com/en-US/p/second-extinction",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-secondextinction-systemicreaction-s1-2560x1440-5e63bed41497.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2021-12-21T00:00:00.000Z",
@@ -4902,7 +4902,7 @@
   {
     "title": "Antstream Epic Welcome Pack",
     "url": "https://store.epicgames.com/en-US/p/antstream-arcade--epic-welcome-pack",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-antstreamarcadelifetime-antstreamarcade-s1-2560x1440-490c5048366e.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2021-11-25T00:00:00.000Z",
@@ -4932,7 +4932,7 @@
   {
     "title": "Kid A Mnesia Exhibition",
     "url": "https://store.epicgames.com/en-US/p/kid-a-mnesia-exhibition",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-kidamnesiaexhibition-namethemachinexagp-s1-2560x1440-66a4c81ecd8c.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2021-11-18T00:00:00.000Z",
@@ -4952,7 +4952,7 @@
   {
     "title": "Rogue Company Season Four Epic Pack",
     "url": "https://store.epicgames.com/en-US/p/rogue-company",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/872200/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-11-11T00:00:00.000Z",
@@ -5002,7 +5002,7 @@
   {
     "title": "Paladins Epic Pack",
     "url": "https://store.epicgames.com/en-US/p/paladins",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/444090/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-10-14T00:00:00.000Z",
@@ -5312,7 +5312,7 @@
   {
     "title": "Genshin Impact",
     "url": "https://store.epicgames.com/en-US/p/genshin-impact",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-genshinimpact-cognospherepteltd-s1-2560x1440-5abdaa9efa5e.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2021-06-10T00:00:00.000Z",
@@ -5342,7 +5342,7 @@
   {
     "title": "NBA 2K21",
     "url": "https://store.epicgames.com/en-US/p/nba-2k21",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1225330/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2021-05-20T00:00:00.000Z",
@@ -5432,7 +5432,7 @@
   {
     "title": "3 Out of 10: Season Two",
     "url": "https://store.epicgames.com/en-US/p/3-out-of-10-season-2",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-3outof10seasontwo-terribleposturegamesinc-s1-2560x1440-0d5e8298c97e.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2021-04-08T00:00:00.000Z",
@@ -6042,7 +6042,7 @@
   {
     "title": "3 out of 10",
     "url": "https://store.epicgames.com/en-US/p/3-out-of-10",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/s1-ep1-landscape-2560x1440-86f17fa51e94.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2020-08-06T00:00:00.000Z",
@@ -6172,7 +6172,7 @@
   {
     "title": "Stranger Things 3: The Game",
     "url": "https://store.epicgames.com/en-US/p/stranger-things-3-the-game",
-    "image": "",
+    "image": "https://cdn2.unrealengine.com/egs-strangerthings3thegame-bonusxp-s1-2560x1440-235931591.jpg?h=270&w=480&resize=1",
     "original_price": null,
     "currency": null,
     "free_from": "2020-06-25T00:00:00.000Z",
@@ -6392,7 +6392,7 @@
   {
     "title": "Tormentor X Punisher",
     "url": "https://store.epicgames.com/en-US/p/tormentor-x-punisher",
-    "image": "",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/500670/header.jpg",
     "original_price": null,
     "currency": null,
     "free_from": "2020-03-26T00:00:00.000Z",
