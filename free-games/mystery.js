@@ -81,7 +81,7 @@ function render(games, now) {
     ? `
       <h2>Epic mystery games ${thisSeason}</h2>
       <p>${today.length ? "Today's free game is at the top. Claim it before it ends; it stays in your library for good." : "No mystery game is live at the moment. The next one unlocks at 11 AM Eastern (4 PM UK)."}</p>
-      <ul>${[...today, ...days(current).flat().reverse().filter((g) => !today.includes(g))].map((g) => row(g, now)).join("")}
+      <ul class="month">${[...today, ...days(current).flat().reverse().filter((g) => !today.includes(g))].map((g) => row(g, now)).join("")}
       </ul>`
     : `
       <h2>Epic mystery games ${thisSeason}</h2>
@@ -163,7 +163,7 @@ function render(games, now) {
       h2 { margin: 32px 0 8px; color: var(--ink); font-size: 22px; line-height: 1.3; }
       h3 { margin: 20px 0 4px; color: var(--ink); font-size: 16px; }
       main > p { margin: 0 0 8px; }
-      main > ul { margin-top: 8px; }
+      ul.month { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
     </style>
     <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
   </head>
