@@ -52,7 +52,7 @@ function seasonSection(year, list, now, open) {
         <details class="month" id="mystery-games-${year}"${open ? " open" : ""}>
           <summary>
             <span>Mystery games ${year}</span>
-            <span class="n">${groups.length} days · ${list.length} ${list.length === 1 ? "game" : "games"}</span>
+            <span class="count">${groups.length} days · ${list.length} ${list.length === 1 ? "game" : "games"}</span>
           </summary>
           <ul>${items}
           </ul>

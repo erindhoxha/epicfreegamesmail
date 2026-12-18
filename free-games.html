@@ -29,7 +29,7 @@
         --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      body { margin: 0; background-color: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
       main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
       a { color: var(--link); }
 
@@ -37,7 +37,7 @@
       .lead { margin: 0; }
       .updated { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
-      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 28px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 12px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
       .tools input, .tools select { height: 40px; margin: 0; border: 1px solid var(--line); border-radius: 8px; background-color: var(--raised); color: var(--ink);
                                     font: inherit; font-size: 15px; outline: none; }
       .tools input { flex: 1; min-width: 0; padding: 0 12px; }
@@ -52,31 +52,55 @@
       .tools input::placeholder { color: var(--muted); }
       .empty { color: var(--muted); }
 
-      .years { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
-      .years a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); color: var(--text);
-                 font-size: 14px; text-decoration: none; }
-      .years a:hover { border-color: #2c3d63; color: var(--ink); }
-      .years a[aria-current] { border-color: var(--link); color: var(--ink); font-weight: 600; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: var(--ink); }
+      .years > a[aria-current], .years summary.current { border-color: var(--link); color: var(--ink); }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #1c2945; color: var(--ink); }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(110, 168, 255, 0.13); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      .also { margin: 12px 0 0; font-size: 14px; }
 
-      details.month { border-bottom: 1px solid var(--line); }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #1c2945; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: var(--link); }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #15203a; }
+      .month a:hover .name, .month a:hover .go { color: var(--link); }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
+      details.month { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
       details.month[hidden] { display: none; }
-      summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px -8px; padding: 12px; border-radius: 8px;
-                cursor: pointer; list-style: none; color: var(--ink); font-size: 18px; font-weight: 700; transition: background-color 120ms; }
-      summary:hover { background: var(--hover); }
-      summary:hover::before, summary:hover .n { color: var(--text); }
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: var(--muted); font-weight: 400; }
-      details[open] > summary::before { content: "\2212"; }
-      summary > span:first-child { flex: 1; }
-      .n { color: var(--muted); font-size: 14px; font-weight: 400; }
+      .month summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--hover) 80%, var(--raised)); color: var(--ink); font-size: 15px; font-weight: 700; }
 
-      ul { margin: 0 0 12px; padding: 0; list-style: none; }
+      ul { margin: 0; padding: 0; list-style: none; }
       li[hidden] { display: none; }
-      .row { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 8px; color: inherit; text-decoration: none; }
-      a.row:hover { background: var(--hover); }
-      a.row:hover .go { color: var(--ink); }
+      .row { display: flex; align-items: center; gap: 14px; padding: 10px 16px; color: inherit; text-decoration: none; }
       .thumb { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 96px; height: 45px; overflow: hidden;
-               border-radius: 6px; background: var(--raised); color: var(--muted); font-weight: 700; }
+               border-radius: 6px; background: var(--hover); color: var(--muted); font-weight: 700; }
       .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
       .name { color: var(--ink); font-weight: 600; }
@@ -88,7 +112,7 @@
       .signup p { margin: 0 0 8px; }
       .signup strong { color: var(--ink); }
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
-      a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://epicfreegamesmail.com/free-games","url":"https://epicfreegamesmail.com/free-games","name":"Epic Free Games List 2018–2026: Every Free Game on the Epic Games Store","description":"Every game the Epic Games Store has given away for free since December 2018: 733 giveaways, with the dates each one was free.","inLanguage":"en","isPartOf":{"@id":"https://epicfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://epicfreegamesmail.com/free-games#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://epicfreegamesmail.com/free-games#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://epicfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://epicfreegamesmail.com/free-games"}]}]}</script>
   </head>
@@ -108,17 +132,14 @@
       <p class="lead">All 733 games Epic has given away since December 2018, and when each one was free.</p>
       <p class="updated">Updated December 18, 2026</p>
       <nav class="years" aria-label="Free games by year">
-        <a href="/free-games" aria-current="page">All years</a>
+        <a href="/free-games" aria-current="page">All</a>
         <a href="/epic-free-games-2026">2026</a>
         <a href="/epic-free-games-2025">2025</a>
         <a href="/epic-free-games-2024">2024</a>
         <a href="/epic-free-games-2023">2023</a>
-        <a href="/epic-free-games-2022">2022</a>
-        <a href="/epic-free-games-2021">2021</a>
-        <a href="/epic-free-games-2020">2020</a>
-        <a href="/epic-free-games-2019">2019</a>
-        <a href="/epic-mystery-games">Holiday mystery games</a>
+        <details><summary>Older</summary><div><a href="/epic-free-games-2022">2022</a><a href="/epic-free-games-2021">2021</a><a href="/epic-free-games-2020">2020</a><a href="/epic-free-games-2019">2019</a></div></details>
       </nav>
+      <p class="also">Looking for the December ones? <a href="/epic-mystery-games">See every holiday mystery game</a></p>
 
       <div class="tools">
         <input type="search" id="q" placeholder="Search 733 games" aria-label="Search games" />
@@ -129,7 +150,7 @@
         <details class="month" data-year="2026" id="december-2026" open>
           <summary>
             <span>December 2026</span>
-            <span class="n">3 games</span>
+            <span class="count">3 games</span>
           </summary>
           <ul>
             <li data-name="my time at sandrock"><a class="row" href="https://store.epicgames.com/en-US/p/my-time-at-sandrock" target="_blank" rel="noopener">
@@ -158,7 +179,7 @@
         <details class="month" data-year="2026" id="november-2026" open>
           <summary>
             <span>November 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="bread and fred"><a class="row" href="https://store.epicgames.com/en-US/p/bread-and-fred-1db362" target="_blank" rel="noopener">
@@ -215,7 +236,7 @@
         <details class="month" data-year="2026" id="october-2026">
           <summary>
             <span>October 2026</span>
-            <span class="n">9 games</span>
+            <span class="count">9 games</span>
           </summary>
           <ul>
             <li data-name="sorry we&#39;re closed"><a class="row" href="https://store.epicgames.com/en-US/p/sorry-were-closed-724c86" target="_blank" rel="noopener">
@@ -286,7 +307,7 @@
         <details class="month" data-year="2026" id="september-2026">
           <summary>
             <span>September 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="astrea six sided oracles"><a class="row" href="https://store.epicgames.com/en-US/p/astrea-six-sided-oracles-33c949" target="_blank" rel="noopener">
@@ -343,7 +364,7 @@
         <details class="month" data-year="2026" id="august-2026">
           <summary>
             <span>August 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="breathedge"><a class="row" href="https://store.epicgames.com/en-US/p/breathedge" target="_blank" rel="noopener">
@@ -400,7 +421,7 @@
         <details class="month" data-year="2026" id="july-2026">
           <summary>
             <span>July 2026</span>
-            <span class="n">9 games</span>
+            <span class="count">9 games</span>
           </summary>
           <ul>
             <li data-name="otxo"><a class="row" href="https://store.epicgames.com/en-US/p/otxo-396b8b" target="_blank" rel="noopener">
@@ -471,7 +492,7 @@
         <details class="month" data-year="2026" id="june-2026">
           <summary>
             <span>June 2026</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="rollercoaster tycoon 3 complete edition"><a class="row" href="https://store.epicgames.com/en-US/p/rollercoaster-tycoon-3-complete-edition/home" target="_blank" rel="noopener">
@@ -535,7 +556,7 @@
         <details class="month" data-year="2026" id="may-2026">
           <summary>
             <span>May 2026</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="calico"><a class="row" href="https://store.epicgames.com/en-US/p/calico" target="_blank" rel="noopener">
@@ -599,7 +620,7 @@
         <details class="month" data-year="2026" id="april-2026">
           <summary>
             <span>April 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="firestone online idle rpg"><a class="row" href="https://store.epicgames.com/en-US/p/firestone-online-idle-rpg-bfd04b" target="_blank" rel="noopener">
@@ -656,7 +677,7 @@
         <details class="month" data-year="2026" id="march-2026">
           <summary>
             <span>March 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="havendock"><a class="row" href="https://store.epicgames.com/en-US/p/havendock-64983e" target="_blank" rel="noopener">
@@ -713,7 +734,7 @@
         <details class="month" data-year="2026" id="february-2026">
           <summary>
             <span>February 2026</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="boxes: lost fragments"><a class="row" href="https://store.epicgames.com/en-US/p/boxes-lost-fragments-079041" target="_blank" rel="noopener">
@@ -777,7 +798,7 @@
         <details class="month" data-year="2026" id="january-2026">
           <summary>
             <span>January 2026</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="definitely not fried chicken"><a class="row" href="https://store.epicgames.com/en-US/p/definitely-not-fried-chicken-a30160" target="_blank" rel="noopener">
@@ -834,7 +855,7 @@
         <details class="month" data-year="2025" id="december-2025">
           <summary>
             <span>December 2025</span>
-            <span class="n">17 games</span>
+            <span class="count">17 games</span>
           </summary>
           <ul>
             <li data-name="chivalry 2"><a class="row" href="https://store.epicgames.com/en-US/p/chivalry-2" target="_blank" rel="noopener">
@@ -961,7 +982,7 @@
         <details class="month" data-year="2025" id="november-2025">
           <summary>
             <span>November 2025</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="universe for sale"><a class="row" href="https://store.epicgames.com/en-US/p/universe-for-sale-05c53e" target="_blank" rel="noopener">
@@ -1018,7 +1039,7 @@
         <details class="month" data-year="2025" id="october-2025">
           <summary>
             <span>October 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="bendy and the ink machine"><a class="row" href="https://store.epicgames.com/en-US/p/bendy-and-the-ink-machine-60cf5a" target="_blank" rel="noopener">
@@ -1082,7 +1103,7 @@
         <details class="month" data-year="2025" id="september-2025">
           <summary>
             <span>September 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="eastern exorcist"><a class="row" href="https://store.epicgames.com/en-US/p/eastern-exorcist-d49923" target="_blank" rel="noopener">
@@ -1146,7 +1167,7 @@
         <details class="month" data-year="2025" id="august-2025">
           <summary>
             <span>August 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="machinarium"><a class="row" href="https://store.epicgames.com/en-US/p/machinarium-5e6c71" target="_blank" rel="noopener">
@@ -1210,7 +1231,7 @@
         <details class="month" data-year="2025" id="july-2025">
           <summary>
             <span>July 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="keylocker | turn based cyberpunk action"><a class="row" href="https://store.epicgames.com/en-US/p/keylocker-622bcc" target="_blank" rel="noopener">
@@ -1274,7 +1295,7 @@
         <details class="month" data-year="2025" id="june-2025">
           <summary>
             <span>June 2025</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="sable"><a class="row" href="https://store.epicgames.com/en-US/p/sable" target="_blank" rel="noopener">
@@ -1317,7 +1338,7 @@
         <details class="month" data-year="2025" id="may-2025">
           <summary>
             <span>May 2025</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="limbo"><a class="row" href="https://store.epicgames.com/en-US/p/limbo" target="_blank" rel="noopener">
@@ -1402,7 +1423,7 @@
         <details class="month" data-year="2025" id="april-2025">
           <summary>
             <span>April 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="albion online free welcome gift"><a class="row" href="https://store.epicgames.com/en-US/p/albion-online-7eb24d" target="_blank" rel="noopener">
@@ -1452,7 +1473,7 @@
         <details class="month" data-year="2025" id="march-2025">
           <summary>
             <span>March 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="cat quest"><a class="row" href="https://store.epicgames.com/en-US/p/cat-quest-8373e0" target="_blank" rel="noopener">
@@ -1502,7 +1523,7 @@
         <details class="month" data-year="2025" id="february-2025">
           <summary>
             <span>February 2025</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="mages of mystralia"><a class="row" href="https://store.epicgames.com/en-US/p/mages-of-mystralia" target="_blank" rel="noopener">
@@ -1559,7 +1580,7 @@
         <details class="month" data-year="2025" id="january-2025">
           <summary>
             <span>January 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="undying"><a class="row" href="https://store.epicgames.com/en-US/p/undying" target="_blank" rel="noopener">
@@ -1609,7 +1630,7 @@
         <details class="month" data-year="2024" id="december-2024">
           <summary>
             <span>December 2024</span>
-            <span class="n">16 games</span>
+            <span class="count">16 games</span>
           </summary>
           <ul>
             <li data-name="sifu"><a class="row" href="https://store.epicgames.com/en-US/p/sifu" target="_blank" rel="noopener">
@@ -1729,7 +1750,7 @@
         <details class="month" data-year="2024" id="november-2024">
           <summary>
             <span>November 2024</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="brotato"><a class="row" href="https://store.epicgames.com/en-US/p/brotato-ed4097" target="_blank" rel="noopener">
@@ -1779,7 +1800,7 @@
         <details class="month" data-year="2024" id="october-2024">
           <summary>
             <span>October 2024</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="ghostwire: tokyo"><a class="row" href="https://store.epicgames.com/en-US/p/ghostwire-tokyo" target="_blank" rel="noopener">
@@ -1843,7 +1864,7 @@
         <details class="month" data-year="2024" id="september-2024">
           <summary>
             <span>September 2024</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="the spirit and the mouse"><a class="row" href="https://store.epicgames.com/en-US/p/the-spirit-and-the-mouse-42390b" target="_blank" rel="noopener">
@@ -1900,7 +1921,7 @@
         <details class="month" data-year="2024" id="august-2024">
           <summary>
             <span>August 2024</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="fallout® classic collection"><a class="row" href="https://store.epicgames.com/en-US/bundles/fallout-classic-collection" target="_blank" rel="noopener">
@@ -1985,7 +2006,7 @@
         <details class="month" data-year="2024" id="july-2024">
           <summary>
             <span>July 2024</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="exclusive outfits pack"><a class="row" href="https://store.epicgames.com/en-US/p/olympics-go-paris-2024-5d5f77" target="_blank" rel="noopener">
@@ -2035,7 +2056,7 @@
         <details class="month" data-year="2024" id="june-2024">
           <summary>
             <span>June 2024</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="sunless skies: sovereign edition"><a class="row" href="https://store.epicgames.com/en-US/p/sunless-skies-bb4947" target="_blank" rel="noopener">
@@ -2085,7 +2106,7 @@
         <details class="month" data-year="2024" id="may-2024">
           <summary>
             <span>May 2024</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="chivalry 2"><a class="row" href="https://store.epicgames.com/en-US/p/chivalry-2" target="_blank" rel="noopener">
@@ -2142,7 +2163,7 @@
         <details class="month" data-year="2024" id="april-2024">
           <summary>
             <span>April 2024</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="industria"><a class="row" href="https://store.epicgames.com/en-US/p/industria" target="_blank" rel="noopener">
@@ -2199,7 +2220,7 @@
         <details class="month" data-year="2024" id="march-2024">
           <summary>
             <span>March 2024</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="islets"><a class="row" href="https://store.epicgames.com/en-US/p/islets-5f2670" target="_blank" rel="noopener">
@@ -2249,7 +2270,7 @@
         <details class="month" data-year="2024" id="february-2024">
           <summary>
             <span>February 2024</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="aerial_knight&#39;s never yield"><a class="row" href="https://store.epicgames.com/en-US/p/aerial-knights-never-yield" target="_blank" rel="noopener">
@@ -2299,7 +2320,7 @@
         <details class="month" data-year="2024" id="january-2024">
           <summary>
             <span>January 2024</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="infinifactory"><a class="row" href="https://store.epicgames.com/en-US/p/infinifactory-ec9686" target="_blank" rel="noopener">
@@ -2356,7 +2377,7 @@
         <details class="month" data-year="2023" id="december-2023">
           <summary>
             <span>December 2023</span>
-            <span class="n">15 games</span>
+            <span class="count">15 games</span>
           </summary>
           <ul>
             <li data-name="ghostrunner"><a class="row" href="https://store.epicgames.com/en-US/p/ghostrunner" target="_blank" rel="noopener">
@@ -2469,7 +2490,7 @@
         <details class="month" data-year="2023" id="november-2023">
           <summary>
             <span>November 2023</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="jitsu squad"><a class="row" href="https://store.epicgames.com/en-US/p/jitsu-squad-af3f2f" target="_blank" rel="noopener">
@@ -2533,7 +2554,7 @@
         <details class="month" data-year="2023" id="october-2023">
           <summary>
             <span>October 2023</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="tandem: a tale of shadows"><a class="row" href="https://store.epicgames.com/en-US/browse?q=Tandem%3A%20A%20Tale%20of%20Shadows" target="_blank" rel="noopener">
@@ -2590,7 +2611,7 @@
         <details class="month" data-year="2023" id="september-2023">
           <summary>
             <span>September 2023</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="model builder"><a class="row" href="https://store.epicgames.com/en-US/p/model-builder-f9b456" target="_blank" rel="noopener">
@@ -2640,7 +2661,7 @@
         <details class="month" data-year="2023" id="august-2023">
           <summary>
             <span>August 2023</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="cave story+"><a class="row" href="https://store.epicgames.com/en-US/p/cave-story-plus" target="_blank" rel="noopener">
@@ -2704,7 +2725,7 @@
         <details class="month" data-year="2023" id="july-2023">
           <summary>
             <span>July 2023</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="homeworld remastered collection"><a class="row" href="https://store.epicgames.com/en-US/p/homeworld-remastered-collection" target="_blank" rel="noopener">
@@ -2754,7 +2775,7 @@
         <details class="month" data-year="2023" id="june-2023">
           <summary>
             <span>June 2023</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="the dungeon of naheulbeuk"><a class="row" href="https://store.epicgames.com/en-US/p/the-dungeon-of-naheulbeuk" target="_blank" rel="noopener">
@@ -2811,7 +2832,7 @@
         <details class="month" data-year="2023" id="may-2023">
           <summary>
             <span>May 2023</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="fallout: new vegas - ultimate edition"><a class="row" href="https://store.epicgames.com/en-US/p/fallout-new-vegas" target="_blank" rel="noopener">
@@ -2861,7 +2882,7 @@
         <details class="month" data-year="2023" id="april-2023">
           <summary>
             <span>April 2023</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="breathedge"><a class="row" href="https://store.epicgames.com/en-US/p/breathedge" target="_blank" rel="noopener">
@@ -2925,7 +2946,7 @@
         <details class="month" data-year="2023" id="march-2023">
           <summary>
             <span>March 2023</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="the silent age"><a class="row" href="https://store.epicgames.com/en-US/p/the-silent-age-eb6972" target="_blank" rel="noopener">
@@ -2982,7 +3003,7 @@
         <details class="month" data-year="2023" id="february-2023">
           <summary>
             <span>February 2023</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="duskers"><a class="row" href="https://store.epicgames.com/en-US/p/duskers-672fdc" target="_blank" rel="noopener">
@@ -3025,7 +3046,7 @@
         <details class="month" data-year="2023" id="january-2023">
           <summary>
             <span>January 2023</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="adios"><a class="row" href="https://store.epicgames.com/en-US/p/adios-b378b4" target="_blank" rel="noopener">
@@ -3089,7 +3110,7 @@
         <details class="month" data-year="2022" id="december-2022">
           <summary>
             <span>December 2022</span>
-            <span class="n">22 games</span>
+            <span class="count">22 games</span>
           </summary>
           <ul>
             <li data-name="dishonored: definitive edition"><a class="row" href="https://store.epicgames.com/en-US/p/dishonored-definitive-edition" target="_blank" rel="noopener">
@@ -3251,7 +3272,7 @@
         <details class="month" data-year="2022" id="november-2022">
           <summary>
             <span>November 2022</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="star wars: squadrons"><a class="row" href="https://store.epicgames.com/en-US/p/star-wars-squadrons" target="_blank" rel="noopener">
@@ -3308,7 +3329,7 @@
         <details class="month" data-year="2022" id="october-2022">
           <summary>
             <span>October 2022</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="saturnalia"><a class="row" href="https://store.epicgames.com/en-US/p/saturnalia" target="_blank" rel="noopener">
@@ -3372,7 +3393,7 @@
         <details class="month" data-year="2022" id="september-2022">
           <summary>
             <span>September 2022</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="runbow"><a class="row" href="https://store.epicgames.com/en-US/p/runbow-fc9fa4" target="_blank" rel="noopener">
@@ -3457,7 +3478,7 @@
         <details class="month" data-year="2022" id="august-2022">
           <summary>
             <span>August 2022</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="destiny 2: bungie 30th anniversary pack"><a class="row" href="https://store.epicgames.com/en-US/p/destiny-2" target="_blank" rel="noopener">
@@ -3506,7 +3527,7 @@
         <details class="month" data-year="2022" id="july-2022">
           <summary>
             <span>July 2022</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="lawn mowing simulator"><a class="row" href="https://store.epicgames.com/en-US/p/lawn-mowing-simulator-838bf3" target="_blank" rel="noopener">
@@ -3563,7 +3584,7 @@
         <details class="month" data-year="2022" id="june-2022">
           <summary>
             <span>June 2022</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="geneforge 1: mutagen"><a class="row" href="https://store.epicgames.com/en-US/p/geneforge-1-mutagen" target="_blank" rel="noopener">
@@ -3627,7 +3648,7 @@
         <details class="month" data-year="2022" id="may-2022">
           <summary>
             <span>May 2022</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="bioshock 2 remastered"><a class="row" href="https://store.epicgames.com/en-US/p/bioshock-2-remastered" target="_blank" rel="noopener">
@@ -3691,7 +3712,7 @@
         <details class="month" data-year="2022" id="april-2022">
           <summary>
             <span>April 2022</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="just die already"><a class="row" href="https://store.epicgames.com/en-US/p/just-die-already" target="_blank" rel="noopener">
@@ -3755,7 +3776,7 @@
         <details class="month" data-year="2022" id="march-2022">
           <summary>
             <span>March 2022</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="city of brass"><a class="row" href="https://store.epicgames.com/en-US/p/city-of-brass" target="_blank" rel="noopener">
@@ -3819,7 +3840,7 @@
         <details class="month" data-year="2022" id="february-2022">
           <summary>
             <span>February 2022</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="cris tales"><a class="row" href="https://store.epicgames.com/en-US/p/cris-tales" target="_blank" rel="noopener">
@@ -3855,7 +3876,7 @@
         <details class="month" data-year="2022" id="january-2022">
           <summary>
             <span>January 2022</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="daemon x machina"><a class="row" href="https://store.epicgames.com/en-US/p/daemon-x-machina" target="_blank" rel="noopener">
@@ -3891,7 +3912,7 @@
         <details class="month" data-year="2021" id="december-2021">
           <summary>
             <span>December 2021</span>
-            <span class="n">21 games</span>
+            <span class="count">21 games</span>
           </summary>
           <ul>
             <li data-name="rise of the tomb raider: 20 year celebration"><a class="row" href="https://store.epicgames.com/en-US/p/rise-of-the-tomb-raider" target="_blank" rel="noopener">
@@ -4046,7 +4067,7 @@
         <details class="month" data-year="2021" id="november-2021">
           <summary>
             <span>November 2021</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="antstream epic welcome pack"><a class="row" href="https://store.epicgames.com/en-US/p/antstream-arcade--epic-welcome-pack" target="_blank" rel="noopener">
@@ -4110,7 +4131,7 @@
         <details class="month" data-year="2021" id="october-2021">
           <summary>
             <span>October 2021</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="darq: complete edition"><a class="row" href="https://store.epicgames.com/en-US/p/darq-complete-edition" target="_blank" rel="noopener">
@@ -4153,7 +4174,7 @@
         <details class="month" data-year="2021" id="september-2021">
           <summary>
             <span>September 2021</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="europa universalis iv"><a class="row" href="https://store.epicgames.com/en-US/p/europa-universalis-iv" target="_blank" rel="noopener">
@@ -4210,7 +4231,7 @@
         <details class="month" data-year="2021" id="august-2021">
           <summary>
             <span>August 2021</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="automachef"><a class="row" href="https://store.epicgames.com/en-US/p/automachef" target="_blank" rel="noopener">
@@ -4267,7 +4288,7 @@
         <details class="month" data-year="2021" id="july-2021">
           <summary>
             <span>July 2021</span>
-            <span class="n">9 games</span>
+            <span class="count">9 games</span>
           </summary>
           <ul>
             <li data-name="mothergunship"><a class="row" href="https://store.epicgames.com/en-US/p/mothergunship" target="_blank" rel="noopener">
@@ -4338,7 +4359,7 @@
         <details class="month" data-year="2021" id="june-2021">
           <summary>
             <span>June 2021</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="horizon chase turbo"><a class="row" href="https://store.epicgames.com/en-US/p/horizon-chase-turbo" target="_blank" rel="noopener">
@@ -4395,7 +4416,7 @@
         <details class="month" data-year="2021" id="may-2021">
           <summary>
             <span>May 2021</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="among us"><a class="row" href="https://store.epicgames.com/en-US/p/among-us" target="_blank" rel="noopener">
@@ -4431,7 +4452,7 @@
         <details class="month" data-year="2021" id="april-2021">
           <summary>
             <span>April 2021</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="idle champions of the forgotten realms"><a class="row" href="https://store.epicgames.com/en-US/p/idle-champions-of-the-forgotten-realms" target="_blank" rel="noopener">
@@ -4495,7 +4516,7 @@
         <details class="month" data-year="2021" id="march-2021">
           <summary>
             <span>March 2021</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="creature in the well"><a class="row" href="https://store.epicgames.com/en-US/p/creature-in-the-well" target="_blank" rel="noopener">
@@ -4531,7 +4552,7 @@
         <details class="month" data-year="2021" id="february-2021">
           <summary>
             <span>February 2021</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="sunless sea"><a class="row" href="https://store.epicgames.com/en-US/p/sunless-sea" target="_blank" rel="noopener">
@@ -4581,7 +4602,7 @@
         <details class="month" data-year="2021" id="january-2021">
           <summary>
             <span>January 2021</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="dandara: trials of fear edition"><a class="row" href="https://store.epicgames.com/en-US/p/dandara" target="_blank" rel="noopener">
@@ -4617,7 +4638,7 @@
         <details class="month" data-year="2020" id="december-2020">
           <summary>
             <span>December 2020</span>
-            <span class="n">18 games</span>
+            <span class="count">18 games</span>
           </summary>
           <ul>
             <li data-name="jurassic world evolution"><a class="row" href="https://store.epicgames.com/en-US/p/jurassic-world-evolution" target="_blank" rel="noopener">
@@ -4751,7 +4772,7 @@
         <details class="month" data-year="2020" id="november-2020">
           <summary>
             <span>November 2020</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="mudrunner"><a class="row" href="https://store.epicgames.com/en-US/p/mudrunner" target="_blank" rel="noopener">
@@ -4794,7 +4815,7 @@
         <details class="month" data-year="2020" id="october-2020">
           <summary>
             <span>October 2020</span>
-            <span class="n">9 games</span>
+            <span class="count">9 games</span>
           </summary>
           <ul>
             <li data-name="blair witch"><a class="row" href="https://store.epicgames.com/en-US/p/blair-witch" target="_blank" rel="noopener">
@@ -4865,7 +4886,7 @@
         <details class="month" data-year="2020" id="september-2020">
           <summary>
             <span>September 2020</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="rollercoaster tycoon 3 complete edition"><a class="row" href="https://store.epicgames.com/en-US/p/rollercoaster-tycoon-3-complete-edition/home" target="_blank" rel="noopener">
@@ -4922,7 +4943,7 @@
         <details class="month" data-year="2020" id="august-2020">
           <summary>
             <span>August 2020</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="hitman"><a class="row" href="https://store.epicgames.com/en-US/browse?q=Hitman" target="_blank" rel="noopener">
@@ -4986,7 +5007,7 @@
         <details class="month" data-year="2020" id="july-2020">
           <summary>
             <span>July 2020</span>
-            <span class="n">10 games</span>
+            <span class="count">10 games</span>
           </summary>
           <ul>
             <li data-name="20xx"><a class="row" href="https://store.epicgames.com/en-US/p/20xx" target="_blank" rel="noopener">
@@ -5064,7 +5085,7 @@
         <details class="month" data-year="2020" id="june-2020">
           <summary>
             <span>June 2020</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="aer: memories of old"><a class="row" href="https://store.epicgames.com/en-US/p/aer-memories-of-old" target="_blank" rel="noopener">
@@ -5114,7 +5135,7 @@
         <details class="month" data-year="2020" id="may-2020">
           <summary>
             <span>May 2020</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="borderlands 2"><a class="row" href="https://store.epicgames.com/en-US/p/borderlands-2" target="_blank" rel="noopener">
@@ -5157,7 +5178,7 @@
         <details class="month" data-year="2020" id="april-2020">
           <summary>
             <span>April 2020</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="amnesia: the dark descent"><a class="row" href="https://store.epicgames.com/en-US/p/amnesia-the-dark-descent" target="_blank" rel="noopener">
@@ -5242,7 +5263,7 @@
         <details class="month" data-year="2020" id="march-2020">
           <summary>
             <span>March 2020</span>
-            <span class="n">10 games</span>
+            <span class="count">10 games</span>
           </summary>
           <ul>
             <li data-name="figment"><a class="row" href="https://store.epicgames.com/en-US/p/figment" target="_blank" rel="noopener">
@@ -5320,7 +5341,7 @@
         <details class="month" data-year="2020" id="february-2020">
           <summary>
             <span>February 2020</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="innerspace"><a class="row" href="https://store.epicgames.com/en-US/p/innerspace" target="_blank" rel="noopener">
@@ -5377,7 +5398,7 @@
         <details class="month" data-year="2020" id="january-2020">
           <summary>
             <span>January 2020</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="farming simulator 19"><a class="row" href="https://store.epicgames.com/en-US/p/farming-simulator-19" target="_blank" rel="noopener">
@@ -5434,7 +5455,7 @@
         <details class="month" data-year="2019" id="december-2019">
           <summary>
             <span>December 2019</span>
-            <span class="n">16 games</span>
+            <span class="count">16 games</span>
           </summary>
           <ul>
             <li data-name="yooka-laylee and the impossible lair"><a class="row" href="https://store.epicgames.com/en-US/p/yooka-laylee-and-the-impossible-lair" target="_blank" rel="noopener">
@@ -5554,7 +5575,7 @@
         <details class="month" data-year="2019" id="november-2019">
           <summary>
             <span>November 2019</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="rayman legends"><a class="row" href="https://store.epicgames.com/en-US/p/rayman-legends" target="_blank" rel="noopener">
@@ -5597,7 +5618,7 @@
         <details class="month" data-year="2019" id="october-2019">
           <summary>
             <span>October 2019</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="costume quest"><a class="row" href="https://store.epicgames.com/en-US/p/costume-quest" target="_blank" rel="noopener">
@@ -5661,7 +5682,7 @@
         <details class="month" data-year="2019" id="september-2019">
           <summary>
             <span>September 2019</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="everything"><a class="row" href="https://store.epicgames.com/en-US/p/everything" target="_blank" rel="noopener">
@@ -5746,7 +5767,7 @@
         <details class="month" data-year="2019" id="august-2019">
           <summary>
             <span>August 2019</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="celeste"><a class="row" href="https://store.epicgames.com/en-US/p/celeste" target="_blank" rel="noopener">
@@ -5810,7 +5831,7 @@
         <details class="month" data-year="2019" id="july-2019">
           <summary>
             <span>July 2019</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="moonlighter"><a class="row" href="https://store.epicgames.com/en-US/p/moonlighter" target="_blank" rel="noopener">
@@ -5853,7 +5874,7 @@
         <details class="month" data-year="2019" id="june-2019">
           <summary>
             <span>June 2019</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="last day of june"><a class="row" href="https://store.epicgames.com/en-US/p/last-day-of-june" target="_blank" rel="noopener">
@@ -5889,7 +5910,7 @@
         <details class="month" data-year="2019" id="may-2019">
           <summary>
             <span>May 2019</span>
-            <span class="n">4 games</span>
+            <span class="count">4 games</span>
           </summary>
           <ul>
             <li data-name="city of brass"><a class="row" href="https://store.epicgames.com/en-US/p/city-of-brass" target="_blank" rel="noopener">
@@ -5925,7 +5946,7 @@
         <details class="month" data-year="2019" id="april-2019">
           <summary>
             <span>April 2019</span>
-            <span class="n">2 games</span>
+            <span class="count">2 games</span>
           </summary>
           <ul>
             <li data-name="transistor"><a class="row" href="https://store.epicgames.com/en-US/p/transistor" target="_blank" rel="noopener">
@@ -5947,7 +5968,7 @@
         <details class="month" data-year="2019" id="march-2019">
           <summary>
             <span>March 2019</span>
-            <span class="n">2 games</span>
+            <span class="count">2 games</span>
           </summary>
           <ul>
             <li data-name="oxenfree"><a class="row" href="https://store.epicgames.com/en-US/p/oxenfree" target="_blank" rel="noopener">
@@ -5969,7 +5990,7 @@
         <details class="month" data-year="2019" id="february-2019">
           <summary>
             <span>February 2019</span>
-            <span class="n">2 games</span>
+            <span class="count">2 games</span>
           </summary>
           <ul>
             <li data-name="thimbleweed park"><a class="row" href="https://store.epicgames.com/en-US/p/thimbleweed-park" target="_blank" rel="noopener">
@@ -5991,7 +6012,7 @@
         <details class="month" data-year="2019" id="january-2019">
           <summary>
             <span>January 2019</span>
-            <span class="n">2 games</span>
+            <span class="count">2 games</span>
           </summary>
           <ul>
             <li data-name="the jackbox party pack"><a class="row" href="https://store.epicgames.com/en-US/p/jackbox-party-pack-1" target="_blank" rel="noopener">
@@ -6013,7 +6034,7 @@
         <details class="month" data-year="2018" id="december-2018">
           <summary>
             <span>December 2018</span>
-            <span class="n">2 games</span>
+            <span class="count">2 games</span>
           </summary>
           <ul>
             <li data-name="super meat boy"><a class="row" href="https://store.epicgames.com/en-US/p/super-meat-boy" target="_blank" rel="noopener">
@@ -6044,6 +6065,12 @@
       </footer>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));
       var q = document.getElementById("q");
       var year = document.getElementById("year");

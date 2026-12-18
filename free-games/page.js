@@ -121,7 +121,7 @@ const STYLE = `<style>
         --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      body { margin: 0; background-color: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
       main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
       a { color: var(--link); }
 
@@ -129,7 +129,7 @@ const STYLE = `<style>
       .lead { margin: 0; }
       .updated { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
-      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 28px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 12px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
       .tools input, .tools select { height: 40px; margin: 0; border: 1px solid var(--line); border-radius: 8px; background-color: var(--raised); color: var(--ink);
                                     font: inherit; font-size: 15px; outline: none; }
       .tools input { flex: 1; min-width: 0; padding: 0 12px; }
@@ -144,31 +144,55 @@ const STYLE = `<style>
       .tools input::placeholder { color: var(--muted); }
       .empty { color: var(--muted); }
 
-      .years { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
-      .years a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); color: var(--text);
-                 font-size: 14px; text-decoration: none; }
-      .years a:hover { border-color: #2c3d63; color: var(--ink); }
-      .years a[aria-current] { border-color: var(--link); color: var(--ink); font-weight: 600; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: var(--ink); }
+      .years > a[aria-current], .years summary.current { border-color: var(--link); color: var(--ink); }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #1c2945; color: var(--ink); }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(110, 168, 255, 0.13); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      .also { margin: 12px 0 0; font-size: 14px; }
 
-      details.month { border-bottom: 1px solid var(--line); }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #1c2945; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: var(--link); }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #15203a; }
+      .month a:hover .name, .month a:hover .go { color: var(--link); }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
+      details.month { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
       details.month[hidden] { display: none; }
-      summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px -8px; padding: 12px; border-radius: 8px;
-                cursor: pointer; list-style: none; color: var(--ink); font-size: 18px; font-weight: 700; transition: background-color 120ms; }
-      summary:hover { background: var(--hover); }
-      summary:hover::before, summary:hover .n { color: var(--text); }
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: var(--muted); font-weight: 400; }
-      details[open] > summary::before { content: "\\2212"; }
-      summary > span:first-child { flex: 1; }
-      .n { color: var(--muted); font-size: 14px; font-weight: 400; }
+      .month summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--hover) 80%, var(--raised)); color: var(--ink); font-size: 15px; font-weight: 700; }
 
-      ul { margin: 0 0 12px; padding: 0; list-style: none; }
+      ul { margin: 0; padding: 0; list-style: none; }
       li[hidden] { display: none; }
-      .row { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 8px; color: inherit; text-decoration: none; }
-      a.row:hover { background: var(--hover); }
-      a.row:hover .go { color: var(--ink); }
+      .row { display: flex; align-items: center; gap: 14px; padding: 10px 16px; color: inherit; text-decoration: none; }
       .thumb { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 96px; height: 45px; overflow: hidden;
-               border-radius: 6px; background: var(--raised); color: var(--muted); font-weight: 700; }
+               border-radius: 6px; background: var(--hover); color: var(--muted); font-weight: 700; }
       .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
       .name { color: var(--ink); font-weight: 600; }
@@ -180,19 +204,22 @@ const STYLE = `<style>
       .signup p { margin: 0 0 8px; }
       .signup strong { color: var(--ink); }
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
-      a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     </style>`;
 
-// Links to every year's page; the one being shown is marked.
+// Links to every year's page: tabs for the newest years, a menu for the older ones. The one being shown is marked.
+const TAB_YEARS = 4;
 function yearLinks(allYears, current) {
+  const link = (href, label, isCurrent) => `<a href="${href}"${isCurrent ? ' aria-current="page"' : ""}>${label}</a>`;
+  const older = allYears.slice(TAB_YEARS);
+  const inMenu = older.includes(current);
   return `
       <nav class="years" aria-label="Free games by year">
-        <a href="/free-games"${current ? "" : ' aria-current="page"'}>All years</a>${allYears
-          .map((y) => `
-        <a href="${yearPath(y)}"${y === current ? ' aria-current="page"' : ""}>${y}</a>`)
-          .join("")}
-        <a href="/epic-mystery-games">Holiday mystery games</a>
-      </nav>`;
+        ${link("/free-games", "All", !current)}${allYears.slice(0, TAB_YEARS).map((y) => `
+        ${link(yearPath(y), y, y === current)}`).join("")}${older.length ? `
+        <details><summary${inMenu ? ' class="current"' : ""}>${inMenu ? current : "Older"}</summary><div>${older.map((y) => link(yearPath(y), y, y === current)).join("")}</div></details>` : ""}
+      </nav>
+      <p class="also">Looking for the December ones? <a href="/epic-mystery-games">See every holiday mystery game</a></p>`;
 }
 
 // Years with a page of their own. A year with only a few games (2018 had two) would be a thin
@@ -222,7 +249,7 @@ function render(allGames, now, year) {
         <details class="month" data-year="${y}" id="${MONTHS[m].toLowerCase()}-${y}"${year || (yi === 0 && mi < 2) ? " open" : ""}>
           <summary>
             <span>${MONTHS[m]} ${y}</span>
-            <span class="n">${list.length} ${list.length === 1 ? "game" : "games"}</span>
+            <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
           </summary>
           <ul>${list.map((g) => row(g, now)).join("")}
           </ul>
@@ -308,6 +335,12 @@ ${sections}
       </footer>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));
       var q = document.getElementById("q");
       var year = document.getElementById("year");

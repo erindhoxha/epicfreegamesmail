@@ -29,7 +29,7 @@
         --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      body { margin: 0; background-color: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
       main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
       a { color: var(--link); }
 
@@ -37,7 +37,7 @@
       .lead { margin: 0; }
       .updated { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
-      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 28px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 12px -16px 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
       .tools input, .tools select { height: 40px; margin: 0; border: 1px solid var(--line); border-radius: 8px; background-color: var(--raised); color: var(--ink);
                                     font: inherit; font-size: 15px; outline: none; }
       .tools input { flex: 1; min-width: 0; padding: 0 12px; }
@@ -52,31 +52,55 @@
       .tools input::placeholder { color: var(--muted); }
       .empty { color: var(--muted); }
 
-      .years { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
-      .years a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); color: var(--text);
-                 font-size: 14px; text-decoration: none; }
-      .years a:hover { border-color: #2c3d63; color: var(--ink); }
-      .years a[aria-current] { border-color: var(--link); color: var(--ink); font-weight: 600; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: var(--ink); }
+      .years > a[aria-current], .years summary.current { border-color: var(--link); color: var(--ink); }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #1c2945; color: var(--ink); }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(110, 168, 255, 0.13); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      .also { margin: 12px 0 0; font-size: 14px; }
 
-      details.month { border-bottom: 1px solid var(--line); }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #1c2945; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: var(--link); }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #15203a; }
+      .month a:hover .name, .month a:hover .go { color: var(--link); }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
+      details.month { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
       details.month[hidden] { display: none; }
-      summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px -8px; padding: 12px; border-radius: 8px;
-                cursor: pointer; list-style: none; color: var(--ink); font-size: 18px; font-weight: 700; transition: background-color 120ms; }
-      summary:hover { background: var(--hover); }
-      summary:hover::before, summary:hover .n { color: var(--text); }
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: var(--muted); font-weight: 400; }
-      details[open] > summary::before { content: "\2212"; }
-      summary > span:first-child { flex: 1; }
-      .n { color: var(--muted); font-size: 14px; font-weight: 400; }
+      .month summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--hover) 80%, var(--raised)); color: var(--ink); font-size: 15px; font-weight: 700; }
 
-      ul { margin: 0 0 12px; padding: 0; list-style: none; }
+      ul { margin: 0; padding: 0; list-style: none; }
       li[hidden] { display: none; }
-      .row { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 8px; color: inherit; text-decoration: none; }
-      a.row:hover { background: var(--hover); }
-      a.row:hover .go { color: var(--ink); }
+      .row { display: flex; align-items: center; gap: 14px; padding: 10px 16px; color: inherit; text-decoration: none; }
       .thumb { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 96px; height: 45px; overflow: hidden;
-               border-radius: 6px; background: var(--raised); color: var(--muted); font-weight: 700; }
+               border-radius: 6px; background: var(--hover); color: var(--muted); font-weight: 700; }
       .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
       .name { color: var(--ink); font-weight: 600; }
@@ -88,7 +112,7 @@
       .signup p { margin: 0 0 8px; }
       .signup strong { color: var(--ink); }
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
-      a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://epicfreegamesmail.com/epic-free-games-2025","url":"https://epicfreegamesmail.com/epic-free-games-2025","name":"Epic Free Games 2025: All 97 Free Games on the Epic Games Store","description":"Every game the Epic Games Store gave away for free in 2025: 97 giveaways, month by month, with the dates each one was free.","inLanguage":"en","isPartOf":{"@id":"https://epicfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://epicfreegamesmail.com/epic-free-games-2025#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://epicfreegamesmail.com/epic-free-games-2025#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://epicfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://epicfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"2025","item":"https://epicfreegamesmail.com/epic-free-games-2025"}]}]}</script>
   </head>
@@ -108,17 +132,14 @@
       <p class="lead">All 97 games the Epic Games Store gave away in 2025, month by month, and when each one was free.</p>
       <p class="updated">Updated December 18, 2026</p>
       <nav class="years" aria-label="Free games by year">
-        <a href="/free-games">All years</a>
+        <a href="/free-games">All</a>
         <a href="/epic-free-games-2026">2026</a>
         <a href="/epic-free-games-2025" aria-current="page">2025</a>
         <a href="/epic-free-games-2024">2024</a>
         <a href="/epic-free-games-2023">2023</a>
-        <a href="/epic-free-games-2022">2022</a>
-        <a href="/epic-free-games-2021">2021</a>
-        <a href="/epic-free-games-2020">2020</a>
-        <a href="/epic-free-games-2019">2019</a>
-        <a href="/epic-mystery-games">Holiday mystery games</a>
+        <details><summary>Older</summary><div><a href="/epic-free-games-2022">2022</a><a href="/epic-free-games-2021">2021</a><a href="/epic-free-games-2020">2020</a><a href="/epic-free-games-2019">2019</a></div></details>
       </nav>
+      <p class="also">Looking for the December ones? <a href="/epic-mystery-games">See every holiday mystery game</a></p>
 
       <div class="tools">
         <input type="search" id="q" placeholder="Search 97 games from 2025" aria-label="Search games" />
@@ -128,7 +149,7 @@
         <details class="month" data-year="2025" id="december-2025" open>
           <summary>
             <span>December 2025</span>
-            <span class="n">17 games</span>
+            <span class="count">17 games</span>
           </summary>
           <ul>
             <li data-name="chivalry 2"><a class="row" href="https://store.epicgames.com/en-US/p/chivalry-2" target="_blank" rel="noopener">
@@ -255,7 +276,7 @@
         <details class="month" data-year="2025" id="november-2025" open>
           <summary>
             <span>November 2025</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="universe for sale"><a class="row" href="https://store.epicgames.com/en-US/p/universe-for-sale-05c53e" target="_blank" rel="noopener">
@@ -312,7 +333,7 @@
         <details class="month" data-year="2025" id="october-2025" open>
           <summary>
             <span>October 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="bendy and the ink machine"><a class="row" href="https://store.epicgames.com/en-US/p/bendy-and-the-ink-machine-60cf5a" target="_blank" rel="noopener">
@@ -376,7 +397,7 @@
         <details class="month" data-year="2025" id="september-2025" open>
           <summary>
             <span>September 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="eastern exorcist"><a class="row" href="https://store.epicgames.com/en-US/p/eastern-exorcist-d49923" target="_blank" rel="noopener">
@@ -440,7 +461,7 @@
         <details class="month" data-year="2025" id="august-2025" open>
           <summary>
             <span>August 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="machinarium"><a class="row" href="https://store.epicgames.com/en-US/p/machinarium-5e6c71" target="_blank" rel="noopener">
@@ -504,7 +525,7 @@
         <details class="month" data-year="2025" id="july-2025" open>
           <summary>
             <span>July 2025</span>
-            <span class="n">8 games</span>
+            <span class="count">8 games</span>
           </summary>
           <ul>
             <li data-name="keylocker | turn based cyberpunk action"><a class="row" href="https://store.epicgames.com/en-US/p/keylocker-622bcc" target="_blank" rel="noopener">
@@ -568,7 +589,7 @@
         <details class="month" data-year="2025" id="june-2025" open>
           <summary>
             <span>June 2025</span>
-            <span class="n">5 games</span>
+            <span class="count">5 games</span>
           </summary>
           <ul>
             <li data-name="sable"><a class="row" href="https://store.epicgames.com/en-US/p/sable" target="_blank" rel="noopener">
@@ -611,7 +632,7 @@
         <details class="month" data-year="2025" id="may-2025" open>
           <summary>
             <span>May 2025</span>
-            <span class="n">11 games</span>
+            <span class="count">11 games</span>
           </summary>
           <ul>
             <li data-name="limbo"><a class="row" href="https://store.epicgames.com/en-US/p/limbo" target="_blank" rel="noopener">
@@ -696,7 +717,7 @@
         <details class="month" data-year="2025" id="april-2025" open>
           <summary>
             <span>April 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="albion online free welcome gift"><a class="row" href="https://store.epicgames.com/en-US/p/albion-online-7eb24d" target="_blank" rel="noopener">
@@ -746,7 +767,7 @@
         <details class="month" data-year="2025" id="march-2025" open>
           <summary>
             <span>March 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="cat quest"><a class="row" href="https://store.epicgames.com/en-US/p/cat-quest-8373e0" target="_blank" rel="noopener">
@@ -796,7 +817,7 @@
         <details class="month" data-year="2025" id="february-2025" open>
           <summary>
             <span>February 2025</span>
-            <span class="n">7 games</span>
+            <span class="count">7 games</span>
           </summary>
           <ul>
             <li data-name="mages of mystralia"><a class="row" href="https://store.epicgames.com/en-US/p/mages-of-mystralia" target="_blank" rel="noopener">
@@ -853,7 +874,7 @@
         <details class="month" data-year="2025" id="january-2025" open>
           <summary>
             <span>January 2025</span>
-            <span class="n">6 games</span>
+            <span class="count">6 games</span>
           </summary>
           <ul>
             <li data-name="undying"><a class="row" href="https://store.epicgames.com/en-US/p/undying" target="_blank" rel="noopener">
@@ -912,6 +933,12 @@
       </footer>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));
       var q = document.getElementById("q");
       var year = document.getElementById("year");
