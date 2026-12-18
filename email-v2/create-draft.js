@@ -3,7 +3,7 @@
 // in Mailjet and click Send.
 // Runs every day, but makes a draft only on Thursdays (Epic's weekly switch-over) or during
 // the holiday event, when Epic gives away a new game each day: then there's a draft a day,
-// with a festive subject. Other days it stops without doing anything.
+// named in the subject. Other days it stops without doing anything.
 // Usage (from the repo root): node email-v2/create-draft.js   (FORCE=1: any day, even a repeat)
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
@@ -63,16 +63,6 @@ async function findExistingDraft(mailjet, games) {
   );
 }
 
-// Holiday subjects, one per day in turn, so two days running don't look the same.
-const FESTIVE = [
-  (g) => `🎁 Today's free holiday game: ${g}`,
-  (g) => `🎄 Unwrap today's free game: ${g}`,
-  (g) => `❄️ Free on Epic today only: ${g}`,
-  (g) => `⛄ Your free holiday game is here: ${g}`,
-  (g) => `🎅 Ho ho ho, a free game: ${g}`,
-  (g) => `✨ Today's holiday gift from Epic: ${g}`,
-];
-
 const nyWeekday = () => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/New_York" }).format(new Date());
 
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
@@ -122,7 +112,7 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday }) {
   const date = new Date().toDateString();
   const today = items.filter((i) => i.isDaily).map((i) => i.title).join(" + ");
   const subject = holiday
-    ? FESTIVE[Math.floor(Date.now() / 864e5) % FESTIVE.length](today)
+    ? `Free on Epic today: ${today}`
     : `Claim this week's games - ${date}`;
   const games = items.map((i) => i.title).join(", ");
   const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${games}`;
