@@ -112,7 +112,7 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday }) {
   const date = new Date().toDateString();
   const today = items.filter((i) => i.isDaily).map((i) => i.title).join(" + ");
   const subject = holiday
-    ? `Free on Epic today: ${today}`
+    ? `Claim today's game${today.includes(" + ") ? "s" : ""}: ${today}`
     : `Claim this week's games - ${date}`;
   const games = items.map((i) => i.title).join(", ");
   const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${games}`;
