@@ -2,7 +2,7 @@
 //
 // Card per game (image, title, date, description, button), in a restrained
 // black/white/grey palette. No coloured badges or accent borders, except in the holiday
-// edition (a one-day giveaway in the list): a garland banner, green tag and button, and a ribbon.
+// edition (a one-day giveaway in the list): a garland banner, a green tag and a ribbon.
 //
 // Light is the default (inline styles). Dark mode comes from a prefers-color-scheme
 // <style> block, which Apple Mail, iOS Mail and Outlook (mac/iOS) honour.
@@ -91,9 +91,9 @@ const p = (html, { cls = "txt", size = 15, color = C.text, margin = "0 0 12px", 
 const link = (href, label, cls = "link", color = C.link) =>
   `<a class="${cls}" href="${esc(href)}" target="_blank" style="color:${color};text-decoration:underline;text-underline-offset:2px;">${label}</a>`;
 
-const button = (href, label, bg) => `
+const button = (href, label) => `
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-    <td${bg ? "" : ' class="btn"'} bgcolor="${bg || C.btnBg}" style="border-radius:6px;background:${bg || C.btnBg};background-image:linear-gradient(${bg || C.btnBg},${bg || C.btnBg});">
+    <td class="btn" bgcolor="${C.btnBg}" style="border-radius:6px;background:${C.btnBg};background-image:linear-gradient(${C.btnBg},${C.btnBg});">
       <a href="${esc(href)}" target="_blank" style="display:inline-block;padding:12px 22px;font-family:${FONT};font-size:15px;font-weight:600;color:${C.btnText};text-decoration:none;"><span class="gm-screen"><span class="gm-diff">${label}&nbsp;&rarr;</span></span></a>
     </td>
   </tr></table>`;
@@ -102,7 +102,7 @@ const button = (href, label, bg) => `
 const tag = (label) =>
   `<span class="tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:${C.tagBg};font-family:${FONT};font-size:12px;font-weight:600;color:${C.text};">${label}</span>`;
 
-// Holiday colours: green tag and button, a red and green ribbon (a red tag looked like an error). Same in light and dark mode,
+// Holiday colours: a green tag, a red and green ribbon (a red tag looked like an error). Same in light and dark mode,
 // so they have no dark-mode class.
 const RED = "#C8323C";
 const GREEN = "#1F7A4D";
@@ -153,7 +153,7 @@ function gameCard(item) {
         ${p(esc(dateLine(item.status)), { cls: "muted", size: 14, color: C.muted, margin: "0 0 12px" })}
         ${item.description ? p(esc(truncate(item.description)), { margin: "0 0 16px" }) : ""}
         ${priceLine(item)}
-        ${item.url ? button(item.url, item.isFree ? "Claim on Epic" : "See the deal", item.isDaily ? GREEN : undefined) : ""}
+        ${item.url ? button(item.url, item.isFree ? "Claim on Epic" : "See the deal") : ""}
       </td></tr>
     </table>
   </td></tr>`;
