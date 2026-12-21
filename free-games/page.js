@@ -310,7 +310,7 @@ function render(allGames, now, year) {
       <div class="site-nav-inner">
         <a class="site-nav-brand" href="/"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/free-games" aria-current="page">Free games</a>
+          <a href="/free-games" aria-current="page">All free games</a>
           <a href="/advertise">Advertise</a>
           <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
         </div>
