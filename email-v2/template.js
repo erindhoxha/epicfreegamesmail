@@ -2,7 +2,7 @@
 //
 // Card per game (image, title, date, description, button), in a restrained
 // black/white/grey palette. No coloured badges or accent borders, except in the holiday
-// edition (a one-day giveaway in the list): a garland banner, a green tag and a ribbon.
+// edition (a one-day giveaway in the list): a garland banner.
 //
 // Light is the default (inline styles). Dark mode comes from a prefers-color-scheme
 // <style> block, which Apple Mail, iOS Mail and Outlook (mac/iOS) honour.
@@ -21,7 +21,6 @@ const LIGHT = {
   btnBg: "#2F6FE0",
   btnText: "#FFFFFF",
   link: "#2F6FE0",
-  tagBg: "#F4F4F5",
 };
 
 // Navy and blue, like the free games list page (free-games/page.js).
@@ -35,7 +34,6 @@ const DARK = {
   btnBg: "#2F6FE0",
   btnText: "#FFFFFF",
   link: "#6EA8FF", // lighter blue so links stay readable on dark
-  tagBg: "#17223A",
 };
 
 const C = LIGHT;
@@ -56,7 +54,6 @@ const darkRules = (p = "") => `
   ${p}.ink, ${p}.ink a { color:${DARK.ink} !important; }
   ${p}.txt, ${p}.txt a { color:${DARK.text} !important; }
   ${p}.muted, ${p}.muted a { color:${DARK.muted} !important; }
-  ${p}.tag { background:${DARK.tagBg} !important; color:${DARK.text} !important; }
   ${p}.btn { background:${DARK.btnBg} !important; }
   ${p}.btn a { color:${DARK.btnText} !important; }
   ${p}a.link { color:${DARK.link} !important; }`;
@@ -98,38 +95,6 @@ const button = (href, label) => `
     </td>
   </tr></table>`;
 
-// Small neutral label, e.g. "Free now" / "Next week". Grey, never coloured.
-const tag = (label) =>
-  `<span class="tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:${C.tagBg};font-family:${FONT};font-size:12px;font-weight:600;color:${C.text};">${label}</span>`;
-
-// Holiday colours: a green tag, a red and green ribbon (a red tag looked like an error). Same in light and dark mode,
-// so they have no dark-mode class.
-const RED = "#C8323C";
-const GREEN = "#1F7A4D";
-const holidayTag = (label) =>
-  `<span style="display:inline-block;padding:3px 8px;border-radius:4px;background:${GREEN};font-family:${FONT};font-size:12px;font-weight:600;color:#FFFFFF;">${label}</span>`;
-const ribbon = () =>
-  `<tr><td style="padding:0 4px 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${Array.from(
-    { length: 24 },
-    (_, i) => `<td height="6" bgcolor="${i % 2 ? GREEN : RED}" style="height:6px;line-height:6px;font-size:0;background:${i % 2 ? GREEN : RED};${i === 0 ? "border-radius:3px 0 0 3px;" : i === 23 ? "border-radius:0 3px 3px 0;" : ""}">&nbsp;</td>`,
-  ).join("")}</tr></table></td></tr>`;
-
-function tagFor(item) {
-  if (item.isDaily) return "Free today";
-  if (item.isFree) return "Free now";
-  if (item.isDiscount) return "On sale";
-  if (item.isMystery) return "Coming soon";
-  return "Next week";
-}
-
-// The tag already says "Free now" / "Next week", so drop that from the date line:
-// "Free now until 19th of November…" -> "Until 19th of November…"
-const dateLine = (status) =>
-  status
-    .replace(/^(Free|Discounted) now until /, "Until ")
-    .replace(/^Coming soon from /, "From ")
-    .replace(/^Coming soon$/, "Date to be announced");
-
 function priceLine(item) {
   if (!item.price) return "";
   const now = item.isFree ? "Free" : esc(item.discountedPrice);
@@ -148,9 +113,8 @@ function gameCard(item) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
       ${img}
       <tr><td class="pad" style="padding:20px 24px 24px;">
-        <p style="margin:0 0 10px;">${item.isDaily ? holidayTag(tagFor(item)) : tag(tagFor(item))}</p>
         ${p(esc(item.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 4px", extra: "font-weight:700;line-height:1.3;" })}
-        ${p(esc(dateLine(item.status)), { cls: "muted", size: 14, color: C.muted, margin: "0 0 12px" })}
+        ${p(esc(item.status), { cls: "muted", size: 14, color: C.muted, margin: "0 0 12px" })}
         ${item.description ? p(esc(truncate(item.description)), { margin: "0 0 16px" }) : ""}
         ${priceLine(item)}
         ${item.url ? button(item.url, item.isFree ? "Claim on Epic" : "See the deal") : ""}
@@ -159,8 +123,8 @@ function gameCard(item) {
   </td></tr>`;
 }
 
-// Paid spot (see sponsor.js). Same card as a game, with a "Sponsored" tag instead of
-// "Free now", so it's clearly an ad without looking out of place.
+// Paid spot (see sponsor.js). Same card as a game, with "Sponsored" above the
+// title, so it's clearly an ad without looking out of place.
 function sponsorCard(s) {
   const img = s.image
     ? `<tr><td><a href="${esc(s.url)}" target="_blank"><img src="${esc(s.image)}" width="552" alt="${esc(s.title)}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>`
@@ -170,7 +134,7 @@ function sponsorCard(s) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.border};border-radius:8px;">
       ${img}
       <tr><td class="pad" style="padding:20px 24px 24px;">
-        <p style="margin:0 0 10px;">${tag("Sponsored")}</p>
+        ${p("Sponsored", { cls: "muted", size: 14, color: C.muted, margin: "0 0 4px" })}
         ${p(esc(s.title), { cls: "ink", size: 20, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.3;" })}
         ${s.description ? p(esc(truncate(s.description)), { margin: "0 0 16px" }) : ""}
         ${button(s.url, esc(s.cta || "Learn more"))}
@@ -234,7 +198,6 @@ const footer = (credit) => `
   </td></tr>`;
 
 // Over the holidays (a one-day giveaway in the list) the email is about today's game.
-const MYSTERY_URL = "https://epicfreegamesmail.com/epic-mystery-games";
 // A garland with baubles across the top (drawn by holiday-banner.js). An image, because most
 // email clients drop anything positioned at the sides. Transparent, for light and dark mode.
 const HOLIDAY_BANNER = "https://epicfreegamesmail.com/img/holiday-banner.png";
@@ -268,9 +231,7 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
   const preheader = free.length
     ? `Free on Epic ${holiday ? "today" : "this week"}: ${free.map((i) => i.title).join(", ")}`
     : "This week's Epic Games Store deals";
-  const intro = holiday
-    ? `Epic is giving away a new game every day over the holidays, and each one is free for 24 hours. Claim today's before it ends and it's yours to keep. ${link(MYSTERY_URL, "See every holiday game so far")}.`
-    : "Claim them before the deadline and they're yours to keep.";
+  const intro = holiday ? "" : "Claim them before the deadline and they're yours to keep.";
 
   return page(
     preheader,
@@ -278,9 +239,8 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
     <tr><td style="padding:0 4px 24px;">
       ${p("Epic Free Games Mail", { cls: "muted", size: 16, color: C.muted, margin: "0 0 10px" })}
       ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
-      ${p(intro, { cls: "muted", color: C.muted, margin: "0" })}
+      ${intro && p(intro, { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
-    ${holiday ? ribbon() : ""}
     ${items.map(gameCard).join("")}
     ${sponsor ? sponsorCard(sponsor) : ""}
     ${extrasGrid(extras)}
@@ -293,7 +253,6 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
 function buildText(items, sponsor = sponsorFor(), extras = []) {
   const holiday = items.some((i) => i.isDaily);
   const lines = [heading(holiday), ""];
-  if (holiday) lines.push(`Epic is giving away a new game every day over the holidays, each free for 24 hours. Every holiday game so far: ${MYSTERY_URL}`, "");
   for (const item of items) {
     lines.push(item.title, item.status);
     if (item.url) lines.push(item.url);
