@@ -1,6 +1,6 @@
 # Clicks by country
 
-Counts Epic Free Games Mail clicks by country, as totals per email. See the top of `index.mjs`.
+Counts clicks by country in the Epic, Steam and GOG newsletters, as totals per email. See the top of `index.mjs`.
 
 ## Setup (once, from this folder)
 

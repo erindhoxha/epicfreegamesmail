@@ -3,8 +3,8 @@
 //   POST /mailjet/KEY   Mailjet's click events
 //   GET  /totals/KEY    the totals, for email-v2/click-countries.js
 // It keeps only totals per email and country. The email and IP addresses in Mailjet's events are
-// never stored or logged. The Mailjet account also sends the Steam and GOG newsletters, whose
-// clicks are skipped (isOurs). Setup is in README.md.
+// never stored or logged. It counts the Epic, Steam and GOG newsletters, which share a Mailjet account,
+// and skips links that aren't in them, such as signup confirmations (isOurs). Setup is in README.md.
 const MAX_BODY = 1024 * 1024;
 
 const parse = (url) => {
@@ -17,13 +17,20 @@ const parse = (url) => {
 
 const hostIs = (url, domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`);
 
-// Sponsor links are tagged by withUtm in email-v2/sponsor.js.
+const SITES = ["epicfreegamesmail.com", "steamfreegamesmail.com", "gogfreegamesmail.com"];
+const LINKED = ["epicgames.com", "steampowered.com", "gog.com", "gamerpower.com", "buymeacoffee.com"];
+const SOURCES = ["epicfreegamesmail", "steamfreegamesmail", "gogfreegamesmail"];
+
+// Sponsor links are tagged by withUtm in each newsletter's sponsor.js.
 const sponsorTag = (url) => {
   const tag = url.searchParams.get("utm_campaign") || "";
-  return url.searchParams.get("utm_source") === "epicfreegamesmail" && /^sponsor-[a-z0-9-]{1,100}$/.test(tag) ? tag : "";
+  return SOURCES.includes(url.searchParams.get("utm_source")) && /^sponsor-[a-z0-9-]{1,100}$/.test(tag) ? tag : "";
 };
 
-const isOurs = (url) => hostIs(url, "epicgames.com") || hostIs(url, "epicfreegamesmail.com") || sponsorTag(url) !== "";
+const isOurs = (url) =>
+  LINKED.some((domain) => hostIs(url, domain)) ||
+  (SITES.some((domain) => hostIs(url, domain)) && !url.pathname.startsWith("/confirm")) ||
+  sponsorTag(url) !== "";
 
 // [{ campaign, sponsor, country, clicks }], with the same kind of click added together.
 export function tally(events) {
