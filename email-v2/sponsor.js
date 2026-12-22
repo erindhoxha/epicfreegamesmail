@@ -2,8 +2,9 @@
 // the games and labelled "Sponsored".
 //
 // To book a sponsor, add an entry with the Thursday it should go out (sendDate, YYYY-MM-DD).
-// It shows up in previews, tests and drafts made during the 7 days up to and including that
-// date, and drops out on its own after it. With no entry for the week, the email has no ad.
+// It's only in emails made on that day (New York time, like the drafts), so it doesn't also run in
+// the daily holiday emails before it. With no entry for the day, the email has no ad.
+// To see it earlier in a preview or test: SPONSOR_DATE=2026-12-17 node email-v2/preview.js
 //
 // Example:
 //   {
@@ -15,9 +16,20 @@
 //     url: "https://store.steampowered.com/app/000000/",
 //     cta: "Wishlist on Steam",          // button text, optional (default "Learn more")
 //   },
-const SPONSORS = [];
+const SPONSORS = [
+  {
+    sendDate: "2026-12-24",
+    name: "Valor MMO",
+    title: "Valor MMO — Face the Ice Colossus",
+    description:
+      "Team up to fight the Ice Colossus, race boats or build a home in a shared medieval world. Play the free pre-alpha on Windows and Linux.",
+    image: "https://epicfreegamesmail.com/img/sponsors/valor-mmo.jpg",
+    url: "https://www.valormmo.com/?utm_content=epic-free-games-mail#download",
+    cta: "Play the free pre-alpha",
+  },
+];
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const dayInNewYork = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 
 // "Starfall Studio" -> "starfall-studio", for the utm_campaign tag.
 const slug = (text) =>
@@ -36,13 +48,10 @@ function withUtm(url, sponsor) {
   return u.toString();
 }
 
-// The sponsor for the send on or within 7 days after `now`, or null.
+// The sponsor booked for the day of `now`, or null.
 function sponsorFor(now = new Date()) {
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const entry = SPONSORS.find((s) => {
-    const send = Date.parse(`${s.sendDate}T00:00:00Z`);
-    return send >= today && send < today + 7 * DAY_MS;
-  });
+  const day = process.env.SPONSOR_DATE || dayInNewYork(now);
+  const entry = SPONSORS.find((s) => s.sendDate === day);
   if (!entry) return null;
   for (const field of ["sendDate", "title", "url"]) {
     if (!entry[field]) throw new Error(`Sponsor for ${entry.sendDate || "?"} is missing "${field}"`);
