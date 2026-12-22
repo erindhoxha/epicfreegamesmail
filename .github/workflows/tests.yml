@@ -1,9 +1,9 @@
 name: Tests
 
-# Checks the signup form (test/signup.test.js) whenever the site's pages change. Sends nothing.
+# Checks the signup form and the click counter (test/) whenever they change. Sends nothing.
 on:
   push:
-    paths: ["index.html", "confirm.html", "signup.js", "styles/signup.css", "test/**", "package.json", ".github/workflows/tests.yml"]
+    paths: ["index.html", "confirm.html", "signup.js", "styles/signup.css", "test/**", "click-worker/**", "email-v2/click-countries.js", "package.json", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
 

@@ -1,0 +1,22 @@
+# Clicks by country
+
+Counts Epic Free Games Mail clicks by country, as totals per email. See the top of `index.mjs`.
+
+## Setup (once, from this folder)
+
+1. `npx wrangler d1 create efgm-clicks`, then put the ID it prints in `wrangler.toml`.
+2. `npx wrangler d1 execute efgm-clicks --remote --file schema.sql`
+3. `npx wrangler deploy`
+4. Make a key with `openssl rand -hex 32`, and give it to the Worker: `npx wrangler secret put CLICKS_KEY`
+5. Add to the `.env` in the folder above (never commit it):
+   ```
+   CLICKS_URL=https://efgm-clicks.YOUR-SUBDOMAIN.workers.dev
+   CLICKS_KEY=the key
+   ```
+6. Publish the privacy policy change.
+7. In Mailjet > Account settings > Event notifications (webhooks), set only the **click** event to
+   `https://efgm-clicks.YOUR-SUBDOMAIN.workers.dev/mailjet/THE-KEY`.
+
+Then click an Epic link in a sent newsletter and run `node email-v2/click-countries.js` from the repo root.
+
+To stop counting, remove the address in Mailjet. The emails and their links are not affected.
