@@ -7,6 +7,9 @@ binding = "DB"
 database_name = "efgm-clicks"
 database_id = "0a647121-a198-4784-b38b-cee8f1342da8" # printed by: npx wrangler d1 create efgm-clicks
 
+[triggers]
+crons = ["7 * * * *"] # every hour, for the dashboard
+
 # Off, because request logs would include the key in the address.
 [observability]
 enabled = false

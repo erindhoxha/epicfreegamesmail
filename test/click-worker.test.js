@@ -4,6 +4,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { summarize, topLinks } = require("../email-v2/click-countries");
 
+globalThis.crypto ??= require("node:crypto").webcrypto; // Node 18
+
 const load = () => import("../click-worker/index.mjs");
 const GAME = "https://store.epicgames.com/en-US/p/some-game";
 const AD = "https://www.valormmo.com/?utm_source=epicfreegamesmail&utm_medium=email&utm_campaign=sponsor-valor-mmo-2026-12-24#download";
@@ -97,4 +99,56 @@ test("clicks on a link used in several places in the email are added together", 
     ["store.epicgames.com/en-US/p/some-game", 11],
     ["sponsor-valor-mmo-2026-12-24", 4],
   ]);
+});
+
+// ---- The dashboard
+
+const signIn = (password) => new Request("https://x.test/admin", { headers: password ? { Authorization: `Basic ${btoa(`admin:${password}`)}` } : {} });
+const send = { campaign: 7, list: 10422731, date: "2026-12-24T16:20:00Z", subject: "Free <b>game</b>", sent: 1200, opened: 480, readers: 150, sponsors: { "sponsor-valor-mmo-2026-12-24": 31 } };
+const dashboardDb = {
+  prepare: (sql) => sql,
+  batch: async () => [
+    { results: [{ data: JSON.stringify(send) }] },
+    { results: Object.entries({ DE: 40, US: 30, IN: 20, CA: 6, XK: 4 }).map(([country, clicks]) => ({ campaign: 7, sponsor: "", country, clicks })) },
+    { results: [{ at: "2026-12-24T17:07:00Z" }] },
+  ],
+};
+
+test("the dashboard needs the password, and is never open without one set", async () => {
+  const { default: worker } = await load();
+  const untouched = { prepare: () => assert.fail("read the database"), batch: () => assert.fail("read the database") };
+  for (const [given, set] of [["", "right"], ["wrong", "right"], ["", undefined], ["undefined", undefined]]) {
+    const res = await worker.fetch(signIn(given), { ADMIN_PASSWORD: set, CLICKS_KEY: "k", DB: untouched });
+    assert.equal(res.status, 401);
+    assert.match(res.headers.get("WWW-Authenticate"), /^Basic /);
+    assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
+  }
+});
+
+test("the dashboard shows each send, and stays out of search engines and caches", async () => {
+  const { default: worker } = await load();
+  const res = await worker.fetch(signIn("right"), { ADMIN_PASSWORD: "right", DB: dashboardDb });
+  const html = await res.text();
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  for (const text of ["150 (13%)", "Germany", "sponsor-valor-mmo-2026-12-24: 31", "Free &lt;b&gt;game&lt;/b&gt;"]) assert.ok(html.includes(text), text);
+  assert.ok(!html.includes("<b>game"));
+  assert.match(html, /All 5 countries, 100 clicks/);
+  assert.match(html, /<td>Kosovo<\/td><td class="r">4<\/td><td class="r">4\.0%<\/td>/);
+  assert.match(html, /<summary>Germany 40%, United States 30%, India 20%<\/summary>/);
+});
+
+test("each hour reads recent sends again and older ones once, within the free plan's limit", async () => {
+  const { due } = await import("../click-worker/mailjet.mjs");
+  const now = Date.parse("2026-12-24T18:00:00Z");
+  const sent = (ID, daysAgo, ListID = 10422731) => ({ ID, ListID, SendStartAt: new Date(now - daysAgo * 86400000).toISOString() });
+  const ids = (campaigns, saved = []) => due(campaigns, new Set(saved), now).map((c) => c.ID);
+  assert.deepEqual(ids([sent(9, 1), sent(8, 2, null), sent(7, 20), sent(6, 30)], [9, 7]), [9, 6]);
+  assert.equal(ids(Array.from({ length: 60 }, (_, i) => sent(100 - i, 10 + i))).length, 15);
+});
+
+test("a sponsor's clicks are added up across its image and button", async () => {
+  const { sponsorClicks } = await import("../click-worker/mailjet.mjs");
+  assert.deepEqual(sponsorClicks([{ URL: AD, ClickedEventsCount: 4 }, { URL: AD, ClickedEventsCount: 3 }, { URL: GAME, ClickedEventsCount: 9 }]), { "sponsor-valor-mmo-2026-12-24": 7 });
 });

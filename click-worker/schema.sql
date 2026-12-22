@@ -6,3 +6,15 @@ CREATE TABLE IF NOT EXISTS clicks (
   clicks INTEGER NOT NULL,
   PRIMARY KEY (campaign, sponsor, country)
 );
+
+-- Each newsletter send's numbers from Mailjet, as JSON (see mailjet.mjs), for the dashboard.
+CREATE TABLE IF NOT EXISTS sends (
+  campaign INTEGER PRIMARY KEY,
+  data TEXT NOT NULL
+);
+
+-- When the numbers were last read from Mailjet.
+CREATE TABLE IF NOT EXISTS updated (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  at TEXT NOT NULL
+);
