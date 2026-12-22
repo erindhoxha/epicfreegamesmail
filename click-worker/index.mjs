@@ -2,7 +2,8 @@
 // link, so it can't affect the emails or their links: if it's down, clicks just aren't counted.
 //   POST /mailjet/KEY   Mailjet's click events
 //   GET  /totals/KEY    the totals, for email-v2/click-countries.js
-//   GET  /admin         the dashboard, behind a password. Mailjet's numbers in it are read every hour
+//   GET  /admin         the dashboard, behind a password. Mailjet's numbers in it are read every hour.
+//                       /admin/epic, /admin/steam and /admin/gog show one newsletter
 // It keeps only totals per email and country. The email and IP addresses in Mailjet's events are
 // never stored or logged. It counts the Epic, Steam and GOG newsletters, which share a Mailjet account,
 // and skips links that aren't in them, such as signup confirmations (isOurs). Setup is in README.md.
@@ -74,7 +75,7 @@ const PRIVATE = {
   "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'",
 };
 
-async function dashboard(env) {
+async function dashboard(env, only) {
   const [sends, clicks, updated] = await env.DB.batch([
     env.DB.prepare("SELECT data FROM sends ORDER BY campaign DESC"),
     env.DB.prepare("SELECT campaign, sponsor, country, clicks FROM clicks"),
@@ -87,7 +88,7 @@ async function dashboard(env) {
       .filter((s) => s.list === Number(list))
       .map((s) => ({ ...s, rows: clicks.results.filter((c) => c.campaign === s.campaign) })),
   }));
-  return clickPage(newsletters, updated.results[0]?.at || null);
+  return clickPage(newsletters, updated.results[0]?.at || null, only);
 }
 
 async function refresh(env) {
@@ -107,10 +108,12 @@ export default {
 
   async fetch(request, env) {
     const [, route, key, extra] = new URL(request.url).pathname.split("/");
-    if (route === "admin" && !key && request.method === "GET") {
+    if (route === "admin" && extra === undefined && request.method === "GET") {
       if (!(await signedIn(request, env)))
         return new Response("Password needed", { status: 401, headers: { ...PRIVATE, "WWW-Authenticate": 'Basic realm="Newsletter clicks", charset="UTF-8"' } });
-      return new Response(await dashboard(env), { headers: { ...PRIVATE, "Content-Type": "text/html; charset=utf-8" } });
+      const only = key ? Object.values(NEWSLETTERS).find((name) => name.toLowerCase() === key) : null;
+      if (only === undefined) return new Response("Not found", { status: 404, headers: PRIVATE });
+      return new Response(await dashboard(env, only), { headers: { ...PRIVATE, "Content-Type": "text/html; charset=utf-8" } });
     }
     if (!env.CLICKS_KEY || key !== env.CLICKS_KEY || extra !== undefined) return new Response("Not found", { status: 404 });
 

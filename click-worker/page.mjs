@@ -1,5 +1,5 @@
-// The dashboard at /admin: clicks per send, countries and a table for each newsletter. Everything is in
-// the one page, and it loads nothing else.
+// The dashboard: clicks per send, countries and a table for each newsletter. /admin has all of them with
+// their totals first, and /admin/epic, /admin/steam and /admin/gog have one each. It loads nothing else.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const pct = (part, whole) => (whole ? `${Math.round((100 * part) / whole)}%` : "–");
 const names = new Intl.DisplayNames(["en"], { type: "region" });
@@ -68,11 +68,32 @@ function table(sends) {
 }
 
 const CHART_SENDS = 10;
+const TOTAL_DAYS = 30;
+
+// The newsletters side by side, and their countries together.
+function totals(newsletters, now) {
+  const recent = newsletters.map(({ name, sends }) => ({ name, sends: sends.filter((s) => now - Date.parse(s.date) < TOTAL_DAYS * 24 * 3600 * 1000) }));
+  const row = (name, sends) => {
+    const sum = (field) => sends.reduce((total, s) => total + s[field], 0);
+    const sent = sum("sent");
+    return `<td>${esc(name)}</td><td class="r">${sends.length}</td><td class="r">${sent.toLocaleString("en-US")}</td><td class="r">${sum("opened").toLocaleString("en-US")} (${pct(sum("opened"), sent)})</td><td class="r">${sum("readers").toLocaleString("en-US")} (${pct(sum("readers"), sent)})</td>`;
+  };
+  return `<section><h2>All newsletters</h2><div class="grid">
+<div class="card"><h3>Last ${TOTAL_DAYS} days</h3><div class="scroll"><table><thead><tr><th>Newsletter</th><th class="r">Emails</th><th class="r">Sent</th><th class="r">Opened</th><th class="r">Clicked</th></tr></thead><tbody>${recent
+    .map((n) => `<tr>${row(n.name, n.sends)}</tr>`)
+    .join("")}<tr class="sum">${row("All", recent.flatMap((n) => n.sends))}</tr></tbody></table></div>
+<p class="muted small">Added up over every email, so someone who clicks in three emails counts three times.</p></div>
+<div class="card"><h3>Clicks by country, all newsletters</h3>${countries(newsletters.flatMap((n) => n.sends.flatMap((s) => s.rows)))}</div></div></section>`;
+}
 
 // newsletters: [{ name, sends: [{ date, subject, sent, opened, readers, sponsors, rows }] }], newest send first.
 // rows: the send's clicks by country. updated: when Mailjet's numbers were read, or null.
-export function clickPage(newsletters, updated) {
-  const sections = newsletters.map(({ name, sends }) => {
+// only: the newsletter to show, such as "Epic", or null for all of them.
+export function clickPage(newsletters, updated, only = null, now = Date.now()) {
+  const link = (name, path) => `<a href="${path}"${name === (only || "All") ? ' aria-current="page"' : ""}>${esc(name)}</a>`;
+  const nav = [link("All", "/admin"), ...newsletters.map((n) => link(n.name, `/admin/${n.name.toLowerCase()}`))].join("");
+  const shown = newsletters.filter((n) => !only || n.name === only);
+  const sections = shown.map(({ name, sends }) => {
     if (!sends.length) return `<section><h2>${esc(name)}</h2><p class="muted">No recent sends.</p></section>`;
     const inOrder = [...sends].reverse();
     return `<section><h2>${esc(name)}</h2>
@@ -81,7 +102,7 @@ export function clickPage(newsletters, updated) {
 <div class="card">${table(inOrder)}</div></section>`;
   });
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="3600"><title>Newsletter clicks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="3600"><title>${only ? `${esc(only)} clicks` : "Newsletter clicks"}</title>
 <style>
 :root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--muted:#666;--line:#e7e7e7;--base:#c2c2c2;--blue:#257de0}
 @media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#303030;--base:#474747;--blue:#338ced}}
@@ -95,8 +116,11 @@ h1{font-size:26px;margin:0}h2{font-size:20px;margin:40px 0 12px}h3{font-size:14p
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{color:var(--muted);font-weight:500;font-size:12px;text-align:left}th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td:first-child{white-space:nowrap}
 details{margin-top:14px}td details{margin:0}summary{cursor:pointer;color:var(--muted)}td summary{color:inherit}.list{margin-top:8px}.list td,.list th{padding:5px 12px 5px 0}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 10px;border-radius:6px;font-size:12px;white-space:pre-line;max-width:280px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}nav a{padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);text-decoration:none}nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--card)}.sum td{font-weight:600}.small{font-size:12px;margin-top:12px}
 </style></head><body>
+<nav>${nav}</nav>
 <h1>Newsletter clicks</h1><p class="muted">${updated ? `Updated ${esc(new Date(updated).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Belgrade" }))}, and every hour.` : "Not updated yet."} Clicked counts each reader once. Countries and sponsor clicks count every click.</p>
+${only ? "" : totals(newsletters, now)}
 ${sections.join("\n")}
 <div id="tip" hidden></div>
 <script>

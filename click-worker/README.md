@@ -3,7 +3,8 @@
 Counts clicks by country in the Epic, Steam and GOG newsletters, as totals per email. See the top of `index.mjs`.
 
 The dashboard is at `/admin`, with the user name `admin` and the `ADMIN_PASSWORD` in `.env`. Open it with
-`npm run clicks`. It's updated every hour.
+`npm run clicks`. It's updated every hour. `/admin/epic`, `/admin/steam` and `/admin/gog` show one newsletter.
+Each website's own `/admin` page only forwards there: GitHub Pages can't ask for a password.
 
 ## Setup (once, from this folder)
 

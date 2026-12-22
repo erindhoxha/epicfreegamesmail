@@ -103,7 +103,7 @@ test("clicks on a link used in several places in the email are added together", 
 
 // ---- The dashboard
 
-const signIn = (password) => new Request("https://x.test/admin", { headers: password ? { Authorization: `Basic ${btoa(`admin:${password}`)}` } : {} });
+const signIn = (password, page = "/admin") => new Request(`https://x.test${page}`, { headers: password ? { Authorization: `Basic ${btoa(`admin:${password}`)}` } : {} });
 const send = { campaign: 7, list: 10422731, date: "2026-12-24T16:20:00Z", subject: "Free <b>game</b>", sent: 1200, opened: 480, readers: 150, sponsors: { "sponsor-valor-mmo-2026-12-24": 31 } };
 const dashboardDb = {
   prepare: (sql) => sql,
@@ -137,6 +137,17 @@ test("the dashboard shows each send, and stays out of search engines and caches"
   assert.match(html, /All 5 countries, 100 clicks/);
   assert.match(html, /<td>Kosovo<\/td><td class="r">4<\/td><td class="r">4\.0%<\/td>/);
   assert.match(html, /<summary>Germany 40%, United States 30%, India 20%<\/summary>/);
+});
+
+test("each newsletter has its own page, behind the same password", async () => {
+  const { default: worker } = await load();
+  const open = (page, password = "right") => worker.fetch(signIn(password, page), { ADMIN_PASSWORD: "right", CLICKS_KEY: "k", DB: dashboardDb });
+  for (const page of ["/admin/epic", "/admin/steam", "/admin/gog", "/admin/nope"]) assert.equal((await open(page, "wrong")).status, 401);
+  assert.equal((await open("/admin/nope")).status, 404);
+  const headings = async (page) => [...(await (await open(page)).text()).matchAll(/<h2>([^<]*)/g)].map((m) => m[1]);
+  assert.deepEqual(await headings("/admin"), ["All newsletters", "Epic", "Steam", "GOG"]);
+  assert.deepEqual(await headings("/admin/epic"), ["Epic"]);
+  assert.deepEqual(await headings("/admin/gog"), ["GOG"]);
 });
 
 test("each hour reads recent sends again and older ones once, within the free plan's limit", async () => {
