@@ -39,7 +39,7 @@ function card(g) {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   const img = g.image ? `<img src="${esc(g.image)}" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
   const price = money(g)
-    ? `<span class="block text-sm"><span class="text-muted line-through">${esc(money(g))}</span>&nbsp; <strong class="text-ink">Free</strong></span>`
+    ? `<span><span class="text-muted line-through">${esc(money(g))}</span>&nbsp; <strong class="text-ink">Free</strong></span>`
     : "";
   return `
           <div class="relative mt-4 w-full md:max-w-md">
@@ -48,9 +48,8 @@ function card(g) {
             <span class="min-w-0 flex-1">
               <span class="block truncate font-bold text-ink" style="padding-right: 28px">${esc(g.title)}</span>
               <span class="block text-sm text-muted">${g.free_until ? `Until ${localTime(g.free_until)}` : "Free for a limited time"}</span>
-              ${price}
+              <span class="flex text-sm">${price}<span class="hidden shrink-0 font-semibold text-link group-hover:underline sm:inline" style="margin-left: auto">Claim &rarr;</span></span>
             </span>
-            <span class="hidden shrink-0 pr-2 text-sm font-semibold text-link group-hover:underline sm:inline" style="align-self: flex-end">Claim &rarr;</span>
           </a>
           ${shareButton(g)}
           </div>`;
