@@ -1,5 +1,5 @@
 // Paid sponsor spots for the weekly email. One sponsored card per email, shown below
-// the games and labelled "Sponsored".
+// the free games, before any that are coming later, and labelled "Sponsored".
 //
 // To book a sponsor, add an entry with the Thursday it should go out (sendDate, YYYY-MM-DD).
 // It's only in emails made on that day (New York time, like the drafts), so it doesn't also run in

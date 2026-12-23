@@ -224,6 +224,12 @@ ${rows}  </table>
 </body></html>`;
 }
 
+// The ad goes after the games people can get now and before the ones coming later, like the Mystery Game.
+function splitForAd(items) {
+  const now = items.filter((i) => i.isFree || i.isDiscount);
+  return now.length ? [now, items.filter((i) => !now.includes(i))] : [items, []];
+}
+
 // extras: the small "Also free on Epic" grid, from fetchExtras() in free-games/extras.js.
 function buildHtml(items, sponsor = sponsorFor(), extras = []) {
   const free = items.filter((i) => i.isFree);
@@ -231,6 +237,7 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
   const preheader = free.length
     ? `Free on Epic ${holiday ? "today" : "this week"}: ${free.map((i) => i.title).join(", ")}`
     : "This week's Epic Games Store deals";
+  const [now, later] = splitForAd(items);
   const intro = holiday ? "" : "Claim them before the deadline and they're yours to keep.";
 
   return page(
@@ -241,8 +248,9 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
       ${p(heading(holiday), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
       ${intro && p(intro, { cls: "muted", color: C.muted, margin: "0" })}
     </td></tr>
-    ${items.map(gameCard).join("")}
+    ${now.map(gameCard).join("")}
     ${sponsor ? sponsorCard(sponsor) : ""}
+    ${later.map(gameCard).join("")}
     ${extrasGrid(extras)}
     ${steamNote()}
     ${footer(extras.length > 0)}
@@ -253,16 +261,19 @@ function buildHtml(items, sponsor = sponsorFor(), extras = []) {
 function buildText(items, sponsor = sponsorFor(), extras = []) {
   const holiday = items.some((i) => i.isDaily);
   const lines = [heading(holiday), ""];
-  for (const item of items) {
+  const [now, later] = splitForAd(items);
+  const addGame = (item) => {
     lines.push(item.title, item.status);
     if (item.url) lines.push(item.url);
     lines.push("");
-  }
+  };
+  now.forEach(addGame);
   if (sponsor) {
     lines.push(`Sponsored: ${sponsor.title}`);
     if (sponsor.description) lines.push(truncate(sponsor.description));
     lines.push(sponsor.url, "");
   }
+  later.forEach(addGame);
   if (extras.length) {
     lines.push("Also free on Epic:", "");
     for (const g of extras) lines.push(`${g.title}, until ${shortDate(g.free_until)}`, g.url, "");
