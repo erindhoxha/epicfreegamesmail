@@ -8,8 +8,9 @@ test("an ad is only in the email of its booked day, New York time", () => {
   assert.equal(sponsorFor(new Date("2026-12-23T16:17:00Z")), null);
   assert.equal(sponsorFor(new Date("2026-12-24T04:59:00Z")), null);
   assert.equal(sponsorFor(new Date("2026-12-24T16:17:00Z")).name, "Valor MMO");
-  assert.equal(sponsorFor(new Date("2026-12-25T04:59:00Z")).name, "Valor MMO");
-  assert.equal(sponsorFor(new Date("2026-12-25T16:17:00Z")), null);
+  assert.equal(sponsorFor(new Date("2026-12-25T04:59:00Z")).sendDate, "2026-12-24");
+  assert.equal(sponsorFor(new Date("2026-12-25T16:17:00Z")).sendDate, "2026-12-25");
+  assert.equal(sponsorFor(new Date("2026-12-26T16:17:00Z")), null);
 });
 
 test("the ad keeps the sponsor's own tag and is labelled in both versions of the email", () => {
