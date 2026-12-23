@@ -23,8 +23,6 @@
       (days ? days + "d " : "") + pad(Math.floor(left / 3600) % 24) + "h " + pad(Math.floor(left / 60) % 60) + "m " + pad(left % 60) + "s";
   }
 
-  part("when").textContent =
-    "Free " + next.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " your time";
   part("clock").hidden = false;
   timer = setInterval(show, 1000);
   show();
