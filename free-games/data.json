@@ -1,5 +1,15 @@
 [
   {
+    "title": "Fortune Seller",
+    "url": "https://store.epicgames.com/en-US/p/fortune-seller-218103",
+    "image": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
+    "original_price": 6.99,
+    "currency": "USD",
+    "free_from": "2026-12-23T16:00:00.000Z",
+    "free_until": "2026-12-24T16:00:00.000Z",
+    "source": "epic"
+  },
+  {
     "title": "Dungeon Clawler",
     "url": "https://store.epicgames.com/en-US/p/dungeon-clawler-e9f16f",
     "image": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
