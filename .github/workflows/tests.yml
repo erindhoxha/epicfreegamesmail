@@ -3,7 +3,7 @@ name: Tests
 # Checks the signup form and the click counter (test/) whenever they change. Sends nothing.
 on:
   push:
-    paths: ["index.html", "confirm.html", "signup.js", "styles/signup.css", "test/**", "click-worker/**", "email-v2/click-countries.js", "email-v2/catch-up.js", "package.json", ".github/workflows/tests.yml"]
+    paths: ["index.html", "confirm.html", "signup.js", "styles/signup.css", "test/**", "click-worker/**", "email-v2/click-countries.js", "email-v2/catch-up.js", "email-v2/create-draft.js", "package.json", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
 

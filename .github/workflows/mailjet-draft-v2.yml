@@ -6,7 +6,8 @@ name: Create Mailjet Draft (V2)
 # Epic's free games switch over at 11:00 US Eastern (16:00 UTC in winter, 15:00 UTC in
 # summer), so this runs after that, every day: create-draft.js makes a draft on Thursdays, and
 # every day during the holiday event (a new game each day). Other days it does nothing.
-# cron-job.org also starts it (GitHub's schedule runs late), at 11:17 New York time.
+# cron-job.org also starts it (GitHub's schedule runs late), at 11:01 New York time.
+# If Epic's feed doesn't have the new game yet, create-draft.js waits for it, up to 15 minutes.
 on:
   schedule:
     - cron: "17 16 * * *" # daily 16:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)

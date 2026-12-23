@@ -63,6 +63,20 @@ async function findExistingDraft(mailjet, games) {
   );
 }
 
+// Epic switches games at 11:00 New York time, but its feed can be a few minutes behind. Until it has
+// caught up nothing in it is free, or the new game is still called "Mystery Game".
+const FEED_TRIES = 15;
+const feedReady = (items) => items.some((i) => i.isFree) && !items.some((i) => i.isFree && i.isMystery);
+async function currentItems(fetch = fetchItems, wait = () => new Promise((resolve) => setTimeout(resolve, 60 * 1000))) {
+  for (let tries = 1; ; tries++) {
+    const items = await fetch();
+    if (feedReady(items)) return items;
+    if (tries === FEED_TRIES) throw new Error(`Epic's feed has no new free game after ${FEED_TRIES} tries; no draft made. Run this again later.`);
+    console.log("Epic's feed doesn't have the new free game yet; trying again in a minute");
+    await wait();
+  }
+}
+
 const nyWeekday = () => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/New_York" }).format(new Date());
 
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
@@ -95,12 +109,11 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday }) {
   });
 }
 
-(async () => {
+async function main() {
   const { MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE } = process.env;
   if (!MJ_APIKEY_PUBLIC || !MJ_APIKEY_PRIVATE) throw new Error("MJ_APIKEY_PUBLIC / MJ_APIKEY_PRIVATE missing");
 
-  const items = await fetchItems();
-  if (items.length === 0) throw new Error("No games found in the Epic feed; not creating an empty draft.");
+  const items = await currentItems();
 
   const holiday = isHoliday(items);
   const forced = process.env.FORCE === "1";
@@ -137,7 +150,12 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday }) {
     // The draft exists either way, so don't fail the run over the reminder.
     console.error(`reminder failed: ${err.response?.data ? JSON.stringify(err.response.data) : err.message}`);
   }
-})().catch((err) => {
-  console.error(err.response?.data ? JSON.stringify(err.response.data) : err.message);
-  process.exit(1);
-});
+}
+
+if (require.main === module)
+  main().catch((err) => {
+    console.error(err.response?.data ? JSON.stringify(err.response.data) : err.message);
+    process.exit(1);
+  });
+
+module.exports = { currentItems };
