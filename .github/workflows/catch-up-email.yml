@@ -1,0 +1,48 @@
+name: Catch-up email
+
+# Sends the current campaign to people who joined the Epic list after it went out and didn't get
+# it (email-v2/catch-up.js), once each. Off until the repository variable CATCH_UP is "on"
+# (Settings > Secrets and variables > Actions > Variables); delete it to switch it off again.
+# Unsubscribe clicks in these emails are applied either way.
+# GitHub's schedule often runs hours late, so cron-job.org should start this too, every 15 minutes.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Only send a test copy to TEST_EMAIL"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One run at a time, so nobody gets it twice.
+concurrency:
+  group: catch-up-email
+  cancel-in-progress: false
+
+jobs:
+  catch-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+      MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+      CATCH_UP: ${{ vars.CATCH_UP }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send the campaign to new subscribers who missed it
+        run: node email-v2/catch-up.js ${{ inputs.test && '--test' || '--send' }}
