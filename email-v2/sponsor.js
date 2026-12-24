@@ -27,17 +27,6 @@ const SPONSORS = [
     url: "https://www.valormmo.com/?utm_content=epic-free-games-mail#download",
     cta: "Play the free pre-alpha",
   },
-  // A second, free run for the same sponsor.
-  {
-    sendDate: "2026-12-25",
-    name: "Valor MMO",
-    title: "Valor MMO — Face the Ice Colossus",
-    description:
-      "Team up to fight the Ice Colossus, race boats or build a home in a shared medieval world. Play the free pre-alpha on Windows and Linux.",
-    image: "https://epicfreegamesmail.com/img/sponsors/valor-mmo.jpg",
-    url: "https://www.valormmo.com/?utm_content=epic-free-games-mail#download",
-    cta: "Play the free pre-alpha",
-  },
 ];
 
 const dayInNewYork = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);

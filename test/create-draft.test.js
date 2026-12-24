@@ -24,6 +24,6 @@ test("on a sponsored day the sponsor is named in the subject", () => {
   const daily = [{ title: "New Game", isDaily: true }];
   assert.equal(subjectFor(daily, true, null), "Claim today's game: New Game");
   assert.equal(subjectFor(daily, true, sponsorFor(new Date("2026-12-24T16:17:00Z"))), "Claim today's game: New Game + Valor MMO");
-  assert.equal(subjectFor(daily, true, sponsorFor(new Date("2026-12-25T16:17:00Z"))), "Claim today's game: New Game + Valor MMO");
+  assert.equal(subjectFor(daily, true, sponsorFor(new Date("2026-12-25T16:17:00Z"))), "Claim today's game: New Game");
   assert.equal(subjectFor(daily, false, sponsorFor(new Date("2026-12-24T16:17:00Z")), "Thu Dec 24 2026"), "Claim this week's games - Thu Dec 24 2026 + Valor MMO");
 });
