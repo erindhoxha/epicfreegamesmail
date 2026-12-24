@@ -11,6 +11,7 @@ const Mailjet = require("node-mailjet");
 const { fetchItems, isHoliday } = require("./items");
 const { fetchExtras } = require("../free-games/extras");
 const { buildHtml, buildText } = require("./template");
+const { sponsorFor } = require("./sponsor");
 
 const CONTACT_LIST_ID = 10422731; // EpicFreeGamesMail list
 const SENDER_EMAIL = "hello@epicfreegamesmail.com";
@@ -77,6 +78,15 @@ async function currentItems(fetch = fetchItems, wait = () => new Promise((resolv
   }
 }
 
+// On a day with a booked sponsor (see sponsor.js), its name goes in the subject too.
+function subjectFor(items, holiday, sponsor, date = new Date().toDateString()) {
+  const today = items.filter((i) => i.isDaily).map((i) => i.title).join(" + ");
+  const subject = holiday
+    ? `Claim today's game${today.includes(" + ") ? "s" : ""}: ${today}`
+    : `Claim this week's games - ${date}`;
+  return sponsor ? `${subject} + ${sponsor.name || sponsor.title}` : subject;
+}
+
 const nyWeekday = () => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/New_York" }).format(new Date());
 
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
@@ -122,11 +132,8 @@ async function main() {
     return;
   }
 
-  const date = new Date().toDateString();
-  const today = items.filter((i) => i.isDaily).map((i) => i.title).join(" + ");
-  const subject = holiday
-    ? `Claim today's game${today.includes(" + ") ? "s" : ""}: ${today}`
-    : `Claim this week's games - ${date}`;
+  const sponsor = sponsorFor();
+  const subject = subjectFor(items, holiday, sponsor);
   const games = items.map((i) => i.title).join(", ");
   const title = `Epic ${new Date().toISOString().slice(0, 10)}: ${games}`;
 
@@ -140,7 +147,7 @@ async function main() {
   // Other free games on Epic, for the small grid. They don't count as new games above, so a change here
   // alone doesn't make another draft.
   const extras = await fetchExtras(items);
-  const id = await createDraft(mailjet, { subject, title, html: buildHtml(items, undefined, extras), text: buildText(items, undefined, extras) });
+  const id = await createDraft(mailjet, { subject, title, html: buildHtml(items, sponsor, extras), text: buildText(items, sponsor, extras) });
   console.log(`created draft ${id} "${subject}" with ${items.length} games and ${extras.length} extras, test sent to ${REVIEWER}`);
 
   try {
@@ -158,4 +165,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { currentItems };
+module.exports = { currentItems, subjectFor };
