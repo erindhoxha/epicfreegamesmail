@@ -87,12 +87,17 @@ function toItem(game) {
     price: price === "0" ? "" : price || "",
     discountedPrice: discountedPrice !== "0" ? discountedPrice : "",
     endsAt: activeOffer?.endDate ? Date.parse(activeOffer.endDate) : null,
+    upcomingAt: upcomingDate ? Date.parse(upcomingDate) : null,
     isFree,
     isDaily: Boolean(isDaily),
     isMystery,
     isDiscount: isDiscount && discountedPrice !== "0",
   };
 }
+
+// Epic's feed keeps a game listed for a while after its giveaway ends, with no current or upcoming
+// offer. Without this it showed in the next email as "Coming soon".
+const hasOffer = (item) => item.isFree || item.isDiscount || Boolean(item.upcomingAt);
 
 async function fetchItems() {
   const res = await axios.get("https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions", {
@@ -101,7 +106,8 @@ async function fetchItems() {
   const items = sortFreeFirst(res.data.data.Catalog.searchStore.elements)
     .filter((game) => game.promotions)
     .filter((game) => !SKIP_TITLES.has(game.title))
-    .map(toItem);
+    .map(toItem)
+    .filter(hasOffer);
 
   // A free game with no price in Epic's feed (the holiday Mystery Games): take the normal
   // price, and the description if that's missing too, from Steam when it sells the game.
@@ -118,4 +124,4 @@ async function fetchItems() {
 // The holiday event is on when a free game is a one-day giveaway.
 const isHoliday = (items) => items.some((i) => i.isDaily);
 
-module.exports = { fetchItems, isHoliday };
+module.exports = { fetchItems, isHoliday, toItem, hasOffer };
