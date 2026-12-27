@@ -42,6 +42,7 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-s
 const STEAM_URL = "https://steamfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
 const GOG_URL = "https://gogfreegamesmail.com/?utm_source=efgm&utm_medium=email&utm_campaign=crosspromo";
 const SITE_URL = "https://epicfreegamesmail.com";
+const FGM_URL = "https://freegamesmail.com/?only=roundup&utm_source=efgm&utm_medium=email&utm_campaign=crosspromo#email"; // signup with only "Any other game" ticked
 const COFFEE_URL = "https://www.buymeacoffee.com/erindhoxha";
 const ADVERTISE_URL = "https://epicfreegamesmail.com/advertise";
 
@@ -183,7 +184,7 @@ function extrasGrid(extras) {
 
 const steamNote = () => `
   <tr><td style="padding:12px 4px 8px;">
-    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a ${link(STEAM_URL, "Steam version")} that emails you when Steam games go 100% off or are free for the weekend, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too.`, { margin: "0 0 14px" })}
+    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run a ${link(STEAM_URL, "Steam version")} that emails you when Steam games go 100% off or are free for the weekend, and a ${link(GOG_URL, "GOG version")} for free GOG games. Sign up if you play there too. For free games on itch.io, IndieGala and other stores, there's ${link(FGM_URL, "Free Games Mail")}.`, { margin: "0 0 14px" })}
     ${p(`If these emails save you some money, you can ${link(COFFEE_URL, "buy me a coffee")}. Thanks for reading!`, { margin: "0 0 4px" })}
     ${p("Erind", { cls: "ink", color: C.ink, margin: "0", extra: "font-weight:600;" })}
   </td></tr>`;
@@ -282,6 +283,7 @@ function buildText(items, sponsor = sponsorFor(), extras = []) {
     "P.S. I also run a Steam version that emails you when Steam games go 100% off or are free for the weekend, and a GOG version for free GOG games:",
     `Steam: ${STEAM_URL}`,
     `GOG: ${GOG_URL}`,
+    `itch.io, IndieGala and more: ${FGM_URL}`,
     "",
     `Buy me a coffee: ${COFFEE_URL}`,
     "Erind",
@@ -340,6 +342,7 @@ function buildWelcomeText(items) {
   lines.push(
     `I also run a Steam version: ${STEAM_URL}`,
     `and a GOG version: ${GOG_URL}`,
+    `and one for itch.io, IndieGala and more: ${FGM_URL}`,
     "",
     "Erind",
     "",
