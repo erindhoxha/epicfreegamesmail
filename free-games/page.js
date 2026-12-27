@@ -261,12 +261,12 @@ function render(allGames, now, year) {
   const soFar = year === newest ? " so far" : "";
   const title = year
     ? `Epic Free Games ${year}: All ${games.length} Free Games${soFar ? " So Far" : ""} on the Epic Games Store`
-    : `Epic Free Games List ${first}–${newest}: Every Free Game on the Epic Games Store`;
+    : `Epic Free Games List & History ${first}–${newest}: Every Free Game on the Epic Games Store`;
   const description = year
     ? `Every game the Epic Games Store gave away for free in ${year}${soFar}: ${games.length} giveaways, month by month, with the dates each one was free.`
-    : `Every game the Epic Games Store has given away for free since December ${first}: ${games.length} giveaways, with the dates each one was free.`;
+    : `The full history of every game the Epic Games Store has given away for free since December ${first}: ${games.length} giveaways, with the dates each one was free.`;
   const url = year ? `${SITE}${yearPath(year)}` : `${SITE}/free-games`;
-  const h1 = year ? `Epic free games ${year}` : "Every free game on the Epic Games Store";
+  const h1 = year ? `Epic free games ${year}` : "Epic free games list and history";
   const lead = year
     ? `All ${games.length} games the Epic Games Store gave away in ${year}${soFar}, month by month, and when each one was free.`
     : `All ${games.length} games Epic has given away since December ${first}, and when each one was free.`;
