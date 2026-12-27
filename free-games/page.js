@@ -332,6 +332,7 @@ ${sections}
         <a href="/">Sign up for free &rarr;</a>
       </div>
       <footer>
+        Free games on Epic, Steam and GOG in one list: <a href="https://freegamesmail.com/free-games">Free PC games right now</a>.
         Images from Steam and the Epic Games Store. Not affiliated with Epic Games or Valve.
         <a href="/privacy-policy">Privacy Policy</a>
       </footer>

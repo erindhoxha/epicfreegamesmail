@@ -203,6 +203,7 @@ ${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0)).join("")}
       </div>
       <footer>
         <a href="/free-games">Every free Epic game since 2018</a> ·
+        Free games on Epic, Steam and GOG in one list: <a href="https://freegamesmail.com/free-games">Free PC games right now</a>.
         Images from Steam and the Epic Games Store. Not affiliated with Epic Games or Valve.
         <a href="/privacy-policy">Privacy Policy</a>
       </footer>
