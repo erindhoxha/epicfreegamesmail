@@ -1,7 +1,7 @@
 // The "Epic free games this week" section of the home page. build.js writes it into index.html
 // between the <!-- free-now:start --> and <!-- free-now:end --> markers every Thursday,
 // so it's plain HTML (no loading, and search engines see it). Same card style as the email.
-const { yearPath } = require("./page");
+const { yearPath, resized } = require("./page");
 
 const esc = (value = "") =>
   String(value).replace(
@@ -37,7 +37,7 @@ function shareButton(g) {
 // so it doesn't repeat the big email card shown in the picture beside it.
 function card(g) {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
-  const img = g.image ? `<img src="${esc(g.image)}" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
+  const img = g.image ? `<img src="${esc(resized(g.image, 240))}" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
   const price = money(g)
     ? `<span><span class="text-muted line-through">${esc(money(g))}</span>&nbsp; <strong class="text-ink">Free</strong></span>`
     : "";
@@ -64,8 +64,7 @@ function nextGame({ at, next, mystery, image }) {
   const game = mystery ? null : next[0];
   const href = mystery ? "/epic-mystery-games" : game?.url || "https://store.epicgames.com/en-US/free-games";
   const target = mystery ? "" : ' target="_blank" rel="noopener"';
-  // Epic's own pictures are up to 2560px wide, so ask for a small one.
-  const picture = mystery ? image && `${image}?h=270&w=480&resize=1` : game?.image;
+  const picture = resized(mystery ? image : game?.image, 240);
   const img = picture ? `<img src="${esc(picture)}" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
   return `
           <div id="countdown" data-next="${at}" class="mt-4 w-full md:max-w-md">
@@ -95,7 +94,7 @@ function extrasGrid(extras) {
             <div class="mt-3 grid grid-cols-2 gap-3">${extras
               .map((g) => `
               <a href="${esc(g.url)}" target="_blank" rel="noopener" class="overflow-hidden rounded-lg border border-navy-line bg-navy-raised hover:border-link hover:bg-navy-hover">
-                <span class="block bg-navy-hover" style="aspect-ratio: 460 / 215" aria-hidden="true">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.remove()" />` : ""}</span>
+                <span class="block bg-navy-hover" style="aspect-ratio: 460 / 215" aria-hidden="true">${g.image ? `<img src="${esc(resized(g.image, 480))}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.remove()" />` : ""}</span>
                 <span class="block px-3 py-2">
                   <span class="block truncate text-sm font-bold text-ink">${esc(g.title)}</span>
                   <span class="block text-xs text-muted">${money(g) ? `<span class="line-through">${esc(money(g))}</span>&nbsp; ` : ""}Until ${esc(when(g.free_until).split(",")[0])}</span>
