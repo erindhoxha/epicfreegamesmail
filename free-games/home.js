@@ -78,9 +78,9 @@ function nextGame({ at, next, mystery, image }) {
                 </span>
               </a>
             </div>
-            <p data-live hidden>The next free game should be live now. <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener" class="text-link underline">See it on Epic</a></p>
+            <p data-live hidden>The new free game is unlocking. It shows up here in a minute or two, or <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener" class="text-link underline">see it on Epic now</a>.</p>
           </div>
-          <script src="/countdown.js?v=2" defer></script>`;
+          <script src="/countdown.js?v=3" defer></script>`;
 }
 
 // Other games free on Epic that aren't its own giveaway (extras.js): two small cards to a row.

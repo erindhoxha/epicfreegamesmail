@@ -16,7 +16,8 @@ const MAX = 6;
 const DAY = 24 * 60 * 60 * 1000;
 
 // Games to leave out, e.g. poor ones. Any spelling of the title works ("bunny hop", "Bunnyhop").
-const SKIP = [];
+// PInlody Midnight Gold and Wondering Heart: small games their developer gives away again and again.
+const SKIP = ["PInlody Midnight Gold", "Wondering Heart"];
 
 const simple = (title) => title.toLowerCase().replace(/[^a-z0-9]/g, "");
 const slug = (url = "") => (url.match(/\/(?:p|bundles)\/([^/?#]+)/) || [])[1];
