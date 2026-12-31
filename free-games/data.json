@@ -1,5 +1,15 @@
 [
   {
+    "title": "PAYDAY 3",
+    "url": "https://store.epicgames.com/en-US/p/payday-3",
+    "image": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
+    "original_price": 29.99,
+    "currency": "USD",
+    "free_from": "2026-12-31T16:00:00.000Z",
+    "free_until": "2027-01-07T16:00:00.000Z",
+    "source": "epic"
+  },
+  {
     "title": "Another Crab's Treasure",
     "url": "https://store.epicgames.com/en-US/p/another-crabs-treasure-643c46",
     "image": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
