@@ -85,6 +85,30 @@ const gameInfo = require("./game-info");
 const ROOT = path.join(__dirname, "..");
 const { renderHome, homeHead } = require("./home");
 const { H, phrase, missingPhrases } = require("./home-i18n");
+const pageI18n = require("./page-i18n");
+
+// The other pages the nav and footers link to, hand-written in English (advertise.html...) and
+// translated with pages-i18n.json into <prefix>/advertise.html and so on (page-i18n.js). The
+// example emails, confirm and welcome pages stay in English, like the emails themselves.
+const OTHER_PAGES = [{ path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true }];
+const PAGE_NAMES = [["Epic Free Games Mail", "{site}"], ["EpicFreeGamesMail", "{siteId}"], ["epicfreegamesmail.com", "{domain}"]];
+const inEnglishOnly = (p) => /^\/(example-email|confirm|welcome|admin)/.test(p) || /\.\w+$/.test(p);
+function writeOtherPages() {
+  const opts = {
+    SITE, LANGS: i18n.LANGS, CODES: i18n.CODES, switcher: i18n.switcher, names: PAGE_NAMES,
+    dict: pageI18n.readDict(path.join(__dirname, "pages-i18n.json")), missing: new Set(),
+    translated: (p) => !inEnglishOnly(p), navEnd: /<\/div>(?=\s*<\/div>\s*<\/nav>)/, legalClass: "mt-2 text-sm text-muted",
+  };
+  for (const { path: p, legal } of OTHER_PAGES) {
+    const file = path.join(ROOT, `${p.slice(1)}.html`);
+    const english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", opts);
+    fs.writeFileSync(file, english);
+    for (const code of i18n.CODES.filter((c) => c !== "en")) {
+      fs.writeFileSync(path.join(ROOT, i18n.LANGS[code].prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal }));
+    }
+  }
+  return opts.missing;
+}
 
 const INDEX = path.join(__dirname, "..", "index.html");
 
@@ -154,7 +178,7 @@ function translatedHome(english, games, now, upcoming, extras, allYears, lang) {
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
     .replace(/(property="og:url" content=")[^"]*"/, `$1${url}"`)
     .replace(/(property="twitter:url" content=")[^"]*"/, `$1${url}"`)
-    .replace(/href="\/(free-games|epic-mystery-games)"/g, `href="${t.prefix}/$1"`)
+    .replace(/href="\/(free-games|epic-mystery-games|advertise|privacy-policy|terms-and-conditions)"/g, `href="${t.prefix}/$1"`)
     .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
     .replace('class="site-nav-brand" href="/"', `class="site-nav-brand" href="${t.prefix}/"`)
     .replace('"@id": "https://epicfreegamesmail.com/#faq",\n            "url": "https://epicfreegamesmail.com/"', `"@id": "${url}#faq",\n            "url": "${url}",\n            "inLanguage": "${t.hreflang}"`);
@@ -171,7 +195,7 @@ function updateSitemap(now, newestYear, allYears) {
   // The list and year pages in other languages too (i18n.js), under their prefix.
   const inEvery = (pages) => i18n.CODES.flatMap((code) => pages.map((p) => `${i18n.LANGS[code].prefix}${p}`));
   const changing = inEvery(["/", "/free-games", yearPath(newestYear), "/epic-mystery-games"]);
-  const listed = [...changing, ...inEvery(allYears.map(yearPath))];
+  const listed = [...changing, ...inEvery(allYears.map(yearPath)), ...inEvery(OTHER_PAGES.map((p) => p.path))];
   for (const page of new Set(listed)) {
     const loc = `${SITE}${page}`;
     const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
@@ -248,6 +272,8 @@ function writeGamePages(games, now, allYears, info) {
   }
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
   updateHome(games, now, upcoming, extras, allYears);
+  const untranslated = writeOtherPages();
+  if (untranslated.size) console.warn(`::warning::translate in free-games/pages-i18n.json: ${[...untranslated].join(" | ")}`);
   updateSitemap(now, allYears[0], allYears);
   const missing = missingPhrases(fs.readFileSync(INDEX, "utf8"));
   if (missing.length) console.warn(`::warning::index.html changed: translate ${missing.join(", ")} in free-games/home-i18n.js`);

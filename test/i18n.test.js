@@ -2,6 +2,8 @@
 // (free-games/i18n.js and page.js). No network is used.
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
 const { LANGS, CODES, dateRange } = require("../free-games/i18n");
 const { render } = require("../free-games/page");
 
@@ -87,4 +89,26 @@ test("the game pages in another language", () => {
   assert.match(es, /<p class="about">Terror en el espacio.<\/p>/);
   const de = game.render(pages.get("alienisolation"), pages, NOW, [2025, 2026], info, "de");
   assert.match(de, /<p class="about" lang="en">Horror in space.<\/p>/);
+});
+
+test("the advertise, privacy and terms pages have every text in every language", () => {
+  const pageI18n = require("../free-games/page-i18n");
+  const dict = pageI18n.readDict(path.join(__dirname, "..", "free-games", "pages-i18n.json"));
+  const names = [["Epic Free Games Mail", "{site}"], ["EpicFreeGamesMail", "{siteId}"], ["epicfreegamesmail.com", "{domain}"]];
+  for (const page of ["advertise", "privacy-policy", "terms-and-conditions"]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", `${page}.html`), "utf8").replace(/<!-- lang-menu:start -->[\s\S]*?<!-- lang-menu:end -->/, "");
+    for (const key of pageI18n.texts(html, names).filter((k) => /\p{L}/u.test(k.replace(/<\/?\d+\/?>|\{\w+\}/g, "")))) {
+      for (const code of CODES.filter((c) => c !== "en")) assert.ok(dict[key]?.[code], `${page} (${code}): ${key.slice(0, 60)}`);
+    }
+  }
+});
+
+test("a translated page links to the pages in its own language", () => {
+  const es = fs.readFileSync(path.join(__dirname, "..", "es", "privacy-policy.html"), "utf8");
+  assert.match(es, /<html lang="es">/);
+  assert.match(es, /href="\/es\/advertise"/);
+  assert.match(es, /<link rel="canonical" href="https:\/\/epicfreegamesmail.com\/es\/privacy-policy" \/>/);
+  assert.doesNotMatch(es, /Back to Home|What Information Do We Collect/);
+  const game = fs.readdirSync(path.join(__dirname, "..", "de", "game"))[0];
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "de", "game", game), "utf8"), /href="\/de\/privacy-policy"/);
 });

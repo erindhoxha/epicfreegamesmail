@@ -27,6 +27,18 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0E1424" />
     <link rel="canonical" href="https://epicfreegamesmail.com/advertise" />
+    <link rel="alternate" hreflang="en" href="https://epicfreegamesmail.com/advertise" />
+    <link rel="alternate" hreflang="es" href="https://epicfreegamesmail.com/es/advertise" />
+    <link rel="alternate" hreflang="pt-BR" href="https://epicfreegamesmail.com/pt-br/advertise" />
+    <link rel="alternate" hreflang="de" href="https://epicfreegamesmail.com/de/advertise" />
+    <link rel="alternate" hreflang="tr" href="https://epicfreegamesmail.com/tr/advertise" />
+    <link rel="alternate" hreflang="pl" href="https://epicfreegamesmail.com/pl/advertise" />
+    <link rel="alternate" hreflang="ru" href="https://epicfreegamesmail.com/ru/advertise" />
+    <link rel="alternate" hreflang="ar" href="https://epicfreegamesmail.com/ar/advertise" />
+    <link rel="alternate" hreflang="hi" href="https://epicfreegamesmail.com/hi/advertise" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://epicfreegamesmail.com/zh/advertise" />
+    <link rel="alternate" hreflang="ja" href="https://epicfreegamesmail.com/ja/advertise" />
+    <link rel="alternate" hreflang="x-default" href="https://epicfreegamesmail.com/advertise" />
     <meta name="robots" content="index, follow" />
   </head>
   <body class="bg-navy text-body overflow-x-hidden">
@@ -37,6 +49,17 @@
           <a href="/free-games">All free games</a>
           <a href="/advertise" aria-current="page">Advertise</a>
           <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
+          <!-- lang-menu:start --><details class="lang-menu">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span aria-hidden="true">EN</span><span class="visually-hidden">Languages: English</span></summary>
+            <ul><li><a href="/advertise" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/advertise" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/advertise" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/advertise" hreflang="de" lang="de">Deutsch</a></li><li><a href="/tr/advertise" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/pl/advertise" hreflang="pl" lang="pl">Polski</a></li><li><a href="/ru/advertise" hreflang="ru" lang="ru">Русский</a></li><li><a href="/ar/advertise" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/advertise" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/zh/advertise" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ja/advertise" hreflang="ja" lang="ja">日本語</a></li></ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script><!-- lang-menu:end -->
         </div>
       </div>
     </nav>

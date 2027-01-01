@@ -355,7 +355,7 @@ function render(allGames, now, year, lang = "en") {
         <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games" aria-current="page">${esc(t.navAll)}</a>
-          <a class="site-nav-advertise" href="/advertise">${esc(t.navAdvertise)}</a>
+          <a class="site-nav-advertise" href="${t.prefix}/advertise">${esc(t.navAdvertise)}</a>
           <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
           ${i18n.switcher(path, lang)}
         </div>
@@ -379,7 +379,7 @@ ${sections}
       <footer>
         ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.
         ${esc(t.credits)}
-        <a href="/privacy-policy">${esc(t.privacy)}</a>${languageLinks(path, lang)}
+        <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>${languageLinks(path, lang)}
       </footer>
     </main>
     <script>

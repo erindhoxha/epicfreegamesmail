@@ -174,7 +174,7 @@ function render(games, now, lang = "en") {
         <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games">${esc(t.navAll)}</a>
-          <a class="site-nav-advertise" href="/advertise">${esc(t.navAdvertise)}</a>
+          <a class="site-nav-advertise" href="${t.prefix}/advertise">${esc(t.navAdvertise)}</a>
           <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
           ${i18n.switcher(PATH, lang)}
         </div>
@@ -202,7 +202,7 @@ ${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0, pages, lang)
         <a href="${t.prefix}/free-games">${esc(m.footerAll)}</a> ·
         ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.
         ${esc(t.credits)}
-        <a href="/privacy-policy">${esc(t.privacy)}</a>${languageLinks(PATH, lang)}
+        <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>${languageLinks(PATH, lang)}
       </footer>
     </main>
   </body>

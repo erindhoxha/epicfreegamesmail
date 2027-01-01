@@ -218,7 +218,7 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
         <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games">${esc(t.navAll)}</a>
-          <a class="site-nav-advertise" href="/advertise"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.navAdvertise)}</a>
+          <a class="site-nav-advertise" href="${t.prefix}/advertise">${esc(t.navAdvertise)}</a>
           <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
           ${i18n.switcher(page.path, lang)}
         </div>
@@ -253,7 +253,7 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
 
       <footer>
         ${esc(w.footer)}
-        <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.privacy)}</a>
+        <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>
       </footer>
     </main>
     <script>
