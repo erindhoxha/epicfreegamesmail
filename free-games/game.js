@@ -224,7 +224,7 @@ function render(page, pages, now, linkYears, info = {}) {
       ${answer(page, now)}
       ${image ? `<img class="hero" src="${esc(resized(image, 640))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
       ${about ? `<p class="about">${esc(about.description)}</p>
-      <p class="by">${by ? `${esc(by)}. ` : ""}Description from ${from}.</p>` : ""}
+      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from ${from}.</p>` : ""}
       ${price ? `<p>Normally ${esc(money(price))} on the Epic Games Store.</p>` : ""}
       ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">See ${esc(name)} on the Epic Games Store <span aria-hidden="true">&rarr;</span></a>` : ""}
 
