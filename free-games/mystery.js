@@ -4,6 +4,7 @@
 // build.js writes it on every run, so during the event a new day's game appears once the daily
 // build has seen it in Epic's feed.
 const { row, esc, dateRange, STYLE, SITE } = require("./page");
+const { gamePages } = require("./data");
 
 const URL = `${SITE}/epic-mystery-games`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -39,12 +40,12 @@ function days(list) {
   return [...byDay.values()];
 }
 
-function seasonSection(year, list, now, open) {
+function seasonSection(year, list, now, open, pages) {
   const groups = days(list);
   const items = groups
     .map((games, i) =>
       games
-        .map((g) => row(g, now).replace(`<span class="sub">`, `<span class="sub">Day ${i + 1} · `))
+        .map((g) => row(g, now, pages).replace(`<span class="sub">`, `<span class="sub">Day ${i + 1} · `))
         .join(""),
     )
     .join("");
@@ -60,6 +61,7 @@ function seasonSection(year, list, now, open) {
 }
 
 function render(games, now) {
+  const pages = gamePages(games);
   const seasons = new Map();
   for (const g of games) {
     const y = season(g);
@@ -81,7 +83,7 @@ function render(games, now) {
     ? `
       <h2>Epic mystery games ${thisSeason}</h2>
       <p>${today.length ? "Today's free game is at the top. Claim it before it ends; it stays in your library for good." : "No mystery game is live at the moment. The next one unlocks at 11 AM Eastern (4 PM UK)."}</p>
-      <ul class="month">${[...today, ...days(current).flat().reverse().filter((g) => !today.includes(g))].map((g) => row(g, now)).join("")}
+      <ul class="month">${[...today, ...days(current).flat().reverse().filter((g) => !today.includes(g))].map((g) => row(g, now, pages)).join("")}
       </ul>`
     : `
       <h2>Epic mystery games ${thisSeason}</h2>
@@ -190,7 +192,7 @@ ${nowBlock}
 
       <h2>Every past mystery game</h2>
       <p>All ${total} holiday giveaways since ${past[past.length - 1]}, day by day.</p>
-${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0)).join("")}
+${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0, pages)).join("")}
 
       <h2>Questions</h2>${faq.map(([q, a]) => `
       <h3>${esc(q)}</h3>

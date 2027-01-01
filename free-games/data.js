@@ -51,4 +51,40 @@ function merge(existing, incoming) {
   return { games, added };
 }
 
-module.exports = { DATA_FILE, normalise, merge, isPlaceholder };
+// Each game Epic gave away more than once gets a page of its own (game.js), at /game/<slug>.
+// A game given away once would be a thin page, with nothing on it the lists don't show.
+// Giveaways are the same game when their titles match, ignoring case and punctuation.
+const slugify = (title) =>
+  title
+    .replace(/[®™]/g, "")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/\+/g, " plus ")
+    .replace(/['’.]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+// Map of game key -> { slug, path, title, giveaways (newest first) }.
+function gamePages(games) {
+  const byGame = new Map();
+  for (const g of games) {
+    const key = simple(g.title);
+    if (!byGame.has(key)) byGame.set(key, []);
+    byGame.get(key).push(g);
+  }
+  const pages = new Map();
+  for (const [key, list] of byGame) {
+    if (list.length < 2) continue;
+    const giveaways = [...list].sort((a, b) => b.free_from.localeCompare(a.free_from));
+    const slug = slugify(giveaways[0].title);
+    pages.set(key, { slug, path: `/game/${slug}`, title: giveaways[0].title, giveaways });
+  }
+  return pages;
+}
+
+// The page for this giveaway's game, if it has one.
+const pageFor = (pages, g) => pages?.get(simple(g.title)) || null;
+
+module.exports = { DATA_FILE, normalise, merge, isPlaceholder, slugify, gamePages, pageFor };

@@ -1,0 +1,476 @@
+{
+  "a-plague-tale-innocence": {
+    "description": "Follow the grim tale of young Amicia and her little brother Hugo, in a heartrending journey through the darkest hours of history. Hunted by Inquisition soldiers and surrounded by unstoppable swarms of rats, they will come to know and trust each other.",
+    "developer": "Asobo Studio",
+    "publisher": "Focus Entertainment",
+    "source": "epic"
+  },
+  "abzu": {
+    "checked": "2027-01-01"
+  },
+  "alien-isolation": {
+    "description": "Discover the true meaning of fear in Alien: Isolation, a survival horror set in an atmosphere of constant dread and mortal danger… Created using the CATHODE™ engine.",
+    "developer": "Creative Assembly",
+    "publisher": "SEGA",
+    "source": "epic"
+  },
+  "ark-survival-evolved": {
+    "description": "Stranded on the shores of a mysterious island, you must learn to survive. Use your cunning to kill or tame the primeval creatures roaming the land, and encounter other players to survive, dominate… and escape!",
+    "developer": "Studio Wildcard",
+    "publisher": "Snail Games USA",
+    "source": "epic"
+  },
+  "astrea-six-sided-oracles": {
+    "description": "Astrea is a DICE-deck-building roguelike that flips the script on deckbuilders by using dice instead of cards and a unique dual “damage” system: Purification vs Corruption. Build a dice pool strong enough to purify Astrea's out-of-control corruption and save the Star System.",
+    "developer": "Little Leo Games",
+    "publisher": "Akupara Games",
+    "source": "steam"
+  },
+  "beyond-blue": {
+    "description": "Beyond Blue is a single-player narrative adventure that takes you deep into our planet’s beating blue heart. Explore the awesome wonder and unbounded mystery that exists within the world’s ocean.",
+    "developer": "E-Line Media",
+    "publisher": "E-Line Media",
+    "source": "epic"
+  },
+  "bloons-td-6": {
+    "description": "The Bloons are back and better than ever! Get ready for a massive 3D tower defense game designed to give you hours and hours of the best strategy gaming available.",
+    "developer": "Ninja Kiwi",
+    "publisher": "Ninja Kiwi",
+    "source": "steam"
+  },
+  "breathedge": {
+    "description": "Survive in outer space! Together with your immortal chicken, discover the truth behind your sudden spaceship crash. Craft tools, pilot vehicles, and even control space stations to survive and explore the wreckage.",
+    "developer": "RedRuins Softworks",
+    "publisher": "HypeTrain Digital",
+    "source": "epic"
+  },
+  "cat-quest": {
+    "description": "The multi award-winning Action RPG. Some say 'Diablo with Cats' others a 'Super-cute Skyrim', whatever your take, Cat Quest's loot-fuelled cat-venture is as beautifully crafted, as its combat and magic are ultra-satisfying. Universally adored by critics - it'll have you purring for joy!",
+    "developer": "The Gentlebros",
+    "publisher": "Kepler Interactive",
+    "source": "steam"
+  },
+  "cat-quest-ii": {
+    "description": "Open-world action-RPG in a fantasy realm of cats and dogs. Sequel to the award-winning original, CAT QUEST II lets you play solo or with a friend, as both a cat and dog! Quest in a world filled with magic, defeat monsters and collect loot in a catventure like never before!",
+    "developer": "The Gentlebros",
+    "publisher": "Kepler Interactive",
+    "source": "steam"
+  },
+  "cave-story-plus": {
+    "description": "Arguably the most well-known indie game of all time, Cave Story+ features an original story brimming with personality, mystery and fast-paced fun. Run, jump, shoot, fly and explore your way through a massive adventure reminiscent of classic 8 and 16-bit games!",
+    "developer": "Nicalis, Inc./Studio Pixel",
+    "publisher": "Nicalis, Inc.",
+    "source": "epic"
+  },
+  "celeste": {
+    "description": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.",
+    "developer": "Maddy Makes Games",
+    "publisher": "Maddy Makes Games",
+    "source": "epic"
+  },
+  "chivalry-2": {
+    "description": "Chivalry 2 is a multiplayer first person slasher inspired by epic medieval movie battles. Players are thrust into the action of every iconic moment of the era - from clashing swords, to storms of flaming arrows, to sprawling castle sieges and more.",
+    "developer": "Torn Banner Studios",
+    "publisher": "Tripwire Interactive",
+    "source": "epic"
+  },
+  "cities-skylines": {
+    "description": "Cities: Skylines is a modern take on the classic city simulation. It introduces new gameplay elements to realize the thrill and hardships of creating and maintaining a real city whilst expanding on some well-established tropes of the city building experience.",
+    "developer": "Colossal Order",
+    "publisher": "Paradox Interactive",
+    "source": "epic"
+  },
+  "city-of-brass": {
+    "description": "Become a daring thief in City of Brass, a first-person action adventure from senior BioShock developers. Armed with scimitar and a versatile whip, you’ll lash and slash, bait and trap your way to the heart of an opulent, Arabian Nights-themed metropolis – or face certain death as time runs out.",
+    "developer": "Uppercut Games",
+    "publisher": "Uppercut Games",
+    "source": "epic"
+  },
+  "control": {
+    "description": "After a secretive agency in New York is invaded by an otherworldly threat, you become the new Director struggling to regain Control.",
+    "developer": "Remedy Entertainment",
+    "publisher": "Remedy Entertainment",
+    "source": "epic"
+  },
+  "costume-quest-2": {
+    "description": "Explore spooky time-traversing landscapes, don adorable new costumes that transform into powerful Hallo-warriors, and collect even Creepier Treat Cards to wield in combat against a legion of hygiene obsessed baddies.",
+    "developer": "Double Fine",
+    "publisher": "Majesco Entertainment",
+    "source": "epic"
+  },
+  "death-stranding": {
+    "description": "From legendary game creator Hideo Kojima comes an all-new, genre-defying experience. Sam Bridges must brave a world utterly transformed by the Death Stranding. Carrying the disconnected remnants of our future in his hands, he embarks on a journey to reconnect the shattered world",
+    "developer": "KOJIMA PRODUCTIONS",
+    "publisher": "505 Games",
+    "source": "epic"
+  },
+  "deathloop": {
+    "description": "DEATHLOOP is a next-gen first person shooter from Arkane Lyon, the award-winning studio behind Dishonored. In DEATHLOOP, two rival assassins are trapped in a mysterious timeloop on the island of Blackreef, doomed to repeat the same day for eternity.",
+    "developer": "Arkane Studios",
+    "publisher": "Bethesda Softworks",
+    "source": "epic"
+  },
+  "defense-grid-the-awakening": {
+    "description": "Defense Grid: The Awakening is the ultimate tower defense game that appeals to players of all skill levels. A horde of enemies is invading, and it's up to the player to stop them by strategically building defensive towers around their base.",
+    "developer": "Hidden Path Entertainment",
+    "publisher": "Hidden Path Entertainment",
+    "source": "epic"
+  },
+  "dnf-duel": {
+    "description": "Action fighting at its extreme! Enter the new beat’em up world of Arad as your favorite character from the beloved Dungeon and Fighter franchise!",
+    "developer": "NEOPLE Inc., Arc System Works, EIGHTING Co., Ltd.",
+    "publisher": "NEXON",
+    "source": "steam"
+  },
+  "enter-the-gungeon": {
+    "description": "Enter the Gungeon is a bullet hell dungeon crawler following a band of misfits seeking to shoot, loot, dodge roll and table-flip their way to personal absolution by reaching the legendary Gungeon’s ultimate treasure: the gun that can kill the past.",
+    "developer": "Dodge Roll",
+    "publisher": "Devolver Digital",
+    "source": "epic"
+  },
+  "escape-academy": {
+    "description": "Welcome to Escape Academy. Train to become the ultimate Escapist. Solve Puzzles. Hack Servers. Meet the Faculty. Brew the perfect cup of tea. Escape Rooms in single player or co-op with a friend - local or online!",
+    "developer": "Coin Crew Games",
+    "publisher": "iam8bit Presents",
+    "source": "steam"
+  },
+  "europa-universalis-iv": {
+    "description": "Rule your land and dominate the world with unparalleled freedom, depth and historical accuracy. Write a new history of the world and build an empire for the ages.",
+    "developer": "Paradox Development Studio / Paradox Tinto",
+    "publisher": "Paradox Interactive",
+    "source": "epic"
+  },
+  "fallout-3-game-of-the-year-edition": {
+    "description": "Prepare for the Future™ Experience the most acclaimed game of 2008 like never before with Fallout 3: Game of the Year Edition. Create a character of your choosing and descend into a post-apocalyptic world where every minute is a fight for survival",
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda Softworks",
+    "source": "epic"
+  },
+  "figment": {
+    "description": "Figment is an action-adventure game that invites you to explore a unique surreal universe filled with music, humor and multi layered narrative.",
+    "developer": "Bedtime Digital Games",
+    "publisher": "Bedtime Digital Games",
+    "source": "epic"
+  },
+  "fist-forged-in-s-torch": {
+    "description": "Explore more than a dozen unique areas in a Metroidvania style map. The Fist, Drill, and Whip are three weapons with completely different fighting styles that offer seamless switching between high combo, high damage, and long range attacks.",
+    "developer": "TiGames",
+    "publisher": "Antiidelay",
+    "source": "epic"
+  },
+  "for-the-king": {
+    "description": "For The King is a challenging blend of strategy, turn-based combat, and roguelike elements. Each playthrough is unique with procedural maps, quests, and events. Explore Fahrul in either single player, local, or online co-op.",
+    "developer": "IronOak Games",
+    "publisher": "Curve Digital",
+    "source": "epic"
+  },
+  "galactic-civilizations-iii": {
+    "description": "Build a civilization that will stand the test of time! Choose from dozens of unique races and make a name for yourself across the galaxy through diplomacy, espionage, technological advances, and more.",
+    "developer": "Stardock Entertainment",
+    "publisher": "Stardock Entertainment",
+    "source": "epic"
+  },
+  "ghostrunner": {
+    "description": "Ghostrunner offers a unique single-player experience: fast-paced, violent combat, and an original setting that blends science fiction with post-apocalyptic themes. It tells the story of a world that has already ended and its inhabitants who fight to survive.",
+    "developer": "One More Level and 3D Realms",
+    "publisher": "505 Games",
+    "source": "epic"
+  },
+  "ghostrunner-2": {
+    "description": "Blood will run in Ghostrunner 2, a hardcore FPP slasher set in a post-apocalyptic cyberpunk future. Become the ultimate cyber ninja and prepare for epic boss fights, improved skills, an interactive story, new game modes, and captivating synthwave soundtrack.",
+    "developer": "One More Level",
+    "publisher": "505 Games",
+    "source": "epic"
+  },
+  "ghostwire-tokyo": {
+    "description": "Tokyo's population has vanished and deadly supernatural forces prowl the streets. Hone your otherwordly abilities to unravel the truth behind the disappearance and save the city. Explore brand-new single player content with the Spider's Thread update!",
+    "developer": "Tango Gameworks",
+    "publisher": "Bethesda Softworks",
+    "source": "epic"
+  },
+  "horizon-chase-turbo": {
+    "description": "Horizon Chase Turbo is a racing game inspired by the great hits of the 80's and 90's. It recreates the classic arcade gameplay with unbound speed limits of fun. Full throttle on and enjoy!",
+    "developer": "AQUIRIS",
+    "publisher": "AQUIRIS",
+    "source": "epic"
+  },
+  "hyper-light-drifter": {
+    "description": "Echoes of a dark and violent past resonate throughout a savage land, steeped in treasure and blood. Hyper Light Drifter is an action adventure RPG in the vein of the best 16­bit classics, with modernized mechanics and designs on a much grander scale.",
+    "developer": "Heart Machine",
+    "publisher": "Heart Machine",
+    "source": "epic"
+  },
+  "idle-champions-of-the-forgotten-realms": {
+    "description": "Idle Champions of the Forgotten Realms is a Dungeons & Dragons strategy management game uniting characters from throughout the D&D multiverse into a grand adventure.",
+    "developer": "Codename Entertainment",
+    "publisher": "Codename Entertainment",
+    "source": "epic"
+  },
+  "inside": {
+    "description": "Hunted and alone, a boy finds himself drawn to the center of a dark project.",
+    "developer": "Playdead",
+    "publisher": "Playdead",
+    "source": "epic"
+  },
+  "into-the-breach": {
+    "description": "Control powerful mechs from the future to defeat an alien threat. Each attempt to save the world presents a new randomly generated challenge in this turn-based strategy game from the makers of FTL.",
+    "developer": "Subset Games",
+    "publisher": "Subset Games",
+    "source": "epic"
+  },
+  "invincible-presents-atom-eve": {
+    "description": "Become Atom Eve and take control of your own path as one of the most powerful superheroes in the Invincible universe! Unravel a mystery and balance the dangers and responsibilities of being a superhero with the relatable challenges of everyday life.",
+    "developer": "Terrible Posture Games",
+    "publisher": "Skybound Games",
+    "source": "steam"
+  },
+  "jotun-valhalla-edition": {
+    "description": "Jotun is a hand-drawn action-exploration game set in Norse mythology. In Jotun, you play Thora, a Viking warrior who died an inglorious death and must prove herself to the Gods to enter Valhalla. Impress the Gods!",
+    "developer": "Thunder Lotus",
+    "publisher": "Thunder Lotus",
+    "source": "epic"
+  },
+  "killing-floor-2": {
+    "description": "In KILLING FLOOR 2, players descend into continental Europe after it has been overrun by horrific, murderous clones called Zeds that were created by rogue elements of the Horzine Corporation. 6-player Co-Op & 12-player VS Zed-slaughtering mayhem.",
+    "developer": "Tripwire Interactive",
+    "publisher": "Tripwire Interactive",
+    "source": "epic"
+  },
+  "kingdom-come-deliverance": {
+    "description": "Kingdom Come: Deliverance is a story-driven open-world RPG that immerses you in an epic adventure in the Holy Roman Empire. Avenge your parents' death as you battle invading forces, go on game-changing quests, and make influential choices.",
+    "developer": "Warhorse Studios",
+    "publisher": "Prime Matter",
+    "source": "epic"
+  },
+  "kingdom-new-lands": {
+    "description": "Tales spread of far off isles with mysteries waiting to be discovered. Rulers will need all the strength of their subjects to sail away and find new kingdoms in these New Lands. Be brave, ruler, and fight to the bitter end, lest these New Lands conquer you instead.",
+    "developer": "noio",
+    "publisher": "Raw Fury",
+    "source": "epic"
+  },
+  "lego-star-wars-the-skywalker-saga": {
+    "description": "Play through all nine Skywalker saga films in a game unlike any other. With over 300 playable characters, over 100 vehicles, and 23 planets to explore, a galaxy far, far away has never been more fun! Includes classic Obi-Wan Kenobi playable character",
+    "developer": "TT Games",
+    "publisher": "Warner Bros. Games",
+    "source": "epic"
+  },
+  "limbo": {
+    "description": "Uncertain of his sister's fate, a boy enters Limbo.",
+    "developer": "Playdead",
+    "publisher": "Playdead",
+    "source": "epic"
+  },
+  "loop-hero": {
+    "description": "The Lich has thrown the world into a timeless loop and plunged its inhabitants into never ending chaos. Wield an expanding deck of mystical cards to place enemies, buildings, and terrain along each unique expedition loop for the brave hero.",
+    "developer": "Four Quarters",
+    "publisher": "Devolver Digital",
+    "source": "epic"
+  },
+  "mages-of-mystralia": {
+    "description": "In a world of magic, your mind is your greatest weapon. Learn the ways of magic and design your own spells to fight enemies, navigate treacherous terrain, and right past wrongs in the kingdom of Mystralia.",
+    "developer": "Borealys Games",
+    "publisher": "Borealys Games",
+    "source": "epic"
+  },
+  "metro-2033-redux": {
+    "description": "In 2013, the world was devastated by an apocalyptic event, annihilating almost all mankind and turning the earth’s surface into a poisonous wasteland. A handful of survivors took refuge in the depths of the Moscow underground, and human civilization entered a new Dark Age. The year is 2033.",
+    "developer": "4A Games",
+    "publisher": "Deep Silver",
+    "source": "epic"
+  },
+  "metro-last-light-redux": {
+    "description": "It is the year 2034. Beneath the ruins of post-apocalyptic Moscow, in the tunnels of the Metro, the remnants of mankind are besieged by deadly threats from outside… and within. Mutants stalk the catacombs beneath the desolate surface and hunt amidst the poisoned skies above.",
+    "developer": "4A Games",
+    "publisher": "Deep Silver",
+    "source": "epic"
+  },
+  "minit": {
+    "description": "Minit is a peculiar little adventure played sixty seconds at a time.",
+    "developer": "JW, Kitty, Jukio, and Dom",
+    "publisher": "Devolver Digital",
+    "source": "epic"
+  },
+  "mortal-shell": {
+    "description": "Mortal Shell is a deep action-RPG that tests your sanity and resilience in a shattered world. Your adversaries spare no mercy, with survival demanding superior awareness and precision. Possess lost warriors, discover hidden sanctums, and face formidable foes.",
+    "developer": "Cold Symmetry",
+    "publisher": "Playstack Ltd",
+    "source": "epic"
+  },
+  "moving-out": {
+    "description": "Moving Out is a ridiculous physics-based moving simulator that brings new meaning to \"couch co-op\"! As a newly certified Furniture Arrangement & Relocation Technician, you’ll take on moving jobs all across the busy town of Packmore.",
+    "developer": "SMG Studio & Devm Games",
+    "publisher": "Team17",
+    "source": "epic"
+  },
+  "mutant-year-zero-road-to-eden": {
+    "description": "Mankind has been eradicated by climate change, nuclear war, and pandemics. Will your team of mutants survive the Zone? Mutant Year Zero: Road to Eden is a tactical adventure game combining turn-based combat with real-time exploration, story, stealth, and strategy.",
+    "developer": "The Bearded Ladies",
+    "publisher": "Funcom",
+    "source": "epic"
+  },
+  "never-alone-kisima-ingitchuna": {
+    "description": "Experience the epic journey of Nuna and Fox as they search for the source of an eternal blizzard that threatens the survival of everything they have ever known.",
+    "developer": "Upper One Games, E-Line Media",
+    "publisher": "E-Line Media",
+    "source": "epic"
+  },
+  "offworld-trading-company": {
+    "description": "Mars has been colonized, and Earth's corporate titans fight to dominate this new market. Competition is fierce in this fast-paced economic RTS from Civilization IV Lead Designer, Soren Johnson.",
+    "developer": "Mohawk Games",
+    "publisher": "Stardock Entertainment",
+    "source": "epic"
+  },
+  "orcs-must-die-3": {
+    "description": "Slice, burn, toss, zap, grind and gib massive hordes of repugnant orcs in this long-awaited successor to the award-winning Orcs Must Die! series.",
+    "developer": "Robot Entertainment",
+    "publisher": "Robot Entertainment",
+    "source": "steam"
+  },
+  "overcooked": {
+    "description": "Overcooked is a chaotic couch co-op cooking game for one to four players. Working as a team, you and your fellow chefs must prepare, cook and serve up a variety of tasty orders before the baying customers storm out in a huff.",
+    "developer": "Ghost Town Games Ltd.",
+    "publisher": "team17",
+    "source": "epic"
+  },
+  "prey": {
+    "description": "In Prey, you awaken aboard Talos I, a space station orbiting the moon in the year 2032. You are the key subject of an experiment meant to alter humanity forever – but things have gone terribly wrong.",
+    "developer": "Arkane Studios",
+    "publisher": "Bethesda Softworks",
+    "source": "epic"
+  },
+  "rebel-galaxy": {
+    "description": "Rebel Galaxy is a game of action-packed combat, exploration, discovery, trade, and “negotiation” with the outlandish denizens at the edge of the known universe. You’ll battle pirates, explore anomalies, befriend aliens, scavenge battle wreckage, mine asteroids, and discover artifacts.",
+    "developer": "Double Damage Games, Inc.",
+    "publisher": "Double Damage Games, Inc.",
+    "source": "epic"
+  },
+  "remnant-from-the-ashes": {
+    "description": "The world has been thrown into chaos by an ancient evil from another dimension. As one of the last remnants of humanity, you must set out alone or alongside up to two other survivors to face down hordes of deadly enemies to retake what was lost.",
+    "developer": "Gunfire Games",
+    "publisher": "Arc Games",
+    "source": "epic"
+  },
+  "rising-storm-2-vietnam": {
+    "description": "Red Orchestra Series' take on Vietnam: 64-player MP matches; 20+ maps; US Army & Marines, PAVN/NVA, NLF/VC; Australians and ARVN forces; 50+ weapons; 4 flyable helicopters; mines, traps and tunnels; Brutal. Authentic. Gritty. Character customization.",
+    "developer": "Antimatter Games | Tripwire Interactive",
+    "publisher": "Tripwire Interactive",
+    "source": "epic"
+  },
+  "rollercoaster-tycoon-3-complete-edition": {
+    "checked": "2027-01-01"
+  },
+  "sable": {
+    "description": "Embark on a unique and unforgettable journey and guide Sable through her Gliding; a rite of passage that will take her across vast deserts and mesmerizing landscapes, capped by the remains of spaceships and ancient wonders.",
+    "developer": "Shedworks",
+    "publisher": "Raw Fury",
+    "source": "epic"
+  },
+  "second-extinction": {
+    "description": "Face mutated dinosaurs alone or team up with up to two of your friends in co-op mode. Roam vast open maps, choose one of six characters and use their unique abilities to wipe out the deadly dinosaurs.",
+    "developer": "Systemic Reaction™",
+    "publisher": "Systemic Reaction™",
+    "source": "epic"
+  },
+  "severed-steel": {
+    "description": "A stylish single-player FPS featuring a fluid stunt system, destructible voxel environments, loads of bullet time, a unique one-armed protagonist, and a dark electronic soundtrack.",
+    "developer": "Greylock Studio",
+    "publisher": "Digerati",
+    "source": "epic"
+  },
+  "shadow-of-the-tomb-raider-definitive-edition": {
+    "description": "In Shadow of the Tomb Raider Definitive Edition experience the final chapter of Lara’s origin as she is forged into the Tomb Raider she is destined to be.",
+    "developer": "Eidos-Montréal, Crystal Dynamics, Nixxes Software",
+    "publisher": "Crystal Dynamics",
+    "source": "epic"
+  },
+  "shadow-tactics-blades-of-the-shogun": {
+    "description": "Shadow Tactics is a hardcore tactical stealth game set in Japan around the Edo period. A new Shogun seizes power over Japan and enforces nationwide peace. He recruits five specialists with extraordinary skills for assassination, sabotage and espionage.",
+    "developer": "Mimimi Games",
+    "publisher": "Daedalic Entertainment",
+    "source": "epic"
+  },
+  "sifu": {
+    "description": "Sifu is a realistic third-person brawler with tight Kung Fu combat mechanics and cinematic martial arts action embarking you on a path for revenge.",
+    "developer": "Sloclap",
+    "publisher": "Sloclap",
+    "source": "epic"
+  },
+  "snakebird-complete": {
+    "description": "Do you like puzzles, fruit and the notion of crossing a snake with a bird for no good reason? If the answer to at least one of those questions is yes, then Snakebird might be the game for you. Solve your way through this headscratcher of a puzzle game and help the snakebirds sate their hunger.",
+    "developer": "Noumenon Games",
+    "publisher": "Noumenon Games",
+    "source": "steam"
+  },
+  "sorry-were-closed": {
+    "description": "Sorry We're Closed is an eccentric story-driven survival horror game about demons, angels and what happens when both sides collide. A mix of classic fixed-camera exploration and arcade-style shooting where Michelle must use her Third Eye to see between worlds, uncover secrets and solve puzzles.",
+    "developer": "à la mode games",
+    "publisher": "Akupara Games",
+    "source": "steam"
+  },
+  "surviving-mars": {
+    "description": "The time has come to stake your claim on the Red Planet and build the first functioning human colonies on Mars! There will be challenges to overcome. Execute your strategy and improve your colony's chances of survival while unlocking the mysteries of this alien world.",
+    "developer": "Haemimont Games",
+    "publisher": "Paradox Interactive",
+    "source": "epic"
+  },
+  "the-bridge": {
+    "description": "The Bridge is a logic puzzle game that forces the player to reevaluate their preconceptions of physics and perspective. It is Isaac Newton meets M.C. Escher. Manipulate gravity to redefine the ceiling as the floor while venturing through impossible architectures.",
+    "developer": "The Quantum Astrophysicists Guild",
+    "publisher": "The Quantum Astrophysicists Guild",
+    "source": "epic"
+  },
+  "the-callisto-protocol": {
+    "description": "Survive to escape the horrors of Callisto. Using a unique blend of shooting and close-quarters combat, players will need to combat rapidly evolving creatures while scavenging to unlock new weapons and gear to outrun the growing threat of Jupiter's Dead Moon.",
+    "developer": "Striking Distance Studios",
+    "publisher": "KRAFTON, Inc.",
+    "source": "epic"
+  },
+  "the-escapists": {
+    "description": "You’ve landed yourself in prison again, and your only chance is to engineer an escape by any means necessary. How you do it is up to you! Why not cause a prison riot? Or dig a tunnel right under the walls of the prison? Or even steal a guard uniform to blend in with your captors?",
+    "developer": "Mouldy Toof Studios",
+    "publisher": "Team17 Digital Limited",
+    "source": "epic"
+  },
+  "the-outer-worlds-spacers-choice-edition": {
+    "description": "The Outer Worlds: Spacer’s Choice Edition is the ultimate way to play the award-winning RPG from Obsidian Entertainment and Private Division. Including the base game and all DLC, this remastered masterpiece is the absolute best version of The Outer Worlds.",
+    "developer": "Obsidian Entertainment",
+    "publisher": "Xbox Game Studios",
+    "source": "epic"
+  },
+  "the-vanishing-of-ethan-carter": {
+    "description": "The Vanishing of Ethan Carter is a first-person mystery focused on exploration and discovery. As an occult-minded detective Paul Prospero, piece together the truth behind Ethan’s disappearance — and the fate of his family.",
+    "developer": "The Astronauts",
+    "publisher": "The Astronauts",
+    "source": "epic"
+  },
+  "thehunter-call-of-the-wild": {
+    "description": "Discover an atmospheric hunting game like no other in this realistic, stunning open world – regularly updated in collaboration with the community. Immerse yourself in the single player campaign, or share the ultimate hunting experience with friends.",
+    "developer": "Expansive Worlds",
+    "publisher": "Expansive Worlds",
+    "source": "epic"
+  },
+  "torchlight-ii": {
+    "description": "The adventure continues in Torchlight II! An Action RPG filled with epic battles, bountiful treasure, and a fully randomized world. Bring your friends along for the journey with online and LAN multiplayer.",
+    "developer": "Runic Games",
+    "publisher": "XD",
+    "source": "steam"
+  },
+  "we-were-here-together": {
+    "description": "As we explore these frozen wastes, misfortune strikes once again. Through the fierce blizzard, a flare lights the sky, followed by a cry for help over the radio - broken, dying… No one else can come to their rescue. Can we make it back - together?",
+    "developer": "Total Mayhem Games",
+    "publisher": "Total Mayhem Games",
+    "source": "steam"
+  },
+  "wolfenstein-the-new-order": {
+    "description": "Wolfenstein®: The New Order reignites the series that created the first-person shooter genre. Set against a backdrop of an alternate 1960s, discover an unfamiliar world ruled by a familiar enemy—one that has changed and twisted history as you know it.",
+    "developer": "Machine Games",
+    "publisher": "Bethesda Softworks",
+    "source": "epic"
+  },
+  "yooka-laylee-and-the-impossible-lair": {
+    "description": "Yooka-Laylee and the Impossible Lair is a brand-new platform adventure from some of the key creative talent behind 'Donkey Kong Country'. With their arch-nemesis Capital B up to no good the buddy duo needs to spring into action once again to save the day!",
+    "developer": "Playtonic Games Ltd.",
+    "publisher": "Team17 Digital Ltd",
+    "source": "epic"
+  }
+}

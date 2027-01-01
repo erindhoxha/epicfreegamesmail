@@ -1,6 +1,7 @@
 // Adds this week's and next week's free games from Epic's own feed to free-games/data.json,
-// then writes free-games.html and one page per year (page.js), epic-mystery-games.html (mystery.js)
-// and the "Epic free games this week" part of index.html (home.js).
+// then writes free-games.html and one page per year (page.js), epic-mystery-games.html (mystery.js),
+// a page for each game given away more than once (game/*.html, game.js) and the
+// "Epic free games this week" part of index.html (home.js).
 // Runs daily from .github/workflows/free-games-list.yml, and after each Mailjet draft. Sends nothing.
 // Usage (from the repo root): node free-games/build.js [--no-fetch]
 const fs = require("fs");
@@ -8,7 +9,7 @@ const path = require("path");
 const axios = require("axios");
 const { steamPrice } = require("./steam-price");
 const { fetchExtras, EXTRAS_FILE } = require("./extras");
-const { DATA_FILE, normalise, merge, isPlaceholder } = require("./data");
+const { DATA_FILE, normalise, merge, isPlaceholder, gamePages } = require("./data");
 
 const OUT = path.join(__dirname, "..", "free-games.html");
 
@@ -78,6 +79,8 @@ async function fetchFromEpic() {
 
 const { render, yearPath, years } = require("./page");
 const mystery = require("./mystery");
+const game = require("./game");
+const gameInfo = require("./game-info");
 const ROOT = path.join(__dirname, "..");
 const { renderHome } = require("./home");
 
@@ -119,10 +122,40 @@ function updateSitemap(now, newestYear, allYears) {
   fs.writeFileSync(SITEMAP, xml);
 }
 
+// Writes game/<slug>.html for each game with a page, removes pages for games that no longer have
+// one, and lists them in the sitemap. A game page's date is the day its latest giveaway began,
+// so it only changes when the game is given away again.
+const GAME_DIR = path.join(ROOT, "game");
+function writeGamePages(games, now, allYears, info) {
+  const pages = gamePages(games);
+  fs.mkdirSync(GAME_DIR, { recursive: true });
+  const keep = new Set();
+  for (const page of pages.values()) {
+    const file = `${page.slug}.html`;
+    keep.add(file);
+    fs.writeFileSync(path.join(GAME_DIR, file), game.render(page, pages, now, allYears, info));
+  }
+  for (const file of fs.readdirSync(GAME_DIR)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(GAME_DIR, file));
+
+  let xml = fs.readFileSync(SITEMAP, "utf8");
+  xml = xml.replace(/<url>\s*<loc>[^<]*\/game\/[^<]*<\/loc>[\s\S]*?<\/url>\n?/g, "");
+  const today = now.toISOString().slice(0, 10);
+  const entries = [...pages.values()]
+    .sort((a, b) => a.slug.localeCompare(b.slug))
+    .map((page) => {
+      const day = page.giveaways.find((g) => new Date(g.free_from) <= now)?.free_from.slice(0, 10) || today;
+      return `<url>\n  <loc>${SITE}${page.path}</loc>\n  <lastmod>${day}</lastmod>\n</url>\n`;
+    })
+    .join("");
+  fs.writeFileSync(SITEMAP, xml.replace("</urlset>", `${entries}</urlset>`));
+  return pages.size;
+}
+
 (async () => {
   let games = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   let upcoming = null;
   let extras = fs.existsSync(EXTRAS_FILE) ? JSON.parse(fs.readFileSync(EXTRAS_FILE, "utf8")) : [];
+  let info = gameInfo.load();
   if (!process.argv.includes("--no-fetch")) {
     const epic = await fetchFromEpic();
     upcoming = epic.upcoming;
@@ -131,6 +164,7 @@ function updateSitemap(now, newestYear, allYears) {
     fs.writeFileSync(DATA_FILE, `${JSON.stringify(games, null, 2)}\n`);
     extras = await fetchExtras(games.filter((g) => g.free_until && new Date(g.free_until) > new Date()));
     fs.writeFileSync(EXTRAS_FILE, `${JSON.stringify(extras, null, 2)}\n`);
+    info = await gameInfo.updateInfo(gamePages(games));
     console.log(`${result.added} new from Epic, ${extras.length} other free games`);
   }
   const now = new Date();
@@ -140,7 +174,8 @@ function updateSitemap(now, newestYear, allYears) {
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
   updateHome(games, now, upcoming, extras, allYears);
   updateSitemap(now, allYears[0], allYears);
-  console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html`);
+  const gameCount = writeGamePages(games, now, allYears, info);
+  console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html, ${gameCount} game pages`);
 })().catch((err) => {
   console.error(err.message);
   process.exit(1);

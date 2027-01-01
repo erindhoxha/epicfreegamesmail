@@ -5,6 +5,7 @@
 // The same code also writes one page per year (epic-free-games-2025.html and so on), for people
 // searching for a year's giveaways: that year's months only, all open, with no year picker.
 const SITE = "https://epicfreegamesmail.com";
+const { gamePages, pageFor } = require("./data");
 
 const yearPath = (y) => `/epic-free-games-${y}`;
 
@@ -56,8 +57,11 @@ function group(games) {
   return years;
 }
 
-function row(g, now) {
+// A past giveaway of a game with its own page (see gamePages in data.js) links there; games
+// that are free now or next week link straight to Epic, so they can be claimed.
+function row(g, now, pages) {
   const tag = status(g, now);
+  const page = !tag && pageFor(pages, g);
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   // The letter sits behind the picture and shows if there's no picture or it fails to load.
   // Pictures load lazily, so closed months don't download theirs.
@@ -69,6 +73,10 @@ function row(g, now) {
                 <span class="sub">${esc(dateRange(g))}${money(g) ? ` · normally ${esc(money(g))}` : ""}</span>
               </span>`;
   const search = esc(g.title.toLowerCase());
+  if (page)
+    return `
+            <li data-name="${search}"><a class="row" href="${page.path}">${inner}
+              <span class="go" aria-hidden="true">&rarr;</span></a></li>`;
   return g.url
     ? `
             <li data-name="${search}"><a class="row" href="${esc(g.url)}" target="_blank" rel="noopener">${inner}
@@ -229,6 +237,7 @@ const pageYears = (games) => [...group(games).entries()].filter(([, months]) => 
 // The full list (no year), or one year's page.
 function render(allGames, now, year) {
   const allYears = [...group(allGames).keys()];
+  const pages = gamePages(allGames);
   const linkYears = pageYears(allGames);
   const games = year ? allGames.filter((g) => new Date(g.free_from).getUTCFullYear() === year) : allGames;
   const years = group(games);
@@ -251,7 +260,7 @@ function render(allGames, now, year) {
             <span>${MONTHS[m]} ${y}</span>
             <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
           </summary>
-          <ul>${list.map((g) => row(g, now)).join("")}
+          <ul>${list.map((g) => row(g, now, pages)).join("")}
           </ul>
         </details>`,
       ),
