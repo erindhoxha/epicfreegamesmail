@@ -84,25 +84,23 @@ const game = require("./game");
 const gameInfo = require("./game-info");
 const ROOT = path.join(__dirname, "..");
 const { renderHome, homeHead } = require("./home");
+const { H, phrase, missingPhrases } = require("./home-i18n");
 
 const INDEX = path.join(__dirname, "..", "index.html");
 
-// Replaces the "Free on Epic right now" section of the home page.
+// Replaces the "Free on Epic right now" section of the home page, its description and structured
+// data, the language menu and the links to the home page in other languages, then writes those
+// (/<prefix>/index.html) from it (translatedHome).
 function updateHome(games, now, upcoming, extras, allYears) {
   const html = fs.readFileSync(INDEX, "utf8");
   if (!html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
-  // The description (and its copies for sharing) names this week's games, and the structured
-  // data lists them, in the <script id="free-now-data"> before </head>.
-  const head = homeHead(games, now);
-  const quoted = head.description.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  const updated = html
-    .replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras, allYears))
-    .replace(/(name="description"\s+content=")[^"]*"/, `$1${quoted}"`)
-    .replace(/(property="og:description"\s+content=")[^"]*"/, `$1${quoted}"`)
-    .replace(/(name="twitter:description"\s+content=")[^"]*"/, `$1${quoted}"`)
-    .replace(/\s*<script type="application\/ld\+json" id="free-now-data">[\s\S]*?<\/script>/, "")
-    .replace("</head>", `    <script type="application/ld+json" id="free-now-data">${head.structuredData}</script>\n  </head>`);
+  const updated = localHome(html, games, now, upcoming, extras, allYears, "en");
   fs.writeFileSync(INDEX, updated);
+  for (const code of i18n.CODES.filter((c) => c !== "en")) {
+    const dir = path.join(ROOT, i18n.LANGS[code].prefix.slice(1));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), translatedHome(updated, games, now, upcoming, extras, allYears, code));
+  }
 
   // The welcome page (shown after signing up) has the same section.
   const WELCOME = path.join(__dirname, "..", "welcome.html");
@@ -110,6 +108,57 @@ function updateHome(games, now, upcoming, extras, allYears) {
     const welcome = fs.readFileSync(WELCOME, "utf8");
     fs.writeFileSync(WELCOME, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras)));
   }
+}
+
+// The parts of the home page that depend on the language: the free games section, the
+// description (and its copies for sharing), the structured data for this week's games, the
+// language menu and the hreflang links.
+function localHome(html, games, now, upcoming, extras, allYears, lang) {
+  const head = homeHead(games, now, lang);
+  const quoted = head.description.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const alternates = [
+    ...i18n.CODES.map((c) => `<link rel="alternate" hreflang="${i18n.LANGS[c].hreflang}" href="${SITE}${i18n.LANGS[c].prefix}/" />`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
+  ].join("\n    ");
+  return html
+    .replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras, allYears, lang))
+    .replace(/<!-- lang-menu:start -->[\s\S]*?<!-- lang-menu:end -->/, `<!-- lang-menu:start -->${i18n.switcher("/", lang)}<!-- lang-menu:end -->`)
+    .replace(/(name="description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/(property="og:description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/(name="twitter:description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, "")
+    .replace(/(<link rel="canonical" href="[^"]*" \/>)/, `$1\n    ${alternates}`)
+    .replace(/\s*<script type="application\/ld\+json" id="free-now-data">[\s\S]*?<\/script>/, "")
+    .replace("</head>", `    <script type="application/ld+json" id="free-now-data">${head.structuredData}</script>\n  </head>`);
+}
+
+
+// The home page in another language: each English text of index.html swapped for the language's
+// (home-i18n.js), its language, address and links set, and the free games section in that
+// language. A text that's missing is left in English and reported, so the build still works.
+function translatedHome(english, games, now, upcoming, extras, allYears, lang) {
+  const t = i18n.LANGS[lang];
+  const words = H[lang].page;
+  const url = `${SITE}${t.prefix}/`;
+  let html = english;
+  for (const [key, text] of Object.entries(H.en.page)) html = html.replace(phrase(text), () => words[key]);
+  // Mailjet's signup form is in English: use our own (signup.js), already translated, instead.
+  html = html
+    .replace(/\s*<iframe\s+data-w-type="embedded"[\s\S]*?<\/iframe>/, "")
+    .replace(/\s*<script type="text\/javascript" src="https:\/\/app\.mailjet\.com\/[^"]*"[^>]*><\/script>/, "")
+    .replace('<div id="backup" hidden>', '<div id="backup">')
+    .replace('class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md"', 'class="w-full scroll-mt-6 md:max-w-md"');
+  html = html
+    .replace('<html lang="en">', `<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>`)
+    .replace('content="en_US"', `content="${t.og}"`)
+    .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
+    .replace(/(property="og:url" content=")[^"]*"/, `$1${url}"`)
+    .replace(/(property="twitter:url" content=")[^"]*"/, `$1${url}"`)
+    .replace(/href="\/(free-games|epic-mystery-games)"/g, `href="${t.prefix}/$1"`)
+    .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
+    .replace('class="site-nav-brand" href="/"', `class="site-nav-brand" href="${t.prefix}/"`)
+    .replace('"@id": "https://epicfreegamesmail.com/#faq",\n            "url": "https://epicfreegamesmail.com/"', `"@id": "${url}#faq",\n            "url": "${url}",\n            "inLanguage": "${t.hreflang}"`);
+  return localHome(html, games, now, upcoming, extras, allYears, lang);
 }
 
 // Tells search engines when the pages that change were last updated, and adds pages that
@@ -121,7 +170,7 @@ function updateSitemap(now, newestYear, allYears) {
   let xml = fs.readFileSync(SITEMAP, "utf8");
   // The list and year pages in other languages too (i18n.js), under their prefix.
   const inEvery = (pages) => i18n.CODES.flatMap((code) => pages.map((p) => `${i18n.LANGS[code].prefix}${p}`));
-  const changing = ["/", ...inEvery(["/free-games", yearPath(newestYear), "/epic-mystery-games"])];
+  const changing = inEvery(["/", "/free-games", yearPath(newestYear), "/epic-mystery-games"]);
   const listed = [...changing, ...inEvery(allYears.map(yearPath))];
   for (const page of new Set(listed)) {
     const loc = `${SITE}${page}`;
@@ -195,6 +244,8 @@ function writeGamePages(games, now, allYears, info) {
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
   updateHome(games, now, upcoming, extras, allYears);
   updateSitemap(now, allYears[0], allYears);
+  const missing = missingPhrases(fs.readFileSync(INDEX, "utf8"));
+  if (missing.length) console.warn(`::warning::index.html changed: translate ${missing.join(", ")} in free-games/home-i18n.js`);
   const gameCount = writeGamePages(games, now, allYears, info);
   console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html, ${gameCount} game pages`);
 })().catch((err) => {

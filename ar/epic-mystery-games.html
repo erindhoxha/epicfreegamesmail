@@ -153,11 +153,22 @@
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="/ar/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/ar/free-games">كل الألعاب المجانية</a>
-          <a href="/advertise">الإعلان</a>
-          <a class="site-nav-cta" href="/#subscribe">اشترك</a>
+          <a href="/ar/free-games">الألعاب المجانية</a>
+          <a class="site-nav-advertise" href="/advertise">الإعلان</a>
+          <a class="site-nav-cta" href="/ar/#subscribe">اشترك</a>
+          <details class="lang-menu">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span aria-hidden="true">AR</span><span class="visually-hidden">اللغات: العربية</span></summary>
+            <ul><li><a href="/epic-mystery-games" hreflang="en" lang="en">English</a></li><li><a href="/es/epic-mystery-games" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/epic-mystery-games" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/epic-mystery-games" hreflang="de" lang="de">Deutsch</a></li><li><a href="/tr/epic-mystery-games" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/pl/epic-mystery-games" hreflang="pl" lang="pl">Polski</a></li><li><a href="/ru/epic-mystery-games" hreflang="ru" lang="ru">Русский</a></li><li><a href="/ar/epic-mystery-games" hreflang="ar" lang="ar" aria-current="true">العربية</a></li><li><a href="/hi/epic-mystery-games" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/zh/epic-mystery-games" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ja/epic-mystery-games" hreflang="ja" lang="ja">日本語</a></li></ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script>
         </div>
       </div>
     </nav>
@@ -1032,7 +1043,7 @@
       <div class="signup">
         <p><strong>لا تفوّت أي لعبة مجانية من Epic</strong></p>
         <p>يرسل لك Epic Free Games Mail الألعاب المجانية الجديدة كل خميس طوال العام (الرسائل باللغة الإنجليزية).</p>
-        <a href="/">اشترك مجانًا &larr;</a>
+        <a href="/ar/#subscribe">اشترك مجانًا &larr;</a>
       </div>
       <footer>
         <a href="/ar/free-games">كل ألعاب Epic المجانية منذ 2018</a> ·

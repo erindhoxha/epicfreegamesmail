@@ -171,11 +171,12 @@ function render(games, now, lang = "en") {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games">${esc(t.navAll)}</a>
-          <a href="/advertise">${esc(t.navAdvertise)}</a>
-          <a class="site-nav-cta" href="/#subscribe">${esc(t.navSubscribe)}</a>
+          <a class="site-nav-advertise" href="/advertise">${esc(t.navAdvertise)}</a>
+          <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
+          ${i18n.switcher(PATH, lang)}
         </div>
       </div>
     </nav>
@@ -195,7 +196,7 @@ ${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0, pages, lang)
       <div class="signup">
         <p><strong>${esc(m.signupTitle)}</strong></p>
         <p>${esc(m.signupText)}</p>
-        <a href="/">${esc(t.signupLink)} ${t.dir === "rtl" ? "&larr;" : "&rarr;"}</a>
+        <a href="${t.prefix}/#subscribe">${esc(t.signupLink)} ${t.dir === "rtl" ? "&larr;" : "&rarr;"}</a>
       </div>
       <footer>
         <a href="${t.prefix}/free-games">${esc(m.footerAll)}</a> ·

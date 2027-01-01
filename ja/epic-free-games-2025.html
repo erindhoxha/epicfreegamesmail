@@ -147,11 +147,22 @@
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="/ja/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/ja/free-games" aria-current="page">すべての無料ゲーム</a>
-          <a href="/advertise">広告掲載</a>
-          <a class="site-nav-cta" href="/#subscribe">登録</a>
+          <a href="/ja/free-games" aria-current="page">無料ゲーム</a>
+          <a class="site-nav-advertise" href="/advertise">広告掲載</a>
+          <a class="site-nav-cta" href="/ja/#subscribe">登録</a>
+          <details class="lang-menu">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span aria-hidden="true">JA</span><span class="visually-hidden">言語: 日本語</span></summary>
+            <ul><li><a href="/epic-free-games-2025" hreflang="en" lang="en">English</a></li><li><a href="/es/epic-free-games-2025" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/epic-free-games-2025" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/epic-free-games-2025" hreflang="de" lang="de">Deutsch</a></li><li><a href="/tr/epic-free-games-2025" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/pl/epic-free-games-2025" hreflang="pl" lang="pl">Polski</a></li><li><a href="/ru/epic-free-games-2025" hreflang="ru" lang="ru">Русский</a></li><li><a href="/ar/epic-free-games-2025" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/epic-free-games-2025" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/zh/epic-free-games-2025" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ja/epic-free-games-2025" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script>
         </div>
       </div>
     </nav>
@@ -953,7 +964,7 @@
       <div class="signup">
         <p><strong>次の無料ゲームをメールで受け取りませんか？</strong></p>
         <p>Epic Free Games Mail は毎週木曜日に新しい無料ゲームをお知らせします（メールは英語です）。</p>
-        <a href="/">無料で登録 &rarr;</a>
+        <a href="/ja/#subscribe">無料で登録 &rarr;</a>
       </div>
       <footer>
         Epic、Steam、GOG の無料ゲームをひとつのリストで： <a href="https://freegamesmail.com/free-games">いま無料の PC ゲーム</a>.

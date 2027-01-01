@@ -58,3 +58,16 @@ test("the mystery games page in another language", () => {
   assert.match(html, /3 дня · 3 игры/);
   assert.match(html, /День 1 · /);
 });
+
+test("the home page: every English text is still in index.html, and every language has them all", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const { H, missingPhrases } = require("../free-games/home-i18n");
+  assert.deepEqual(missingPhrases(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8")), []);
+  for (const code of CODES) {
+    assert.deepEqual(Object.keys(H[code].page).sort(), Object.keys(H.en.page).sort(), `${code} page`);
+    assert.deepEqual(Object.keys(H[code].section).sort(), Object.keys(H.en.section).sort(), `${code} section`);
+    // A " in a text would end the JSON-LD string or the attribute it's used in.
+    for (const [key, text] of Object.entries(H[code].page)) if (!/^<|^>|<\/a>$/.test(text)) assert.ok(!text.includes('"'), `${code} ${key}`);
+  }
+});

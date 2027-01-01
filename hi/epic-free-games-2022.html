@@ -147,11 +147,22 @@
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="/hi/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/hi/free-games" aria-current="page">सभी फ्री गेम</a>
-          <a href="/advertise">विज्ञापन</a>
-          <a class="site-nav-cta" href="/#subscribe">सब्सक्राइब करें</a>
+          <a href="/hi/free-games" aria-current="page">फ्री गेम</a>
+          <a class="site-nav-advertise" href="/advertise">विज्ञापन</a>
+          <a class="site-nav-cta" href="/hi/#subscribe">सब्सक्राइब करें</a>
+          <details class="lang-menu">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span aria-hidden="true">HI</span><span class="visually-hidden">भाषाएं: हिन्दी</span></summary>
+            <ul><li><a href="/epic-free-games-2022" hreflang="en" lang="en">English</a></li><li><a href="/es/epic-free-games-2022" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/epic-free-games-2022" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/epic-free-games-2022" hreflang="de" lang="de">Deutsch</a></li><li><a href="/tr/epic-free-games-2022" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/pl/epic-free-games-2022" hreflang="pl" lang="pl">Polski</a></li><li><a href="/ru/epic-free-games-2022" hreflang="ru" lang="ru">Русский</a></li><li><a href="/ar/epic-free-games-2022" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/epic-free-games-2022" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/zh/epic-free-games-2022" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ja/epic-free-games-2022" hreflang="ja" lang="ja">日本語</a></li></ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script>
         </div>
       </div>
     </nav>
@@ -980,7 +991,7 @@
       <div class="signup">
         <p><strong>अगले गेम सीधे अपने ईमेल में चाहिए?</strong></p>
         <p>Epic Free Games Mail हर गुरुवार नए फ्री गेम भेजता है (ईमेल अंग्रेज़ी में है)।</p>
-        <a href="/">मुफ्त में साइन अप करें &rarr;</a>
+        <a href="/hi/#subscribe">मुफ्त में साइन अप करें &rarr;</a>
       </div>
       <footer>
         Epic, Steam और GOG के फ्री गेम एक ही सूची में: <a href="https://freegamesmail.com/free-games">अभी फ्री PC गेम</a>.

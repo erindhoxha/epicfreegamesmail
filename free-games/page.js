@@ -352,11 +352,12 @@ function render(allGames, now, year, lang = "en") {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games" aria-current="page">${esc(t.navAll)}</a>
-          <a href="/advertise">${esc(t.navAdvertise)}</a>
-          <a class="site-nav-cta" href="/#subscribe">${esc(t.navSubscribe)}</a>
+          <a class="site-nav-advertise" href="/advertise">${esc(t.navAdvertise)}</a>
+          <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
+          ${i18n.switcher(path, lang)}
         </div>
       </div>
     </nav>
@@ -373,7 +374,7 @@ ${sections}
       <div class="signup">
         <p><strong>${esc(t.signupTitle)}</strong></p>
         <p>${esc(t.signupText)}</p>
-        <a href="/">${esc(t.signupLink)} ${arrow}</a>
+        <a href="${t.prefix}/#subscribe">${esc(t.signupLink)} ${arrow}</a>
       </div>
       <footer>
         ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.

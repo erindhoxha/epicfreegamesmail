@@ -67,7 +67,7 @@ const LANGS = {
     footerLead: "Juegos gratis de Epic, Steam y GOG en una sola lista:", footerLink: "Juegos de PC gratis ahora mismo",
     credits: "Imágenes de Steam y Epic Games Store. Sin relación con Epic Games ni Valve.",
     privacy: "Política de privacidad",
-    navAll: "Todos los juegos gratis", navAdvertise: "Publicidad", navSubscribe: "Suscribirse",
+    navAll: "Juegos gratis", navAdvertise: "Publicidad", navSubscribe: "Suscribirse",
     home: "Inicio", freeGames: "Juegos gratis", languages: "Idiomas",
   },
   "pt-br": {
@@ -96,7 +96,7 @@ const LANGS = {
     footerLead: "Jogos grátis da Epic, Steam e GOG em uma só lista:", footerLink: "Jogos de PC grátis agora",
     credits: "Imagens da Steam e da Epic Games Store. Sem vínculo com a Epic Games ou a Valve.",
     privacy: "Política de Privacidade",
-    navAll: "Todos os jogos grátis", navAdvertise: "Anuncie", navSubscribe: "Inscrever-se",
+    navAll: "Jogos grátis", navAdvertise: "Anuncie", navSubscribe: "Inscrever-se",
     home: "Início", freeGames: "Jogos grátis", languages: "Idiomas",
   },
   de: {
@@ -125,7 +125,7 @@ const LANGS = {
     footerLead: "Gratis-Spiele von Epic, Steam und GOG in einer Liste:", footerLink: "Kostenlose PC-Spiele jetzt",
     credits: "Bilder von Steam und dem Epic Games Store. Nicht mit Epic Games oder Valve verbunden.",
     privacy: "Datenschutz",
-    navAll: "Alle Gratis-Spiele", navAdvertise: "Werbung", navSubscribe: "Abonnieren",
+    navAll: "Gratis-Spiele", navAdvertise: "Werbung", navSubscribe: "Abonnieren",
     home: "Startseite", freeGames: "Gratis-Spiele", languages: "Sprachen",
   },
   tr: {
@@ -154,7 +154,7 @@ const LANGS = {
     footerLead: "Epic, Steam ve GOG'daki ücretsiz oyunlar tek listede:", footerLink: "Şu an ücretsiz PC oyunları",
     credits: "Görseller Steam ve Epic Games Store'dan. Epic Games veya Valve ile bağlantılı değildir.",
     privacy: "Gizlilik Politikası",
-    navAll: "Tüm ücretsiz oyunlar", navAdvertise: "Reklam", navSubscribe: "Abone ol",
+    navAll: "Ücretsiz oyunlar", navAdvertise: "Reklam", navSubscribe: "Abone ol",
     home: "Ana sayfa", freeGames: "Ücretsiz oyunlar", languages: "Diller",
   },
   pl: {
@@ -183,7 +183,7 @@ const LANGS = {
     footerLead: "Darmowe gry z Epic, Steam i GOG na jednej liście:", footerLink: "Darmowe gry na PC teraz",
     credits: "Obrazy ze Steam i Epic Games Store. Brak powiązań z Epic Games i Valve.",
     privacy: "Polityka prywatności",
-    navAll: "Wszystkie darmowe gry", navAdvertise: "Reklama", navSubscribe: "Subskrybuj",
+    navAll: "Darmowe gry", navAdvertise: "Reklama", navSubscribe: "Subskrybuj",
     home: "Strona główna", freeGames: "Darmowe gry", languages: "Języki",
   },
   ru: {
@@ -212,7 +212,7 @@ const LANGS = {
     footerLead: "Бесплатные игры Epic, Steam и GOG в одном списке:", footerLink: "Бесплатные игры для ПК сейчас",
     credits: "Изображения из Steam и Epic Games Store. Не связан с Epic Games или Valve.",
     privacy: "Политика конфиденциальности",
-    navAll: "Все бесплатные игры", navAdvertise: "Реклама", navSubscribe: "Подписаться",
+    navAll: "Бесплатные игры", navAdvertise: "Реклама", navSubscribe: "Подписаться",
     home: "Главная", freeGames: "Бесплатные игры", languages: "Языки",
   },
   ar: {
@@ -242,7 +242,7 @@ const LANGS = {
     footerLead: "الألعاب المجانية على Epic وSteam وGOG في قائمة واحدة:", footerLink: "ألعاب PC المجانية الآن",
     credits: "الصور من Steam ومتجر Epic Games. لا علاقة لنا بـ Epic Games أو Valve.",
     privacy: "سياسة الخصوصية",
-    navAll: "كل الألعاب المجانية", navAdvertise: "الإعلان", navSubscribe: "اشترك",
+    navAll: "الألعاب المجانية", navAdvertise: "الإعلان", navSubscribe: "اشترك",
     home: "الرئيسية", freeGames: "الألعاب المجانية", languages: "اللغات",
   },
   hi: {
@@ -271,7 +271,7 @@ const LANGS = {
     footerLead: "Epic, Steam और GOG के फ्री गेम एक ही सूची में:", footerLink: "अभी फ्री PC गेम",
     credits: "तस्वीरें Steam और Epic Games Store से। Epic Games या Valve से कोई संबंध नहीं।",
     privacy: "प्राइवेसी पॉलिसी",
-    navAll: "सभी फ्री गेम", navAdvertise: "विज्ञापन", navSubscribe: "सब्सक्राइब करें",
+    navAll: "फ्री गेम", navAdvertise: "विज्ञापन", navSubscribe: "सब्सक्राइब करें",
     home: "होम", freeGames: "फ्री गेम", languages: "भाषाएं",
   },
   zh: {
@@ -300,7 +300,7 @@ const LANGS = {
     footerLead: "Epic、Steam 和 GOG 的免费游戏汇总在一个列表里：", footerLink: "现在免费的 PC 游戏",
     credits: "图片来自 Steam 和 Epic Games Store。与 Epic Games 或 Valve 无关。",
     privacy: "隐私政策",
-    navAll: "所有免费游戏", navAdvertise: "广告", navSubscribe: "订阅",
+    navAll: "免费游戏", navAdvertise: "广告", navSubscribe: "订阅",
     home: "首页", freeGames: "免费游戏", languages: "语言",
   },
   ja: {
@@ -329,12 +329,37 @@ const LANGS = {
     footerLead: "Epic、Steam、GOG の無料ゲームをひとつのリストで：", footerLink: "いま無料の PC ゲーム",
     credits: "画像は Steam と Epic Games Store より。Epic Games および Valve とは関係ありません。",
     privacy: "プライバシーポリシー",
-    navAll: "すべての無料ゲーム", navAdvertise: "広告掲載", navSubscribe: "登録",
+    navAll: "無料ゲーム", navAdvertise: "広告掲載", navSubscribe: "登録",
     home: "ホーム", freeGames: "無料ゲーム", languages: "言語",
   },
 };
 
 const CODES = Object.keys(LANGS);
+
+const escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+// The language menu in the nav bar: the current language's code behind a globe, opening links to
+// this page in every language, each marked with its language for screen readers and search
+// engines. Closes on a click elsewhere or Escape (the script), and works without it too.
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+function switcher(path, lang) {
+  const t = LANGS[lang];
+  const code = t.hreflang.split("-")[0].toUpperCase();
+  return `<details class="lang-menu">
+            <summary>${GLOBE}<span aria-hidden="true">${code}</span><span class="visually-hidden">${escAttr(t.languages)}: ${escAttr(t.name)}</span></summary>
+            <ul>${CODES.map((c) => {
+              const l = LANGS[c];
+              return `<li><a href="${l.prefix}${path}" hreflang="${l.hreflang}" lang="${l.hreflang}"${c === lang ? ' aria-current="true"' : ""}>${escAttr(l.name)}</a></li>`;
+            }).join("")}</ul>
+          </details>
+          <script>
+            (function () {
+              var menu = document.currentScript.previousElementSibling;
+              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+            })();
+          </script>`;
+}
 
 // "Jan 3 – 10, 2026" in the language's own way (English keeps page.js's "Jan 3 – Jan 10, 2026").
 // Chinese and Japanese write the dates out (2026年12月31日～1月7日): Intl's ranges for them are
@@ -367,4 +392,4 @@ const longDate = (lang, date) =>
 const money = (lang, g) =>
   g.original_price ? new Intl.NumberFormat(LANGS[lang].locale, { style: "currency", currency: g.currency || "USD" }).format(g.original_price) : "";
 
-module.exports = { LANGS, CODES, plural, dateRange, monthName, longDate, money };
+module.exports = { LANGS, CODES, plural, switcher, dateRange, monthName, longDate, money };
