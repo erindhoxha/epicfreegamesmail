@@ -73,7 +73,7 @@ function nextGame({ at, next, mystery, image }) {
                 <span class="relative flex h-[63px] w-[112px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-navy-hover text-xl font-bold text-muted" aria-hidden="true">?${img}</span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-bold text-ink">${esc(name)}</span>
-                  <span class="block text-sm text-muted">Free ${localTime(at)}</span>
+                  <span class="block text-sm text-muted">Unlocks ${localTime(at)}</span>
                   <span data-clock hidden><span role="timer" class="block text-xl font-bold tabular-nums text-white"></span></span>
                 </span>
               </a>
