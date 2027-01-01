@@ -82,15 +82,25 @@ const mystery = require("./mystery");
 const game = require("./game");
 const gameInfo = require("./game-info");
 const ROOT = path.join(__dirname, "..");
-const { renderHome } = require("./home");
+const { renderHome, homeHead } = require("./home");
 
 const INDEX = path.join(__dirname, "..", "index.html");
 
 // Replaces the "Free on Epic right now" section of the home page.
 function updateHome(games, now, upcoming, extras, allYears) {
   const html = fs.readFileSync(INDEX, "utf8");
-  const updated = html.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras, allYears));
-  if (updated === html && !html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
+  if (!html.includes("free-now:start")) throw new Error("free-now markers missing from index.html");
+  // The description (and its copies for sharing) names this week's games, and the structured
+  // data lists them, in the <script id="free-now-data"> before </head>.
+  const head = homeHead(games, now);
+  const quoted = head.description.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const updated = html
+    .replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(games, now, upcoming, extras, allYears))
+    .replace(/(name="description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/(property="og:description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/(name="twitter:description"\s+content=")[^"]*"/, `$1${quoted}"`)
+    .replace(/\s*<script type="application\/ld\+json" id="free-now-data">[\s\S]*?<\/script>/, "")
+    .replace("</head>", `    <script type="application/ld+json" id="free-now-data">${head.structuredData}</script>\n  </head>`);
   fs.writeFileSync(INDEX, updated);
 
   // The welcome page (shown after signing up) has the same section.
