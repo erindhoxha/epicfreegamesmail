@@ -147,7 +147,7 @@ function translatedHome(english, games, now, upcoming, extras, allYears, lang) {
     .replace(/\s*<iframe\s+data-w-type="embedded"[\s\S]*?<\/iframe>/, "")
     .replace(/\s*<script type="text\/javascript" src="https:\/\/app\.mailjet\.com\/[^"]*"[^>]*><\/script>/, "")
     .replace('<div id="backup" hidden>', '<div id="backup">')
-    .replace('class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md"', 'class="w-full scroll-mt-6 md:max-w-md"');
+;
   html = html
     .replace('<html lang="en">', `<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>`)
     .replace('content="en_US"', `content="${t.og}"`)
@@ -190,25 +190,30 @@ function updateSitemap(now, newestYear, allYears) {
 const GAME_DIR = path.join(ROOT, "game");
 function writeGamePages(games, now, allYears, info) {
   const pages = gamePages(games);
-  fs.mkdirSync(GAME_DIR, { recursive: true });
-  const keep = new Set();
-  for (const page of pages.values()) {
-    const file = `${page.slug}.html`;
-    keep.add(file);
-    fs.writeFileSync(path.join(GAME_DIR, file), game.render(page, pages, now, allYears, info));
+  // English in game/, the other languages in <prefix>/game/ (es/game/alien-isolation.html).
+  for (const code of i18n.CODES) {
+    const dir = path.join(ROOT, i18n.LANGS[code].prefix.slice(1), "game");
+    fs.mkdirSync(dir, { recursive: true });
+    const keep = new Set();
+    for (const page of pages.values()) {
+      const file = `${page.slug}.html`;
+      keep.add(file);
+      fs.writeFileSync(path.join(dir, file), game.render(page, pages, now, allYears, info, code));
+    }
+    for (const file of fs.readdirSync(dir)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(dir, file));
   }
-  for (const file of fs.readdirSync(GAME_DIR)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(GAME_DIR, file));
 
   let xml = fs.readFileSync(SITEMAP, "utf8");
   xml = xml.replace(/<url>\s*<loc>[^<]*\/game\/[^<]*<\/loc>[\s\S]*?<\/url>\n?/g, "");
   const today = now.toISOString().slice(0, 10);
-  const entries = [...pages.values()]
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map((page) => {
-      const day = page.giveaways.find((g) => new Date(g.free_from) <= now)?.free_from.slice(0, 10) || today;
-      return `<url>\n  <loc>${SITE}${page.path}</loc>\n  <lastmod>${day}</lastmod>\n</url>\n`;
-    })
-    .join("");
+  const entries = i18n.CODES.flatMap((code) =>
+    [...pages.values()]
+      .sort((a, b) => a.slug.localeCompare(b.slug))
+      .map((page) => {
+        const day = page.giveaways.find((g) => new Date(g.free_from) <= now)?.free_from.slice(0, 10) || today;
+        return `<url>\n  <loc>${SITE}${i18n.LANGS[code].prefix}${page.path}</loc>\n  <lastmod>${day}</lastmod>\n</url>\n`;
+      }),
+  ).join("");
   fs.writeFileSync(SITEMAP, xml.replace("</urlset>", `${entries}</urlset>`));
   return pages.size;
 }

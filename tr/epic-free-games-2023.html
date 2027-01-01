@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -191,7 +191,7 @@
             <span class="count">15 oyun</span>
           </summary>
           <ul>
-            <li data-name="ghostrunner"><a class="row" href="/game/ghostrunner">
+            <li data-name="ghostrunner"><a class="row" href="/tr/game/ghostrunner">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1139900/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ghostrunner</span>
@@ -205,14 +205,14 @@
                 <span class="sub">30–31 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="snakebird complete"><a class="row" href="/game/snakebird-complete">
+            <li data-name="snakebird complete"><a class="row" href="/tr/game/snakebird-complete">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/357300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Snakebird Complete</span>
                 <span class="sub">29–30 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="cat quest"><a class="row" href="/game/cat-quest">
+            <li data-name="cat quest"><a class="row" href="/tr/game/cat-quest">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/593280/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cat Quest</span>
@@ -233,21 +233,21 @@
                 <span class="sub">26–27 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the outer worlds: spacer&#39;s choice edition"><a class="row" href="/game/the-outer-worlds-spacers-choice-edition">
+            <li data-name="the outer worlds: spacer&#39;s choice edition"><a class="row" href="/tr/game/the-outer-worlds-spacers-choice-edition">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Outer Worlds: Spacer&#39;s Choice Edition</span>
                 <span class="sub">25–26 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="ghostwire: tokyo"><a class="row" href="/game/ghostwire-tokyo">
+            <li data-name="ghostwire: tokyo"><a class="row" href="/tr/game/ghostwire-tokyo">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1475810/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ghostwire: Tokyo</span>
                 <span class="sub">24–25 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="fallout 3: game of the year edition"><a class="row" href="/game/fallout-3-game-of-the-year-edition">
+            <li data-name="fallout 3: game of the year edition"><a class="row" href="/tr/game/fallout-3-game-of-the-year-edition">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22370/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Fallout 3: Game of the Year Edition</span>
@@ -268,7 +268,7 @@
                 <span class="sub">21–22 Ara 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="dnf duel"><a class="row" href="/game/dnf-duel">
+            <li data-name="dnf duel"><a class="row" href="/tr/game/dnf-duel">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1216060/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">DNF Duel</span>
@@ -346,7 +346,7 @@
                 <span class="sub">9–16 Kas 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/game/fist-forged-in-s-torch">
+            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/tr/game/fist-forged-in-s-torch">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">F.I.S.T.: Forged In S. Torch</span>
@@ -475,7 +475,7 @@
             <span class="count">8 oyun</span>
           </summary>
           <ul>
-            <li data-name="cave story+"><a class="row" href="/game/cave-story-plus">
+            <li data-name="cave story+"><a class="row" href="/tr/game/cave-story-plus">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200900/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cave Story+</span>
@@ -503,7 +503,7 @@
                 <span class="sub">17–24 Ağu 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="europa universalis iv"><a class="row" href="/game/europa-universalis-iv">
+            <li data-name="europa universalis iv"><a class="row" href="/tr/game/europa-universalis-iv">
               <span class="thumb" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Europa Universalis IV</span>
@@ -517,14 +517,14 @@
                 <span class="sub">10–17 Ağu 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="bloons td 6"><a class="row" href="/game/bloons-td-6">
+            <li data-name="bloons td 6"><a class="row" href="/tr/game/bloons-td-6">
               <span class="thumb" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Bloons TD 6</span>
                 <span class="sub">3–10 Ağu 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="loop hero"><a class="row" href="/game/loop-hero">
+            <li data-name="loop hero"><a class="row" href="/tr/game/loop-hero">
               <span class="thumb" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Loop Hero</span>
@@ -546,7 +546,7 @@
                 <span class="sub">27 Tem – 3 Ağu 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="severed steel"><a class="row" href="/game/severed-steel">
+            <li data-name="severed steel"><a class="row" href="/tr/game/severed-steel">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1227690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Severed Steel</span>
@@ -596,14 +596,14 @@
                 <span class="sub">29 Haz – 6 Tem 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="idle champions of the forgotten realms"><a class="row" href="/game/idle-champions-of-the-forgotten-realms">
+            <li data-name="idle champions of the forgotten realms"><a class="row" href="/tr/game/idle-champions-of-the-forgotten-realms">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/627690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Idle Champions of the Forgotten Realms</span>
                 <span class="sub">22–29 Haz 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="thehunter: call of the wild™"><a class="row" href="/game/thehunter-call-of-the-wild">
+            <li data-name="thehunter: call of the wild™"><a class="row" href="/tr/game/thehunter-call-of-the-wild">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">theHunter: Call of the Wild™</span>
@@ -653,7 +653,7 @@
                 <span class="sub">25 May – 1 Haz 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="death stranding"><a class="row" href="/game/death-stranding">
+            <li data-name="death stranding"><a class="row" href="/tr/game/death-stranding">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Death Stranding</span>
@@ -674,7 +674,7 @@
                 <span class="sub">4–11 May 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="horizon chase turbo"><a class="row" href="/game/horizon-chase-turbo">
+            <li data-name="horizon chase turbo"><a class="row" href="/tr/game/horizon-chase-turbo">
               <span class="thumb" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Horizon Chase Turbo</span>
@@ -696,7 +696,7 @@
             <span class="count">8 oyun</span>
           </summary>
           <ul>
-            <li data-name="breathedge"><a class="row" href="/game/breathedge">
+            <li data-name="breathedge"><a class="row" href="/tr/game/breathedge">
               <span class="thumb" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/738520/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Breathedge</span>
@@ -710,14 +710,14 @@
                 <span class="sub">27 Nis – 4 May 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="beyond blue"><a class="row" href="/game/beyond-blue">
+            <li data-name="beyond blue"><a class="row" href="/tr/game/beyond-blue">
               <span class="thumb" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883360/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Beyond Blue</span>
                 <span class="sub">20–27 Nis 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="never alone (kisima ingitchuna)"><a class="row" href="/game/never-alone-kisima-ingitchuna">
+            <li data-name="never alone (kisima ingitchuna)"><a class="row" href="/tr/game/never-alone-kisima-ingitchuna">
               <span class="thumb" aria-hidden="true">N<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/295790/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Never Alone (Kisima Ingitchuna)</span>
@@ -731,7 +731,7 @@
                 <span class="sub">13–20 Nis 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="second extinction™"><a class="row" href="/game/second-extinction">
+            <li data-name="second extinction™"><a class="row" href="/tr/game/second-extinction">
               <span class="thumb" aria-hidden="true">S<img src="https://cdn2.unrealengine.com/egs-secondextinction-systemicreaction-s1-2560x1440-5e63bed41497.jpg?h=270&amp;w=480&amp;resize=1" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Second Extinction™</span>
@@ -935,7 +935,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

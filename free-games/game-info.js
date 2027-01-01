@@ -41,11 +41,15 @@ function short(s) {
   return out.length > 320 ? `${out.slice(0, out.lastIndexOf(" ", 300))}…` : out.trim();
 }
 
-async function fromEpic(page) {
+// The stores' names for the site's languages (i18n.js). Neither has Hindi, so those pages keep English.
+const EPIC_LOCALE = { es: "es-ES", "pt-br": "pt-BR", de: "de", tr: "tr", pl: "pl", ru: "ru", ar: "ar", zh: "zh-CN", ja: "ja" };
+const STEAM_LANG = { es: "spanish", "pt-br": "brazilian", de: "german", tr: "turkish", pl: "polish", ru: "russian", ar: "arabic", zh: "schinese", ja: "japanese" };
+
+async function fromEpic(page, locale = "en-US") {
   const url = page.giveaways.find((g) => g.url && !/\/home$/.test(g.url))?.url;
   const slug = url?.match(/\/(?:p|bundles)\/([^/?#]+)/)?.[1];
   if (!slug) return null;
-  const res = await axios.get(`https://store-content.ak.epicgames.com/api/en-US/content/products/${slug}`, {
+  const res = await axios.get(`https://store-content.ak.epicgames.com/api/${locale}/content/products/${slug}`, {
     timeout: 15000,
     validateStatus: () => true,
   });
@@ -70,26 +74,49 @@ async function fromEpic(page) {
   };
 }
 
-async function fromSteam(page) {
-  const { base } = splitEdition(page.title.replace(/[®™]/g, ""));
-  const search = await axios.get("https://store.steampowered.com/api/storesearch/", {
-    params: { term: base, cc: "us", l: "en" },
-    timeout: 10000,
-  });
-  const app = (search.data.items || []).find((i) => simple(i.name) === simple(base));
-  if (!app) return null;
+// appId: skips the search, for a game already found (its description in another language).
+async function fromSteam(page, l = "en", appId = null) {
+  let id = appId;
+  if (!id) {
+    const { base } = splitEdition(page.title.replace(/[®™]/g, ""));
+    const search = await axios.get("https://store.steampowered.com/api/storesearch/", {
+      params: { term: base, cc: "us", l: "en" },
+      timeout: 10000,
+    });
+    id = (search.data.items || []).find((i) => simple(i.name) === simple(base))?.id;
+  }
+  if (!id) return null;
   const res = await axios.get("https://store.steampowered.com/api/appdetails", {
-    params: { appids: app.id, cc: "us", l: "en" },
+    params: { appids: id, cc: "us", l },
     timeout: 10000,
   });
-  const data = res.data[app.id]?.data;
+  const data = res.data[id]?.data;
   if (!data?.short_description) return null;
   return {
     description: short(data.short_description),
     developer: tidy((data.developers || []).join(", ")),
     publisher: tidy((data.publishers || []).join(", ")),
     source: "steam",
+    steamApp: String(id),
   };
+}
+
+// The description in each other language (info.t), from the same store as the English one,
+// looked up once: "" when the store has none in that language, or gives the English text.
+async function addTranslations(page, saved) {
+  saved.t ||= {};
+  for (const lang of Object.keys(EPIC_LOCALE)) {
+    if (lang in saved.t) continue;
+    let text = "";
+    try {
+      const found = saved.source === "steam" ? await fromSteam(page, STEAM_LANG[lang], saved.steamApp) : await fromEpic(page, EPIC_LOCALE[lang]);
+      if (found?.steamApp && !saved.steamApp) saved.steamApp = found.steamApp;
+      if (found?.description && found.description !== saved.description) text = found.description;
+    } catch {
+      continue; // try again on the next run
+    }
+    saved.t[lang] = text;
+  }
 }
 
 const EDITION_TEXT = /\b(edition|bundle) includes\b|includes the following|\bthis bundle\b|\bbundle includes\b|\bskins?\b/i;
@@ -103,7 +130,10 @@ async function updateInfo(pages, now = new Date()) {
   const info = load();
   for (const page of pages.values()) {
     const saved = info[page.slug];
-    if (saved?.description) continue;
+    if (saved?.description) {
+      await addTranslations(page, saved);
+      continue;
+    }
     if (saved && now - new Date(saved.checked) < RETRY_DAYS * 864e5) continue;
     let found = null;
     try {
@@ -115,6 +145,7 @@ async function updateInfo(pages, now = new Date()) {
       found = null;
     }
     info[page.slug] = found?.description ? found : { checked: now.toISOString().slice(0, 10) };
+    if (found?.description) await addTranslations(page, info[page.slug]);
   }
   const sorted = Object.fromEntries(Object.entries(info).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(INFO_FILE, `${JSON.stringify(sorted, null, 2)}\n`);

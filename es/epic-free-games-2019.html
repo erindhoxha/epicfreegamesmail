@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -191,7 +191,7 @@
             <span class="count">16 juegos</span>
           </summary>
           <ul>
-            <li data-name="yooka-laylee and the impossible lair"><a class="row" href="/game/yooka-laylee-and-the-impossible-lair">
+            <li data-name="yooka-laylee and the impossible lair"><a class="row" href="/es/game/yooka-laylee-and-the-impossible-lair">
               <span class="thumb" aria-hidden="true">Y<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846870/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Yooka-Laylee and the Impossible Lair</span>
@@ -212,14 +212,14 @@
                 <span class="sub">29–30 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="shadow tactics: blades of the shogun"><a class="row" href="/game/shadow-tactics-blades-of-the-shogun">
+            <li data-name="shadow tactics: blades of the shogun"><a class="row" href="/es/game/shadow-tactics-blades-of-the-shogun">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Shadow Tactics: Blades of the Shogun</span>
                 <span class="sub">28–29 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="hyper light drifter"><a class="row" href="/game/hyper-light-drifter">
+            <li data-name="hyper light drifter"><a class="row" href="/es/game/hyper-light-drifter">
               <span class="thumb" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257850/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Hyper Light Drifter</span>
@@ -240,7 +240,7 @@
                 <span class="sub">25–26 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="celeste"><a class="row" href="/game/celeste">
+            <li data-name="celeste"><a class="row" href="/es/game/celeste">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Celeste</span>
@@ -275,14 +275,14 @@
                 <span class="sub">20–21 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="into the breach"><a class="row" href="/game/into-the-breach">
+            <li data-name="into the breach"><a class="row" href="/es/game/into-the-breach">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590380/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Into the Breach</span>
                 <span class="sub">19–20 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the escapists"><a class="row" href="/game/the-escapists">
+            <li data-name="the escapists"><a class="row" href="/es/game/the-escapists">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298630/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Escapists</span>
@@ -296,7 +296,7 @@
                 <span class="sub">12–19 dic 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="jotun: valhalla edition"><a class="row" href="/game/jotun-valhalla-edition">
+            <li data-name="jotun: valhalla edition"><a class="row" href="/es/game/jotun-valhalla-edition">
               <span class="thumb" aria-hidden="true">J<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323580/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Jotun: Valhalla Edition</span>
@@ -396,14 +396,14 @@
                 <span class="sub">17–24 oct 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="surviving mars"><a class="row" href="/game/surviving-mars">
+            <li data-name="surviving mars"><a class="row" href="/es/game/surviving-mars">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Surviving Mars</span>
                 <span class="sub">10–17 oct 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="minit"><a class="row" href="/game/minit">
+            <li data-name="minit"><a class="row" href="/es/game/minit">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/609490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Minit</span>
@@ -425,7 +425,7 @@
                 <span class="sub">26 sept – 3 oct 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="metro 2033 redux"><a class="row" href="/game/metro-2033-redux">
+            <li data-name="metro 2033 redux"><a class="row" href="/es/game/metro-2033-redux">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Metro 2033 Redux</span>
@@ -481,7 +481,7 @@
                 <span class="sub">12–19 sept 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="abzû"><a class="row" href="/game/abzu">
+            <li data-name="abzû"><a class="row" href="/es/game/abzu">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/384190/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Abzû</span>
@@ -503,14 +503,14 @@
             <span class="count">8 juegos</span>
           </summary>
           <ul>
-            <li data-name="celeste"><a class="row" href="/game/celeste">
+            <li data-name="celeste"><a class="row" href="/es/game/celeste">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Celeste</span>
                 <span class="sub">29 ago – 5 sept 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="inside"><a class="row" href="/game/inside">
+            <li data-name="inside"><a class="row" href="/es/game/inside">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Inside</span>
@@ -524,14 +524,14 @@
                 <span class="sub">22–29 ago 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="hyper light drifter"><a class="row" href="/game/hyper-light-drifter">
+            <li data-name="hyper light drifter"><a class="row" href="/es/game/hyper-light-drifter">
               <span class="thumb" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257850/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Hyper Light Drifter</span>
                 <span class="sub">15–22 ago 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="mutant year zero: road to eden"><a class="row" href="/game/mutant-year-zero-road-to-eden">
+            <li data-name="mutant year zero: road to eden"><a class="row" href="/es/game/mutant-year-zero-road-to-eden">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/760060/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Mutant Year Zero: Road to Eden</span>
@@ -581,7 +581,7 @@
                 <span class="sub">25 jul – 1 ago 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="limbo"><a class="row" href="/game/limbo">
+            <li data-name="limbo"><a class="row" href="/es/game/limbo">
               <span class="thumb" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48000/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Limbo</span>
@@ -595,7 +595,7 @@
                 <span class="sub">11–18 jul 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="overcooked"><a class="row" href="/game/overcooked">
+            <li data-name="overcooked"><a class="row" href="/es/game/overcooked">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Overcooked</span>
@@ -617,21 +617,21 @@
                 <span class="sub">27 jun – 4 jul 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="rebel galaxy"><a class="row" href="/game/rebel-galaxy">
+            <li data-name="rebel galaxy"><a class="row" href="/es/game/rebel-galaxy">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/290300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Rebel Galaxy</span>
                 <span class="sub">20–27 jun 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="enter the gungeon"><a class="row" href="/game/enter-the-gungeon">
+            <li data-name="enter the gungeon"><a class="row" href="/es/game/enter-the-gungeon">
               <span class="thumb" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Enter the Gungeon</span>
                 <span class="sub">13–20 jun 2019</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="kingdom: new lands"><a class="row" href="/game/kingdom-new-lands">
+            <li data-name="kingdom: new lands"><a class="row" href="/es/game/kingdom-new-lands">
               <span class="thumb" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/496300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Kingdom: New Lands</span>
@@ -646,7 +646,7 @@
             <span class="count">4 juegos</span>
           </summary>
           <ul>
-            <li data-name="city of brass"><a class="row" href="/game/city-of-brass">
+            <li data-name="city of brass"><a class="row" href="/es/game/city-of-brass">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/301840/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">City of Brass</span>
@@ -781,7 +781,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

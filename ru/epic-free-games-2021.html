@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -198,7 +198,7 @@
                 <span class="sub">30 дек. 2021 г. – 6 янв. 2022 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="shadow of the tomb raider: definitive edition"><a class="row" href="/game/shadow-of-the-tomb-raider-definitive-edition">
+            <li data-name="shadow of the tomb raider: definitive edition"><a class="row" href="/ru/game/shadow-of-the-tomb-raider-definitive-edition">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/750920/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Shadow of the Tomb Raider: Definitive Edition</span>
@@ -219,28 +219,28 @@
                 <span class="sub">29–30 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="moving out"><a class="row" href="/game/moving-out">
+            <li data-name="moving out"><a class="row" href="/ru/game/moving-out">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/996770/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Moving Out</span>
                 <span class="sub">28–29 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="mages of mystralia"><a class="row" href="/game/mages-of-mystralia">
+            <li data-name="mages of mystralia"><a class="row" href="/ru/game/mages-of-mystralia">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/529660/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Mages of Mystralia</span>
                 <span class="sub">27–28 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="control"><a class="row" href="/game/control">
+            <li data-name="control"><a class="row" href="/ru/game/control">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Control</span>
                 <span class="sub">26–27 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="prey"><a class="row" href="/game/prey">
+            <li data-name="prey"><a class="row" href="/ru/game/prey">
               <span class="thumb" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/480490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Prey</span>
@@ -261,35 +261,35 @@
                 <span class="sub">23–24 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="mutant year zero: road to eden"><a class="row" href="/game/mutant-year-zero-road-to-eden">
+            <li data-name="mutant year zero: road to eden"><a class="row" href="/ru/game/mutant-year-zero-road-to-eden">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/760060/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Mutant Year Zero: Road to Eden</span>
                 <span class="sub">22–23 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="second extinction™"><a class="row" href="/game/second-extinction">
+            <li data-name="second extinction™"><a class="row" href="/ru/game/second-extinction">
               <span class="thumb" aria-hidden="true">S<img src="https://cdn2.unrealengine.com/egs-secondextinction-systemicreaction-s1-2560x1440-5e63bed41497.jpg?h=270&amp;w=480&amp;resize=1" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Second Extinction™</span>
                 <span class="sub">21–22 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="loop hero"><a class="row" href="/game/loop-hero">
+            <li data-name="loop hero"><a class="row" href="/ru/game/loop-hero">
               <span class="thumb" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Loop Hero</span>
                 <span class="sub">20–21 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the vanishing of ethan carter"><a class="row" href="/game/the-vanishing-of-ethan-carter">
+            <li data-name="the vanishing of ethan carter"><a class="row" href="/ru/game/the-vanishing-of-ethan-carter">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/258520/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Vanishing of Ethan Carter</span>
                 <span class="sub">19–20 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="remnant: from the ashes"><a class="row" href="/game/remnant-from-the-ashes">
+            <li data-name="remnant: from the ashes"><a class="row" href="/ru/game/remnant-from-the-ashes">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/617290/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Remnant: From the Ashes</span>
@@ -353,7 +353,7 @@
                 <span class="sub">25 нояб. – 2 дек. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="thehunter: call of the wild™"><a class="row" href="/game/thehunter-call-of-the-wild">
+            <li data-name="thehunter: call of the wild™"><a class="row" href="/ru/game/thehunter-call-of-the-wild">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">theHunter: Call of the Wild™</span>
@@ -374,7 +374,7 @@
                 <span class="sub">18–25 нояб. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="never alone (kisima ingitchuna)"><a class="row" href="/game/never-alone-kisima-ingitchuna">
+            <li data-name="never alone (kisima ingitchuna)"><a class="row" href="/ru/game/never-alone-kisima-ingitchuna">
               <span class="thumb" aria-hidden="true">N<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/295790/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Never Alone (Kisima Ingitchuna)</span>
@@ -453,14 +453,14 @@
             <span class="count">7 игр</span>
           </summary>
           <ul>
-            <li data-name="europa universalis iv"><a class="row" href="/game/europa-universalis-iv">
+            <li data-name="europa universalis iv"><a class="row" href="/ru/game/europa-universalis-iv">
               <span class="thumb" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Europa Universalis IV</span>
                 <span class="sub">30 сент. – 7 окт. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the escapists"><a class="row" href="/game/the-escapists">
+            <li data-name="the escapists"><a class="row" href="/ru/game/the-escapists">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298630/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Escapists</span>
@@ -538,21 +538,21 @@
                 <span class="sub">19–26 авг. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="rebel galaxy"><a class="row" href="/game/rebel-galaxy">
+            <li data-name="rebel galaxy"><a class="row" href="/ru/game/rebel-galaxy">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/290300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Rebel Galaxy</span>
                 <span class="sub">12–19 авг. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="a plague tale: innocence"><a class="row" href="/game/a-plague-tale-innocence">
+            <li data-name="a plague tale: innocence"><a class="row" href="/ru/game/a-plague-tale-innocence">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/752590/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">A Plague Tale: Innocence</span>
                 <span class="sub">5–12 авг. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="minit"><a class="row" href="/game/minit">
+            <li data-name="minit"><a class="row" href="/ru/game/minit">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/609490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Minit</span>
@@ -581,7 +581,7 @@
                 <span class="sub">29 июл. – 5 авг. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="defense grid: the awakening"><a class="row" href="/game/defense-grid-the-awakening">
+            <li data-name="defense grid: the awakening"><a class="row" href="/ru/game/defense-grid-the-awakening">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/18500/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Defense Grid: The Awakening</span>
@@ -602,7 +602,7 @@
                 <span class="sub">15–22 июл. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="offworld trading company"><a class="row" href="/game/offworld-trading-company">
+            <li data-name="offworld trading company"><a class="row" href="/ru/game/offworld-trading-company">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Offworld Trading Company</span>
@@ -638,7 +638,7 @@
             <span class="count">7 игр</span>
           </summary>
           <ul>
-            <li data-name="horizon chase turbo"><a class="row" href="/game/horizon-chase-turbo">
+            <li data-name="horizon chase turbo"><a class="row" href="/ru/game/horizon-chase-turbo">
               <span class="thumb" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Horizon Chase Turbo</span>
@@ -666,7 +666,7 @@
                 <span class="sub">17–24 июн. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="control"><a class="row" href="/game/control">
+            <li data-name="control"><a class="row" href="/ru/game/control">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Control</span>
@@ -731,14 +731,14 @@
             <span class="count">8 игр</span>
           </summary>
           <ul>
-            <li data-name="idle champions of the forgotten realms"><a class="row" href="/game/idle-champions-of-the-forgotten-realms">
+            <li data-name="idle champions of the forgotten realms"><a class="row" href="/ru/game/idle-champions-of-the-forgotten-realms">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/627690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Idle Champions of the Forgotten Realms</span>
                 <span class="sub">29 апр. – 6 мая 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="alien: isolation"><a class="row" href="/game/alien-isolation">
+            <li data-name="alien: isolation"><a class="row" href="/ru/game/alien-isolation">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Alien: Isolation</span>
@@ -809,7 +809,7 @@
                 <span class="sub">18–25 мар. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="surviving mars"><a class="row" href="/game/surviving-mars">
+            <li data-name="surviving mars"><a class="row" href="/ru/game/surviving-mars">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Surviving Mars</span>
@@ -859,14 +859,14 @@
                 <span class="sub">11–18 февр. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="for the king"><a class="row" href="/game/for-the-king">
+            <li data-name="for the king"><a class="row" href="/ru/game/for-the-king">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/527230/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">For the King</span>
                 <span class="sub">4–11 февр. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="metro last light redux"><a class="row" href="/game/metro-last-light-redux">
+            <li data-name="metro last light redux"><a class="row" href="/ru/game/metro-last-light-redux">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287390/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Metro Last Light Redux</span>
@@ -888,7 +888,7 @@
                 <span class="sub">28 янв. – 4 февр. 2021 г.</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="galactic civilizations iii"><a class="row" href="/game/galactic-civilizations-iii">
+            <li data-name="galactic civilizations iii"><a class="row" href="/ru/game/galactic-civilizations-iii">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/226860/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Galactic Civilizations III</span>
@@ -928,7 +928,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

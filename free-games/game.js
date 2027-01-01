@@ -2,7 +2,9 @@
 // data.js), for people searching "is <game> free on Epic". It answers that first, then lists every
 // time the game was free, from data.json, and what the game is (game-info.js). build.js writes
 // them on every run, so a new giveaway of the game shows up on its page the day it's added.
-const { esc, dateRange, money, resized, STYLE, SITE, yearPath } = require("./page");
+const { esc, dateRange, money, resized, alternates, STYLE, SITE, yearPath } = require("./page");
+const i18n = require("./i18n");
+const { G } = require("./game-i18n");
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
@@ -11,58 +13,55 @@ const clean = (title) => title.replace(/[®™]/g, "").replace(/\s+/g, " ").trim
 
 const longDate = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-const times = (n) => (n === 2 ? "twice" : `${n} times`);
+// Dates and prices in the page's language (English keeps page.js's).
+const rangeIn = (g, lang) => (lang === "en" ? dateRange(g) : i18n.dateRange(lang, g));
+const moneyIn = (g, lang) => (lang === "en" ? money(g) : i18n.money(lang, g));
+const longIn = (iso, lang) => (lang === "en" ? longDate(iso) : i18n.longDate(lang, new Date(iso)));
 
-function length(g) {
+function length(g, lang = "en") {
   if (!g.free_until) return "";
-  const days = Math.max(1, Math.round((new Date(g.free_until) - new Date(g.free_from)) / 864e5));
-  return days === 1 ? "1 day" : `${days} days`;
+  return G[lang].days(Math.max(1, Math.round((new Date(g.free_until) - new Date(g.free_from)) / 864e5)));
 }
 
 // The longest wait between two giveaways, in whole months ("" if under a month).
-function longestGap(giveaways) {
+function longestGap(giveaways, lang = "en") {
   let longest = 0;
   for (let i = 1; i < giveaways.length; i++) {
     longest = Math.max(longest, new Date(giveaways[i - 1].free_from) - new Date(giveaways[i].free_until || giveaways[i].free_from));
   }
   const months = Math.floor(longest / (30.44 * 864e5));
-  if (months >= 24) return `over ${Math.floor(months / 12)} years`;
-  return months >= 1 ? `${months} ${months === 1 ? "month" : "months"}` : "";
+  if (months >= 24) return G[lang].years(Math.floor(months / 12));
+  return months >= 1 ? G[lang].months(months) : "";
 }
 
 // The answer to "is it free on Epic?" now. A page only changes when the list does, so a "yes"
 // also carries what to say once that giveaway is over (the script at the bottom swaps it in).
-function answer(page, now) {
+function answer(page, now, lang = "en") {
+  const w = G[lang];
   const name = esc(clean(page.title));
   const [latest] = page.giveaways;
   const past = page.giveaways.filter((g) => new Date(g.free_from) <= now);
-  const notNow = (list) =>
-    `<strong>Not right now.</strong> Epic has given ${name} away for free ${times(list.length)}, most recently ${esc(dateRange(list[0]))}.`;
-  if (new Date(latest.free_from) > now)
-    return `<p class="answer"><strong>Not yet, but it will be.</strong> Epic is giving ${name} away for free, ${esc(dateRange(latest))}. Claim it then and it's yours to keep.</p>`;
+  const notNow = (list) => w.notNow(name, list.length, esc(rangeIn(list[0], lang)));
+  if (new Date(latest.free_from) > now) return `<p class="answer">${w.notYet(name, esc(rangeIn(latest, lang)))}</p>`;
   if (!latest.free_until || new Date(latest.free_until) > now)
-    return `<p class="answer" data-until="${latest.free_until || ""}"><strong>Yes, it's free right now</strong>${latest.free_until ? `, until ${esc(longDate(latest.free_until))}` : ""}. Claim it on the Epic Games Store and it's yours to keep. This is the ${ordinal(page.giveaways.length)} time Epic has given it away.</p>
+    return `<p class="answer" data-until="${latest.free_until || ""}">${w.yes(latest.free_until ? esc(longIn(latest.free_until, lang)) : "")} ${w.yesMore(page.giveaways.length)}</p>
       <p class="answer" data-after hidden>${notNow(past)}</p>`;
   return `<p class="answer">${notNow(past)}</p>`;
 }
 
-const ordinal = (n) => {
-  const words = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
-  return words[n] || `${n}th`;
-};
-
 // One giveaway: its dates, how long it lasted, and a link to that month on its year's list.
-function giveawayRow(g, linkYears) {
+function giveawayRow(g, linkYears, lang = "en") {
   const from = new Date(g.free_from);
   const y = from.getUTCFullYear();
-  const when = esc(dateRange(g));
-  const label = linkYears.includes(y) ? `<a href="${yearPath(y)}#${MONTHS[from.getUTCMonth()]}-${y}">${when}</a>` : when;
-  const details = [length(g), money(g) && `normally ${money(g)}`].filter(Boolean).join(" · ");
+  const when = esc(rangeIn(g, lang));
+  const label = linkYears.includes(y) ? `<a href="${i18n.LANGS[lang].prefix}${yearPath(y)}#${MONTHS[from.getUTCMonth()]}-${y}">${when}</a>` : when;
+  const details = [length(g, lang), moneyIn(g, lang) && G[lang].normally(moneyIn(g, lang))].filter(Boolean).join(" · ");
   return `
           <li><span class="name">${label}</span>${details ? `<span class="sub">${esc(details)}</span>` : ""}</li>`;
 }
 
-function structuredData(page, url, title, description, storeUrl, about) {
+function structuredData(page, url, title, description, storeUrl, about, lang = "en") {
+  const t = i18n.LANGS[lang];
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -72,7 +71,7 @@ function structuredData(page, url, title, description, storeUrl, about) {
         url,
         name: title,
         description,
-        inLanguage: "en",
+        inLanguage: t.hreflang,
         isPartOf: { "@id": `${SITE}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         about: {
@@ -88,8 +87,8 @@ function structuredData(page, url, title, description, storeUrl, about) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Free games", item: `${SITE}/free-games` },
+          { "@type": "ListItem", position: 1, name: t.home, item: `${SITE}${t.prefix}/` },
+          { "@type": "ListItem", position: 2, name: t.freeGames, item: `${SITE}${t.prefix}/free-games` },
           { "@type": "ListItem", position: 3, name: clean(page.title), item: url },
         ],
       },
@@ -130,48 +129,51 @@ const GAME_STYLE = `<style>
 // wider screens (3 across).
 const OTHERS = 6;
 
-const monthYear = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const monthYear = (iso, lang = "en") => new Date(iso).toLocaleDateString(i18n.LANGS[lang].locale, { month: "short", year: "numeric", timeZone: "UTC" });
+
+// The game's description in the page's language, or the English one (and whether it's English).
+function describe(entry, lang) {
+  const local = lang !== "en" && entry?.t?.[lang];
+  return { text: local || entry?.description || "", english: lang !== "en" && !local };
+}
 
 // One of the other repeat games: its picture, name, the start of its description, and when it was free.
-function card(p, info, now) {
+function card(p, info, now, lang = "en") {
+  const w = G[lang];
   const name = clean(p.title);
   const image = p.giveaways.find((g) => g.image)?.image;
   const letter = esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   const past = p.giveaways.filter((g) => new Date(g.free_from) <= now);
-  const blurb = info[p.slug]?.description;
+  const blurb = describe(info[p.slug], lang);
   return `
-        <a class="card" href="${p.path}">
+        <a class="card" href="${i18n.LANGS[lang].prefix}${p.path}">
           <span class="pic" aria-hidden="true">${letter}${image ? `<img src="${esc(resized(image, 480))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
           <span class="body">
-            <span class="title">${esc(name)}</span>${blurb ? `
-            <span class="blurb">${esc(blurb)}</span>` : ""}
-            <span class="when">Free ${times(p.giveaways.length)}${past.length ? ` · last ${esc(monthYear(past[0].free_from))}` : ""}</span>
+            <span class="title">${esc(name)}</span>${blurb.text ? `
+            <span class="blurb"${blurb.english ? ' lang="en"' : ""}>${esc(blurb.text)}</span>` : ""}
+            <span class="when">${esc(w.freeTimes(p.giveaways.length))}${past.length ? esc(w.last(monthYear(past[0].free_from, lang))) : ""}</span>
           </span>
         </a>`;
 }
 
-function render(page, pages, now, linkYears, info = {}) {
+// In English or another language (game-i18n.js), at /<prefix>/game/<slug>.
+function render(page, pages, now, linkYears, info = {}, lang = "en") {
+  const t = i18n.LANGS[lang];
+  const w = G[lang];
   const name = clean(page.title);
   const n = page.giveaways.length;
-  const url = `${SITE}${page.path}`;
+  const url = `${SITE}${t.prefix}${page.path}`;
   const store = page.giveaways.find((g) => g.url && !/\/home$/.test(g.url))?.url || "";
   const image = page.giveaways.find((g) => g.image)?.image || "";
   const price = page.giveaways.find((g) => g.original_price);
-  const gap = longestGap(page.giveaways);
+  const gap = longestGap(page.giveaways, lang);
   const about = info[page.slug]?.description ? info[page.slug] : null;
-  const by = about
-    ? [
-        about.developer && `By ${about.developer}`,
-        about.publisher && about.publisher !== about.developer && `published by ${about.publisher}`,
-      ].filter(Boolean).join(", ")
-    : "";
-  const from = about?.source === "steam" ? "Steam" : "the Epic Games Store";
+  const text = describe(about, lang);
+  const by = about ? w.by(about.developer, about.publisher !== about.developer && about.publisher) : "";
+  const arrow = t.dir === "rtl" ? "&larr;" : "&rarr;";
 
-  const title = `Is ${name} Free on Epic Games? All ${n} Giveaway Dates`;
-  const description = `${name} has been free on the Epic Games Store ${times(n)}: ${page.giveaways
-    .slice(0, 3)
-    .map(dateRange)
-    .join("; ")}${n > 3 ? " and more" : ""}. Whether it's free now, and every date Epic gave it away.`;
+  const title = w.title(name, n);
+  const description = w.description(name, n, page.giveaways.slice(0, 3).map((g) => rangeIn(g, lang)).join("; "), n > 3);
 
   // The games after this one, newest giveaway first (wrapping round), so each page links to
   // different ones and together they link to every game page.
@@ -181,7 +183,7 @@ function render(page, pages, now, linkYears, info = {}) {
 
   return `<!DOCTYPE html>
 <!-- Generated by free-games/build.js and free-games/game.js. Edit those, not this file. -->
-<html lang="en">
+<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -193,7 +195,9 @@ function render(page, pages, now, linkYears, info = {}) {
     <meta property="og:url" content="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Epic Free Games Mail" />
+    <meta property="og:locale" content="${t.og}" />
     <link rel="canonical" href="${url}" />
+    ${alternates(page.path)}
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -206,49 +210,50 @@ function render(page, pages, now, linkYears, info = {}) {
     <link href="/styles/nav.css" rel="stylesheet" />
     ${STYLE}
     ${GAME_STYLE}
-    ${structuredData(page, url, title, description, store, about)}
+    ${structuredData(page, url, title, description, store, about, lang)}
   </head>
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/free-games">All free games</a>
-          <a href="/advertise">Advertise</a>
-          <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
+          <a href="${t.prefix}/free-games">${esc(t.navAll)}</a>
+          <a class="site-nav-advertise" href="/advertise"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.navAdvertise)}</a>
+          <a class="site-nav-cta" href="${t.prefix}/#subscribe">${esc(t.navSubscribe)}</a>
+          ${i18n.switcher(page.path, lang)}
         </div>
       </div>
     </nav>
     <main>
-      <h1>Is ${esc(name)} free on Epic Games?</h1>
-      ${answer(page, now)}
+      <h1>${esc(w.h1(name))}</h1>
+      ${answer(page, now, lang)}
       ${image ? `<img class="hero" src="${esc(resized(image, 640))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
-      ${about ? `<p class="about">${esc(about.description)}</p>
-      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from ${from}.</p>` : ""}
-      ${price ? `<p>Normally ${esc(money(price))} on the Epic Games Store.</p>` : ""}
-      ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">See ${esc(name)} on the Epic Games Store <span aria-hidden="true">&rarr;</span></a>` : ""}
+      ${about ? `<p class="about"${text.english ? ' lang="en"' : ""}>${esc(text.text)}</p>
+      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from[about.source === "steam" ? "steam" : "epic"])}</p>` : ""}
+      ${price ? `<p>${esc(w.normallyOn(moneyIn(price, lang)))}</p>` : ""}
+      ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">${esc(w.seeOn(name))} <span aria-hidden="true">${arrow}</span></a>` : ""}
 
-      <h2>Every time ${esc(name)} was free on Epic</h2>
-      <ul class="dates">${page.giveaways.map((g) => giveawayRow(g, linkYears)).join("")}
+      <h2>${esc(w.everyTime(name))}</h2>
+      <ul class="dates">${page.giveaways.map((g) => giveawayRow(g, linkYears, lang)).join("")}
       </ul>
 
-      <h2>Will it be free again?</h2>
-      <p>Epic doesn't say which games it will give away again, or when. It has given ${esc(name)} away ${times(n)}${gap ? `, and the longest wait between two of those was ${gap}` : ""}. Each week's free games go live on Thursday at 11 AM Eastern, and the next week's are shown at the same time, so you get about a week's notice.</p>
+      <h2>${esc(w.againTitle)}</h2>
+      <p>${esc(w.again(name, n, gap))}</p>
 
       <div class="signup">
-        <p><strong>Want to know when it's free again?</strong></p>
-        <p>Epic Free Games Mail emails you every Thursday with that week's free games, so you won't miss it.</p>
-        <a href="/#subscribe">Sign up for free &rarr;</a>
+        <p><strong>${esc(w.signupTitle)}</strong></p>
+        <p>${esc(w.signupText)}</p>
+        <a href="${t.prefix}/#subscribe">${esc(t.signupLink)} ${arrow}</a>
       </div>
 
-      <h2>Other games Epic gave away more than once</h2>
-      <div class="others">${others.map((p) => card(p, info, now)).join("")}
+      <h2>${esc(w.othersTitle)}</h2>
+      <div class="others">${others.map((p) => card(p, info, now, lang)).join("")}
       </div>
-      <p class="also"><a href="/free-games">See every free game since 2018</a></p>
+      <p class="also"><a href="${t.prefix}/free-games">${esc(w.seeEvery)}</a></p>
 
       <footer>
-        Dates and images from the Epic Games Store, some descriptions from Steam. Not affiliated with Epic Games or Valve.
-        <a href="/privacy-policy">Privacy Policy</a>
+        ${esc(w.footer)}
+        <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.privacy)}</a>
       </footer>
     </main>
     <script>

@@ -80,7 +80,7 @@ function row(g, now, pages, lang = "en") {
   const search = esc(g.title.toLowerCase());
   if (page)
     return `
-            <li data-name="${search}"><a class="row" href="${page.path}">${inner}
+            <li data-name="${search}"><a class="row" href="${t.prefix}${page.path}">${inner}
               <span class="go" aria-hidden="true">&rarr;</span></a></li>`;
   return g.url
     ? `
@@ -386,7 +386,7 @@ ${sections}
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

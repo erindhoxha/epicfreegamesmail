@@ -3,7 +3,18 @@
     "description": "Follow the grim tale of young Amicia and her little brother Hugo, in a heartrending journey through the darkest hours of history. Hunted by Inquisition soldiers and surrounded by unstoppable swarms of rats, they will come to know and trust each other.",
     "developer": "Asobo Studio",
     "publisher": "Focus Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Sigue la lúgubre historia de la joven Amicia y su hermano pequeño Hugo en un viaje por los momentos más oscuros de la historia. Perseguidos por la Inquisición y rodeados de imparables enjambres de ratas, aprenderán a entenderse y a confiar el uno en el otro.",
+      "pt-br": "Acompanhe a soturna história da jovem Amicia e seu irmãozinho Hugo em uma angustiante jornada pelas horas mais sombrias da história. Caçados por soldados da Inquisição e cercados por enxames inexoráveis de ratos, eles terão que aprender a confiar um no outro.",
+      "de": "Folge den Spuren der jungen Amicia und ihres kleinen Bruders Hugo auf ihrer erschütternden Reise durch die dunkelste Zeit in der Geschichte Europas. Verfolgt von der Inquisition und von erbarmungslosen Rattenschwärmen umgeben müssen sie lernen, sich gegenseitig zu verstehen und zu vertrauen.",
+      "tr": "Tarihin en karanlık zamanlarında geçen yürek burkan bir yolculukta, genç Amicia ve küçük kardeşi Hugo'nun kasvetli hikâyesini takip et. Peşlerindeki Engizisyon askerlerinden kaçan ve etrafları durdurulamaz fare sürüleriyle çevrili iki kardeş birbirlerini daha iyi tanıyıp birbirlerine güvenecekler.",
+      "pl": "Poznaj ponurą historię Amicii oraz jej młodszego brata Hugo podczas rozdzierającej serce podróży w najczarniejszej godzinie ludzkości. Ścigani przez żołnierzy Inkwizycji i zewsząd otoczeni przez dzikie hordy szczurów, zbliżą się do siebie i zbudują wzajemne zaufanie.",
+      "ru": "Отправляйтесь в путешествие вместе с Амицией и её младшим братом Гуго. Преследуемые Инквизицией и ордами крыс, дети пытаются найти своё место в жестоком мире средневековой Франции.",
+      "ar": "تابع الحكاية القاتمة للصغيرة Amicia وأخوها الصغير Hugo، في رحلة مؤلمة عبر أحلك ساعات التاريخ. سيطاردهم جنود محاكم التفتيش وتحيط بهم أسراب لا يمكن إيقافها من الفئران، وسوف يتعرفون على بعضهما البعض ويثقان في بعضهما.",
+      "zh": "跟随阿米西亚和她年幼的弟弟雨果的步伐，踏上一段穿越历史至暗时刻的心碎旅程，了解其背后的可怕故事。一面是宗教审判所士兵的追捕，一面是蜂拥不可挡的鼠群，两人受到前后夹击围堵。在这个过程中，阿米西亚与雨果逐渐了解、信任了彼此。",
+      "ja": "歴史上最も暗い時代に起きた、切ない旅がここに。少女Amiciaとその弟Hugoが織りなす、険しい物語を体験しましょう。追っ手は宗教裁判の兵士たち、周囲は手の付けられないネズミだらけ。彼らは旅を通して絆と信頼を深めます。"
+    }
   },
   "abzu": {
     "checked": "2027-01-01"
@@ -12,349 +23,995 @@
     "description": "Discover the true meaning of fear in Alien: Isolation, a survival horror set in an atmosphere of constant dread and mortal danger… Created using the CATHODE™ engine.",
     "developer": "Creative Assembly",
     "publisher": "SEGA",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Descubre el horror en Alien: Isolation, un juego de terror y supervivencia en un mundo de constantes amenazas y peligros mortales. Creado con el motor de juego CATHODE™.",
+      "pt-br": "Descubra o verdadeiro significado do medo em Alien: Isolation, um jogo de horror e sobrevivência ambientado em uma atmosfera de medo constante e perigo mortal… Criado com CATHODE™ engine.",
+      "de": "Entdecke die wahre Bedeutung von Furcht mit Alien: Isolation, einem Survival Horror mit einer Atmosphäre aus ständigem Grauen und allgegenwärtiger Lebensgefahr … Mit der CATHODE™ Engine erstellt.",
+      "tr": "Her anı dehşet ve ölüm tehlikesiyle dolu bir hayatta kalma-korku oyunu olan Alien: Isolation ile korkunun gerçek anlamını keşfedin… CATHODE™ motoru kullanılarak oluşturulmuştur.",
+      "pl": "Odkryj prawdziwe oblicze strachu w grze Obcy: Izolacja, survival horrorze, w którym panuje atmosfera ciągłego przerażenia i śmiertelnego zagrożenia… Stworzono przy użyciu silnika CATHODE™.",
+      "ru": "Ощутите подлинный страх в мире Alien: Isolation — триллере с атмосферой ужаса и смертельной угрозы. Создано на базе CATHODE™.",
+      "ar": "اكتشف المعنى الحقيقي للخوف في Alien: Isolation، لعبة رعب هدفها النجاة بحياتك وتدور أحداثها في مناخ من الفزع الدائم وخطر الموت… تم إنشاؤها باستخدام محرك CATHODE™‎.",
+      "zh": "在《Alien: Isolation》这款以持续恐惧和致命危险气氛为背景的生存恐怖游戏中，发掘恐惧的真正意义。使用 CATHODE™ 引擎打造。",
+      "ja": "絶え間ない不安と死の危険の気配が迫る『Alien: Isolation』で真の恐怖を味わおう。CATHODE™エンジンで制作。"
+    }
   },
   "ark-survival-evolved": {
     "description": "Stranded on the shores of a mysterious island, you must learn to survive. Use your cunning to kill or tame the primeval creatures roaming the land, and encounter other players to survive, dominate… and escape!",
     "developer": "Studio Wildcard",
     "publisher": "Snail Games USA",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Despiertas en la orilla de una isla misteriosa en la que debes aprender a sobrevivir. Usa tu astucia para matar o domar a las criaturas primitivas que vagan por el lugar. Encuéntrate con otros jugadores para sobrevivir, ejercer el dominio… ¡y escapar!",
+      "pt-br": "Isolado na costa de uma ilha misteriosa, você precisa aprender a sobreviver. Use a sua astúcia para matar ou domar as criaturas primitivas que vagam pela área e encontre outros jogadores para sobreviver, dominar… e escapar!",
+      "de": "Du bist an der Küste einer geheimnisvollen Insel gestrandet und musst lernen, zu überleben. Stelle dich geschickt an, um die urzeitlichen Kreaturen, die das Land durchstreifen, zu töten oder zu zähmen, und finde andere Spieler, um zu überleben, zu dominieren … und zu entkommen!",
+      "tr": "Gizemli bir adanın kıyılarında mahsur kaldın ve hayatta kalmayı öğrenmek zorundasın. Bölgede dolaşan ilkel yaratıkları öldürmek veya evcilleştirmek için zekânı konuştur; hayatta kalmak, üstünlük kurmak ve kaçmak için diğer oyuncularla karşılaş!",
+      "pl": "Zdany na własne siły u brzegu tajemniczej wyspy, musisz nauczyć się, jak przetrwać. Wykorzystaj swoją przebiegłość, aby zabić lub oswoić pradawne stworzenia żyjące na wyspie oraz spotkaj się z innymi graczami, aby przetrwać, dominować… i uciec!",
+      "ru": "Вас выбросило на берег таинственного острова, где вам придётся научиться выживать. Используйте свою хитрость, чтобы убивать или приручать первобытных существ, населяющих остров, и объединяйтесь с другими игроками, чтобы выживать, властвовать… и сбежать отсюда!",
+      "ar": "بعد أن تقطعت بك السُبل على شواطئ جزيرة غامضة، لا بد وأن تتعلم كيفية البقاء على قيد الحياة. استخدم دهائك لقتل المخلوقات البدائية التي تجوب الأرض أو لترويضها، وواجه لاعبين آخرين من أجل البقاء على قيد الحياة، والهيمنة… والهروب!",
+      "zh": "你被困在一座神秘之岛上，必须学会生存。 善用自己的精明和智慧，猎杀或驯服岛上漫游的原始生物，与其他玩家互动、竞争和厮杀，生存下来，称霸一方……并逃出生天！",
+      "ja": "謎の島の海岸に座礁したプレイヤーは、生き残るための術を学ばねばなりません。 知恵を絞って島を歩き回る太古の生き物を殺すか、あるいはそれらを手なずけましょう。また他のプレイヤーと出会い、生き残り、支配し… 最終的に脱出するのです！"
+    }
   },
   "astrea-six-sided-oracles": {
     "description": "Astrea is a DICE-deck-building roguelike that flips the script on deckbuilders by using dice instead of cards and a unique dual “damage” system: Purification vs Corruption. Build a dice pool strong enough to purify Astrea's out-of-control corruption and save the Star System.",
     "developer": "Little Leo Games",
     "publisher": "Akupara Games",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Astrea es un roguelike de construcción de mazos con DADOS que cambia las reglas de este tipo de juegos al usar dados en vez de cartas y un sistema de «daño» dual: Purificación contra Corrupción. Crea una reserva de dados para purificar la corrupción desbocada de Astrea y salvar el sistema estelar.",
+      "pt-br": "Astrea é um jogo roguelike que dá uma nova cara para a construção de decks usando dados em vez de cartas com um sistema de \"danos\" duplo exclusivo: Purificação x Corrupção. Faça uma Pool de Dados forte para purificar a corrupção que tomou Astrea e salve o sistema estelar.",
+      "de": "Astrea ist ein Deckbuilding-Roguelike mit WÜRFELN, das durch Würfel statt Karten und ein einmaliges duales „Schaden“-System hervorsticht: Läuterung kontra Verderbnis. Stelle einen starken Würfelvorrat zusammen, um Astreas ausufernde Verderbnis zu läutern und das Sternensystem zu retten.",
+      "tr": "",
+      "pl": "",
+      "ru": "Astrea — новинка в жанре roguelike c уникальными особенностями: здесь два вида урона: очищение и скверна, а еще вместо карт разыгрываются кубики. Соберите мощные кубики, чтобы очистить Астрею от скверны и спасти звездную систему.",
+      "ar": "",
+      "zh": "《阿斯特赖亚》是一款骰子构筑元素的类Rogue游戏，在卡牌构筑的基础上进行改造，使用骰子代替卡牌，并引入独特的双重“伤害”系统：净化与腐化。构筑强力的骰子池，控制腐化蔓延，净化阿斯特赖亚，拯救整个星系。",
+      "ja": "まったく新しいダイス＆デッキ構築型ローグライクゲーム『Astrea』。本作ではカードの代わりにダイスを使い、「浄化」と「堕落」という独自のデュアルダメージシステムを採用。強力なダイスデッキを構築し、アストレアの腐敗を浄化して星々を救え！"
+    },
+    "steamApp": "1755830"
   },
   "beyond-blue": {
     "description": "Beyond Blue is a single-player narrative adventure that takes you deep into our planet’s beating blue heart. Explore the awesome wonder and unbounded mystery that exists within the world’s ocean.",
     "developer": "E-Line Media",
     "publisher": "E-Line Media",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Beyond Blue es una aventura narrativa para un jugador que te lleva a las profundidades del corazón azul que late en nuestro planeta. Explora la maravilla, el asombro y el ilimitado misterio de los océanos del mundo.",
+      "pt-br": "Beyond Blue é uma aventura narrativa para um jogador que leva você ao fundo do coração azul e pulsante do nosso planeta. Explore o mistério infinito e as maravilhas incríveis que existem no oceano.",
+      "de": "Beyond Blue ist ein erzählerisches Einzelspieler-Abenteuer, das dich tief in das pulsierende blaue Herz unseres Planeten führt. Entdecke die unglaublichen Wunder und unendlichen Geheimnisse des Ozeans.",
+      "tr": "Beyond Blue, seni gezegenimizin küt küt atan mavi kalbinin derinliklerine götüren anlatı odaklı tek kişilik bir macera oyunudur. Dünyanın okyanusunda yer alan göz alıcı harikaları ve ucu bucağı olmayan gizemleri keşfet.",
+      "pl": "Beyond Blue to jednoosobowa narracyjna przygoda, która zabierze Cię w głąb bijącego błękitnego serca naszej planety. Odkryj zapierające dech w piersiach cuda oraz niezgłębione tajemnice, jakie skrywa ocean.",
+      "ru": "Beyond Blue — это однопользовательская игра в стиле приключенческого повествования, где мы оказываемся в пульсирующем голубом сердце нашей планеты. Исследуйте нескончаемые чудесные тайны, скрытые в мировом океане.",
+      "ar": "Beyond Blue هي مغامرة سرد روائي للاعب فردي تأخذك إلى أعماق القلب الأزرق النابض لكوكبنا. اكتشف العجائب الرائعة والغموض اللامحدود الموجود داخل محيطات هذا العالم.",
+      "zh": "《Beyond Blue》是一款单人叙事性冒险游戏，它将带你进入我们星球的跃动蓝色心脏。体验世界的海洋之下隐藏着的绚丽美景与无穷神秘。",
+      "ja": "『Beyond Blue』は、この惑星の脈打つ青い海を探求する、ストーリー志向のシングルプレイヤーアドベンチャーゲーム。世界の海に存在する素晴らしい不思議と無限の謎を探ろう。"
+    }
   },
   "bloons-td-6": {
     "description": "The Bloons are back and better than ever! Get ready for a massive 3D tower defense game designed to give you hours and hours of the best strategy gaming available.",
     "developer": "Ninja Kiwi",
     "publisher": "Ninja Kiwi",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "El exitoso juego de defensa de torres",
+      "pt-br": "Incrível Jogo de Defesa de Torres",
+      "de": "Extrem erfolgreiches Tower Defense Game",
+      "tr": "Müthiş Başarılı Atıcı Savunması Oyunu",
+      "pl": "Gra Smash Hit Tower Defense",
+      "ru": "Игра-боевик в стиле «оборона крепости»",
+      "ar": "",
+      "zh": "精彩纷呈的塔防游戏",
+      "ja": "大ヒットのタワーディフェンスゲーム"
+    },
+    "steamApp": "960090"
   },
   "breathedge": {
     "description": "Survive in outer space! Together with your immortal chicken, discover the truth behind your sudden spaceship crash. Craft tools, pilot vehicles, and even control space stations to survive and explore the wreckage.",
     "developer": "RedRuins Softworks",
     "publisher": "HypeTrain Digital",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "¡Sobrevive en el espacio abierto! Descubre la verdad oculta tras el repentino accidente de tu nave espacial junto con tu pollo inmortal. Construye herramientas, pilota vehículos e incluso controla estaciones espaciales para sobrevivir y explorar los escombros.",
+      "pt-br": "Sobreviva no espaço aberto! Com sua galinha imortal, descubra a verdade por trás da pane repentina da sua nave. Fabrique ferramentas, pilote veículos e até controle estações espaciais para sobreviver e explorar os destroços.",
+      "de": "Überlebe im offenen Weltraum! Entdecke zusammen mit deinem unsterblichen Huhn die Wahrheit hinter deinem plötzlichen Raumschiffunfall. Stelle Werkzeuge her, lenke Fahrzeuge und steuere sogar Raumstationen, um zu überleben und das Wrack zu erkunden.",
+      "tr": "Açık uzayda hayatta kal! Ölümsüz tavuğunla birlikte, apansız uzay gemisi kazasının ardındaki gerçeği ortaya çıkar. Hayatta kalmak ve enkazı keşfetmek için araçlar üret, taşıtları kullan ve hatta uzay istasyonlarını kontrol et.",
+      "pl": "Przetrwaj w próżni kosmicznej! Wspólnie z nieśmiertelnym kurczakiem odkryj tajemnicę katastrofy statku kosmicznego. Twórz narzędzia, pilotuj pojazdy i zarządzaj stacjami kosmicznymi, aby przetrwać i zbadać wrak.",
+      "ru": "Выживайте в открытом космосе! Вместе со своим бессмертным цыплёнком узнайте правду о внезапной катастрофе космического корабля. Создавайте инструменты, пилотируйте транспортные средства и даже управляйте космическими станциями, чтобы выжить и исследовать обломки.",
+      "ar": "انجُ بحياتك في الفضاء المفتوح! تعاون مع دجاجتك الخالدة، واكتشف الحقيقة خلف تحطم سفينة الفضاء المفاجئ. اصنع الأدوات، وقُد المركبات، وتحكم في المحطات الفضائية لتنجو بحياتك وتستكشف الحطام.",
+      "zh": "在外太空生存下来！和永生鸡一起，发现突如其来太空船事故背后隐藏的真相。打造工具，驾驶载具，控制整个空间站，生存下来并探索残骸。",
+      "ja": "広大な宇宙で生き延びよう！不死身のニワトリと一緒に、宇宙船の突然の事故の裏に隠された真実を解き明かしましょう。道具を作り、ビークルを操縦し、宇宙ステーションを管理して、生き延び、難破船を探検しましょう。"
+    }
   },
   "cat-quest": {
     "description": "The multi award-winning Action RPG. Some say 'Diablo with Cats' others a 'Super-cute Skyrim', whatever your take, Cat Quest's loot-fuelled cat-venture is as beautifully crafted, as its combat and magic are ultra-satisfying. Universally adored by critics - it'll have you purring for joy!",
     "developer": "The Gentlebros",
     "publisher": "Kepler Interactive",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Cat Quest es un RPG de mundo abierto ambientado en el gatupendo mundo de los felinos. Tras las huellas de tu hermana gatuestrada, te abalanzarás sobre el vasto territorio de Felinia: un mundo creado al estilo de los mapas de antaño y rrrepleto de gatásticos personajes, historias y humor.",
+      "pt-br": "Um RPG de ação multipremiado. A miauventura cheia de tesouros de Cat Quest está repleta de batalhas e magias maravilhosamente elaboradas. Este jogo universalmente adorado pelos críticos vai fazer você ronronar de alegria!",
+      "de": "Cat Quest ist ein Open World RPG, das in der pfotastischen Welt der Katzen angesiedelt ist!",
+      "tr": "Birçok ödül kazanmış bir Aksiyon RYO olan Cat Quest'in ganimetlerle dolu miyavcerası özenle oluşturulmuştur, oyundaki savaş sistemi büyüler oldukça tatmin edicidir. Eleştirmenler tarafından çok sevilen bu oyun, seni eğlenceden mırlatacak!",
+      "pl": "Wielokrotnie nagradzane RPG akcji. Kocia przygoda napędzana łupami – Cat Quest – jest przepiękna, a jej system walki i magii daje ogromną satysfakcję. Została też gorąco przyjęta przez krytyków, a więc będziecie mruczeć z zadowolenia!",
+      "ru": "Cat Quest - замуррчательная РПГ, чье действие происходит в мире, населенном котиками! Отправляйтесь в пуррртешествие по Фелингарду, чтобы найти похищенную сестру. Исследуйте огромный мир, полный пурриключений и заводите новых друзей!",
+      "ar": "",
+      "zh": "喵咪斗恶龙游戏是一款背景设定在奇喵猫世界的开放性 RPG游戏！ 为了找寻被绑架的猫妹，您将闯入 Felingard 大陆 - 一个以往昔主地图形式呈现的充满各种猫类角色、故事和俏皮话的世界。",
+      "ja": "素晴らしいネコの世界で繰り広げられるオープンワールドRPGです！ 世界はかつてのオープンワールドマップスタイルで構成され、ネコをイメージしたキャラクター、ストーリー、ユーモアを楽しむことができます！"
+    },
+    "steamApp": "593280"
   },
   "cat-quest-ii": {
     "description": "Open-world action-RPG in a fantasy realm of cats and dogs. Sequel to the award-winning original, CAT QUEST II lets you play solo or with a friend, as both a cat and dog! Quest in a world filled with magic, defeat monsters and collect loot in a catventure like never before!",
     "developer": "The Gentlebros",
     "publisher": "Kepler Interactive",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "¡Tras el éxito del consagrado CAT QUEST, sus desarrolladores, The Gentlebros, vuelven al mundo de Felinia para ampliar su creación original con más hechizos explosivos, opciones de armas, una nueva mecánica de juego con personajes intercambiables y un modo cooperativo local!",
+      "pt-br": "Com o sucesso do aclamado CAT QUEST, os Gentlebros voltam ao mundo de Felingard para superar a experiência do primeiro jogo, com mais magias explosivas, opções de armas mais abrangentes, uma mecânica de alternância de personagens fantástica e modo cooperativo local!",
+      "de": "Entwickler \"The Gentlebros\" zurück zur Welt von Felingard, um das Original mit explosiven Zaubersprüchen, mehr Waffenoptionen, einer spannenden neuen Mechanik zum Wechseln des Charakters und einem lokalen Koop-Spielmodus zu erweitern.",
+      "tr": "Çok sevilen CAT QUEST'in başarısının ardından oyunun geliştiricisi Gentlebros, orijinal oyunu daha patlayıcı büyüler, genişletilmiş silah seçenekleri, heyecan verici bir karakter değiştirme mekaniği ve yerel koop ile genişletmek üzere Felingard dünyasına geri dönüyor!",
+      "pl": "",
+      "ru": "На волне успеха теперь уже всем известного CAT QUEST разработчики – The Gentlebros – возвращаются в Фелингард, добавив еще больше взрывных заклинаний, еще больше вариантов оружия, великолепную механику смены персонажа и совместную локальную игру!",
+      "ar": "بعد النجاح المبهر للعبة \"كات كويست\" الأولى، يعود فريق المطورين \"ذا جيتلبروز\" إلى عالم \"فلينغارد\" لتوسعة المشهد الأصلي بالمزيد من التعويذات السحرية الرائعة وزيادة خيارات الأسلحة ونظام تبديل مثير جديد بين الشخصيتين، ولعب تعاوني محلي!",
+      "zh": "随着广受好评的《CAT QUEST》的成功，开发商 Gentlebros 回到了菲灵格的世界，扩展了原始版本，提供了更多有趣的法术、更多的武器选择、令人兴奋的新角色切换机制以及本地合作！",
+      "ja": "大絶賛の成功を収めたキャットクエストの続編として、開発者Gentlebrosがオリジナルを更に爆発的な魔法、多岐に渡る武器の種類、キャラクター交代システム、ローカル協力プレイなどを拡張してフェリンガルドの世界に戻ってきた！"
+    },
+    "steamApp": "914710"
   },
   "cave-story-plus": {
     "description": "Arguably the most well-known indie game of all time, Cave Story+ features an original story brimming with personality, mystery and fast-paced fun. Run, jump, shoot, fly and explore your way through a massive adventure reminiscent of classic 8 and 16-bit games!",
     "developer": "Nicalis, Inc./Studio Pixel",
     "publisher": "Nicalis, Inc.",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Cave Story+, posiblemente el juego indie más conocido de todos los tiempos, presenta una historia original repleta de personalidad, misterio y diversión desenfrenada. ¡Corre, salta, dispara, vuela y ábrete camino por una inmensa aventura que recuerda a los juegos clásicos de 8 y 16 bits!",
+      "pt-br": "Possivelmente o jogo independente mais conhecido de todos os tempos, Cave Story+ apresenta uma história original repleta de personalidade, mistério e diversão em ritmo acelerado. Corra, pule, atire, voe e explore seu caminho em uma empolgante aventura que lembra os jogos clássicos de 8 e 16 bits!",
+      "de": "Cave Story+, das wohl bekannteste Indiespiel aller Zeiten, bietet eine originelle Handlung voller Charme, Geheimnissen und rasantem Spaß. Renne, springe, schieße, fliege und bahne dir einen Weg durch ein riesiges Abenteuer, das an klassische 8- und 16-Bit-Spiele erinnert!",
+      "tr": "Belki de tüm zamanların en ünlü bağımsız oyunu olan Cave Story+, kişilik, gizem ve hızlı eğlence sunan orijinal bir hikâye içeriyor. Klasik 8 ve 16 bit oyunları anımsatan devasa macerada koşarak, zıplayarak, ateş ederek, uçarak ve keşif yaparak ilerle!",
+      "pl": "Prawdopodobnie najbardziej znana gra indie wszech czasów, Cave Story+ to oryginalna historia pełna osobowości, tajemnicy i żywiołowej rozrywki. Biegaj, skacz, strzelaj i lataj w ogromnej grze przygodowej przypominającej klasyczne gry 8 i 16-bitowe!",
+      "ru": "Cave Story+, вероятно, считается самой известной инди-игрой всех времён. Вас ждёт подлинный сюжет, полный своих особенностей и тайн, скучать здесь точно не придётся. Бегайте, прыгайте, стреляйте, летайте и открывайте новые пути в крупном приключенческом экшене в духе классических 8- и 16-битных игр!",
+      "ar": "يُمكن القول بأن لعبة Cave Story+ هي أكثر الألعاب المستقلة شهرة على الإطلاق، وتتميز بقصة أصلية مليئة بالشخصية والغموض والمرح سريع الوتيرة. اركض، واقفز، وأطلق النيران، وحلّق، واستكشف طريقك من خلال مغامرة ضخمة تُذكرنا بالألعاب الكلاسيكية بدقة 8 و16 بت!",
+      "zh": "《Cave Story+》可被称作是最令人广泛所知的独立制作游戏，以其原创的独特神秘故事情节以及快节奏游玩风格而闻名。在这款令人回想起古典 8 位及 16 位风格的游戏中，奔跑、跳跃、射击和飞行，来展开一场巨大的冒险吧！",
+      "ja": "恐らく史上最も有名なインディーゲームと言える『Cave Story+ 洞窟物語』は、個性、ミステリー、そしてハイペースの面白さ満載のオリジナルストーリー。正統派の8ビットおよび16ビットゲームを彷彿させる壮大なアドベンチャーで、走って、ジャンプして、撃って、飛んで、探索しよう！"
+    }
   },
   "celeste": {
     "description": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.",
     "developer": "Maddy Makes Games",
     "publisher": "Maddy Makes Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Ayuda a Madeline a sobrevivir a los demonios de su interior en su viaje hasta la cima de la montaña Celeste, en este ajustadísimo juego de plataformas obra de los creadores de TowerFall. Enfréntate a cientos de desafíos diseñados a mano, desvela retorcidos secretos y reconstruye el misterio de la montaña.",
+      "pt-br": "Ajude Madeline a enfrentar seus demônios internos em sua jornada até o topo da Montanha Celeste nesse jogo de plataforma superafiado dos criadores de TowerFall. Desbrave centenas de desafios meticulosos, descubra segredos ardilosos e desvende o mistério da montanha.",
+      "de": "Hilf Madeline in diesem superstrammen, handgefertigten Jump'n'Run der Macher des Multiplayer-Klassikers TowerFall beim Besteigen des Celeste-Berges ihre inneren Dämonen zu bezwingen. Stelle dich Hunderten von Herausforderungen, enthülle tiefe Geheimnisse und offenbare das Mysterium des Berges.",
+      "tr": "TowerFall'un yaratıcılarının imzasını taşıyan bu zorlu platform oyununda Madeline'in içindeki şeytanlarla mücadele ederek Celeste Dağı'nın zirvesine ulaşmasına yardımcı olun. Yüzlerce el yapımı zorluğa meydan okuyun, aldatıcı sırları ortaya çıkarın ve parçaları birleştirerek dağın gizemini çözün.",
+      "pl": "Pomóż Madeline pokonać jej wewnętrzne demony w podróży na szczyt góry Celeste w tej charakteryzującej się dopracowanym sterowaniem platformówce twórców TowerFall. Pokonuj setki ręcznie stworzonych wyzwań, odkrywaj zdradzieckie sekrety i poznaj tajemnicę góry.",
+      "ru": "В этом сверхнапряженном платформере от создателей TowerFall Мэдлин сражается со своими демонами на пути к вершине горы Селеста. Преодолейте сотни тщательно проработанных испытаний, раскройте коварные тайны и постигните тайну горы.",
+      "ar": "ساعد مادلين على النجاة من شياطينها الداخليين في رحلتها إلى قمة جبل سيليست، في لعبة التنقل بين المنصات شديدة الضيق من مبدعي لعبة TowerFall الكلاسيكية. تغلب بشجاعة على المئات من التحديات المصنوعة بحرفية، واكشف أسرار خادعة، وحل لغز الجبل.",
+      "zh": "《Celeste》是经典多人游戏《TowerFall》的制作者推出的又一力作，在这一部节奏十分紧凑的游戏中，玩家需要在Madeline攀登塞莱斯特山的旅程中，帮助她克服内心深处的恐惧。 勇敢面对数百个手工打造的挑战，揭露邪恶的秘密，揭开这座山的秘密。",
+      "ja": "心の闇と戦う少女マデリンとともに、セレステ山の頂上を目指せ。気軽に遊べて奥が深い、手に汗握るアクションゲーム。数百におよぶ難関に立ち向かい、聖山の怪しげな秘密を探り、謎に迫れ。"
+    }
   },
   "chivalry-2": {
     "description": "Chivalry 2 is a multiplayer first person slasher inspired by epic medieval movie battles. Players are thrust into the action of every iconic moment of the era - from clashing swords, to storms of flaming arrows, to sprawling castle sieges and more.",
     "developer": "Torn Banner Studios",
     "publisher": "Tripwire Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Chivalry 2 es un juego de acción multijugador en primera persona inspirado en las épicas batallas medievales de las películas.",
+      "pt-br": "Chivalry 2 é um jogo de combate multijogador em primeira pessoa inspirado em batalhas cinematográficas épicas. Os jogadores são lançados direto na ação de todos os momentos icônicos da era: de choques de espadas e tempestades de flechas flamejantes a longos cercos a castelos, e muito mais.",
+      "de": "Chivalry 2 ist ein Mehrspieler-Slasher in der Egoperspektive, inspiriert von epischen Schlachten aus Mittelalterfilmen. Spieler erleben all die legendären Momente dieser Ära – von klirrenden Schwertern bis hin zu flammenden Pfeilhageln, großen Burgbelagerungen und mehr.",
+      "tr": "Chivalry 2 ortaçağ filmlerindeki savaşlardan ilham alarak ortaya çıkmış çevrimiçi bir birinci şahıs 'slasher' oyunudur. Oyuncular, çarpışan kılıçlardan alev oku yağmurlarına ve büyük kale kuşatmalarına kadar, işlenen dönemin en meşhur anlarını yaşayabilecekleri savaşların ortasında aksiyonun içine bırakılırlar.",
+      "pl": "Chivalry 2 to wieloosobowa gra z gatunku slasher, inspirowana filmowymi średniowiecznymi bitwami. Gracze są rzucani w wir najbardziej ikonicznych starć tamtej epoki – od krzyżujących się mieczy, przez deszcze płonących strzał po oblężenia zamków i wiele innych.",
+      "ru": "Chivalry 2 — многопользовательский слэшер от первого лица, вдохновлённый битвами из исторических фильмов. Вас ждут средневековые битвы во всей своей красе со сражениями на мечах, залпами горящих стрел и осадами замков.",
+      "ar": "Chivalry 2 هي لعبة قتال بالأسلحة الحادة من منظور الشخص الأول متعددة اللاعبين مستوحاه من معارك الأفلام الملحمية عن العصور الوسطى. يُقحم اللاعبون في إثارة كل لحظة مميزة للعصر - من السيوف المتصاعدة إلى عواصف السهام المشتعلة حتى حصار القلاع المترامية الأطراف والمزيد.",
+      "zh": "《Chivalry 2》是一款灵感源于中世纪战争史诗电影的多人第一人称砍杀游戏。玩家将在中世纪的标志性时刻奋勇厮杀：刀剑相交，箭如雨下，见证声势浩大的城堡围攻以及更多内容。",
+      "ja": "『Chivalry 2』は、壮大な中世映画風の戦闘にインスパイアされたマルチプレイ1人称視点スラッシャーだ。プレイヤーは、ぶつかり合う剣、燃え盛る矢の嵐、壮大な城の包囲戦など、時代を象徴するあらゆる場面の戦いに身を投じる。"
+    }
   },
   "cities-skylines": {
     "description": "Cities: Skylines is a modern take on the classic city simulation. It introduces new gameplay elements to realize the thrill and hardships of creating and maintaining a real city whilst expanding on some well-established tropes of the city building experience.",
     "developer": "Colossal Order",
     "publisher": "Paradox Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Cities: Skylines es una versión moderna de la simulación clásica de ciudades. Introduce nuevos elementos que te permiten vivir la emoción y las dificultades de la creación y el mantenimiento de una ciudad real, ampliando al mismo tiempo algunos de los temas ya conocidos de la experiencia de la construcción de ciudades.",
+      "pt-br": "Cities: Skylines é uma versão moderna dos simuladores de cidade clássicos. Ele introduz novos elementos de jogabilidade para que você sinta a emoção e a dificuldade de criar e manter uma cidade de verdade, além de aprimorar os elementos clássicos da construção de cidades.",
+      "de": "Cities: Skylines ist eine moderne Version der klassischen Städtebausimulation. Mit neuen Gameplay-Elementen stellt dich das Spiel vor den Nervenkitzel und die Herausforderung, eine echte Stadt zu errichten und am Laufen zu halten, während es zugleich die bekannte Städtebau-Erfahrung erweitert.",
+      "tr": "Cities: Skylines, klasik şehir kurma simülasyonunun modern bir versiyonudur. Oyun, gerçek bir şehri yaratıp idare etmenin heyecanını ve zorluklarını yaşatabilmek için bir taraftan şehir kurma tecrübesinin oturmuş yapısını korurken diğer taraftan yeni oynanış unsurları sunarak bu tecrübeyi genişletiyor.",
+      "pl": "Cities: Skylines to nowoczesne spojrzenie na klasyczny symulator miasta. Innowacyjne elementy rozgrywki pozwolą Ci poczuć prawdziwe emocje i zmierzyć się z wyzwaniem, jakim jest tworzenie i utrzymanie prawdziwej, tętniącej życiem metropolii, dzięki rozbudowie klasycznej mechaniki budowy miasta.",
+      "ru": "Cities: Skylines предлагает по-новому взглянуть на классический жанр градостроительного симулятора. Игра как нельзя лучше передаёт возникающие перед градоначальником трудности и позволяет создать настоящий мегаполис, одновременно привнося приятные новшества.",
+      "ar": "Cities: Skylines هي معالجة عصرية لألعاب محاكاة المدن الكلاسيكية. حيث تُقدم عناصر لعب جديدة لتجسيد إثارة ومشاق تشييد مدينة حقيقية وصيانتها بينما تتوسع في الوقت ذاته على بعض المفاهيم الراسخة لتجربة بناء المدينة.",
+      "zh": "《Cities: Skylines》是对经典城市模拟类游戏的现代演绎。该游戏引入了全新的游戏玩法元素，让玩家切身体会到创造和维持一座真正城市的兴奋和艰辛，同时扩展了城市建设体验中一些经久不衰的主题。",
+      "ja": "『シティーズ：スカイライン』は、伝統的都市開発シミュレーションを現代的に解釈したものです。リアルな都市を構築して管理するスリルと困難を実現する新しい要素を導入する一方で、都市開発体験の確立されたシナリオを拡げます。"
+    }
   },
   "city-of-brass": {
     "description": "Become a daring thief in City of Brass, a first-person action adventure from senior BioShock developers. Armed with scimitar and a versatile whip, you’ll lash and slash, bait and trap your way to the heart of an opulent, Arabian Nights-themed metropolis – or face certain death as time runs out.",
     "developer": "Uppercut Games",
     "publisher": "Uppercut Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Conviértete en un osado ladrón en City of Brass, una aventura de acción en primera persona de la mano de los experimentados desarrolladores de BioShock.",
+      "pt-br": "Torne-se um ousado ladrão em City of Brass, uma aventura de ação em primeira pessoa dos desenvolvedores sênior de BioShock.",
+      "de": "Werde zum wagemutigen Dieb in City of Brass, einem Action-Abenteuer in der Ego-Perspektive von Entwicklerveteranen der BioShock-Serie.",
+      "tr": "Deneyimli BioShock geliştiricileri tarafından oluşturulan birinci şahıs aksiyon macera oyunu City of Brass'ta gözü pek bir hırsız olun.",
+      "pl": "Wciel się w śmiałego złodzieja w City of Brass, przygodowej grze pierwszoosobowej od twórców BioShock. Mając bułat i wszechstronny bicz, będziesz smagać, ciąć i wabić przeciwników, a także zastawiać na nich pułapki.",
+      "ru": "Станьте отважным авантюристом в City of Brass, приключенческом экшене с видом от первого лица от главных разработчиков BioShock. Вооружитесь саблей и удобным хлыстом, которые наряду с приманками и ловушками помогут вам пробраться в самое сердце сказочно роскошного огромного арабского города.",
+      "ar": "كن سارقًا في City of Brass، وهي مغامرة حركية من منظور الشّخص الأوَّّل مقدمة من كبار مطوري BioShock. مسلحًا بسيف معقوف وسوط متعدد الاستخدامات، ستهاجم وتقطع وتضع الطعم وتنصب الفخاخ شاقًا طريقك إلى قلب مدينة غنية تتشح بسمة الليالي العربية الفخمة - أو ستواجه الموت المؤكد مع مرور الوقت.",
+      "zh": "《City of Brass》让您化身胆大妄为的窃贼，这是一款第一人称动作冒险游戏，由BioShock资深开发人员出品。 佩戴一把弯刀和一条功能丰富的皮鞭，您将置身一千零一夜主题的大都市。一路抽打砍杀，诱捕缉拿，直捣富饶城市的中心，而一旦时间耗尽，则必死无疑。",
+      "ja": "『BioShock』のデベロッパーが贈る一人称視点アクションアドベンチャー『City of Brass』で大胆不敵な盗賊になろう。 武器のシミターと鞭を巧みに操り、敵を倒したり罠にかけたりしながら、アラビアンナイトに登場するような栄華を極めた大都市の中心部を目指す。時間切れになれば死が待っている。"
+    }
   },
   "control": {
     "description": "After a secretive agency in New York is invaded by an otherworldly threat, you become the new Director struggling to regain Control.",
     "developer": "Remedy Entertainment",
     "publisher": "Remedy Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Después de que una amenaza paranormal invada una agencia de Nueva York llena de secretos, pasas a ser la nueva directora que lucha por recuperar el Control.",
+      "pt-br": "Após uma ameaça sobrenatural invadir uma agência secreta de Nova York, você se transforma na nova diretora do local, lutando para recuperar o controle.",
+      "de": "Als eine New Yorker Geheimagentur von einer Bedrohung aus einer anderen Welt heimgesucht wird, musst du als die neue Direktorin darum kämpfen, die Kontrolle zurückzugewinnen.",
+      "tr": "New York'taki gizli bir büro, dünya dışı bir tehdit tarafından istila edilince, yeni Müdür olarak Control'ü ele almak için başa geçtin. Remedy Entertainment'ın hazırladığı bu doğaüstü 3.",
+      "pl": "Po tym, jak tajna agencja z siedzibą w Nowym Jorku zostaje zaatakowana przez pozaziemskie siły, obejmujesz funkcję jej nowej dyrekcji i walczysz o odzyskanie kontroli. Ta trzecioosobowa gra akcji stworzona przez studio Remedy Entertainment postawi przed Tobą nie lada wyzwanie.",
+      "ru": "Тайное агентство в Нью-Йорке вдруг оказывается во власти потусторонних сил — именно вам предстоит стать его новым директором и попытаться восстановить контроль.",
+      "ar": "بعد تعرّض وكالة سرية في نيويورك للاختراق من قِبل مصدر خطر فضائي، يُوكل إليك منصب المدير الجديد الذي سيبذل كل ما في وسعه لاستعادة السيطرة.",
+      "zh": "在纽约的一个秘密机构被异世界力量入侵之后，您成为了新任局长，并努力重新Control(掌控)局面。 由开发商 Remedy Entertainment 打造的这个超自然的第三人称动作冒险游戏将挑战您掌握超自然能力、可修改的枪械射击和互动式环境的组合，在一个无法预测的神秘世界中杀出一条生路。",
+      "ja": "異世界の脅威に侵略されたニューヨークの機密機関で、あなたは新たな指揮官として「CONTROL」を取り戻すため立ち向かう。"
+    }
   },
   "costume-quest-2": {
     "description": "Explore spooky time-traversing landscapes, don adorable new costumes that transform into powerful Hallo-warriors, and collect even Creepier Treat Cards to wield in combat against a legion of hygiene obsessed baddies.",
     "developer": "Double Fine",
     "publisher": "Majesco Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Explora espeluznantes paisajes extemporáneos, viste nuevos y encantadores disfraces que se convierten en poderosos guerreros de Halloween y recoge tarjetas de trato aún más escalofriantes para combatir contra una legión de villanos obsesionados con la higiene.",
+      "pt-br": "Explore paisagens assustadoras que atravessam o tempo, vista novos trajes adoráveis que se transformam em poderosos Hallo-guerreiros e colete Creepier Treat Cards ainda mais aterrorizantes para usar em combate contra uma legião de vilões obcecados por higiene.",
+      "de": "Erkunde gruselige zeitlose Landschaften, ziehe entzückende neue Kostüme an, mit denen du dich in mächtige Hallo-Krieger verwandelst, und sammle noch unheimlichere Süßigkeiten-Karten, mit denen du im Kampf gegen eine von Hygiene besessene Legion von Bösewichten gerüstet bist.",
+      "tr": "Zamanda yolculuk yapan ürkütücü yerleri keşfet, güçlü Hallo savaşçılara dönüşen muhteşem yeni kostümleri giy ve savaşta hijyen takıntılı kötü karakter birliklerine karşı kullanmak için daha fazla Creepier Treat Card topla.",
+      "pl": "Podróżuj w czasie, przemierzaj straszne krajobrazy, zakładaj nowe, urocze stroje, które zamienią Cię w potężnego wojownika Hallo, i zbieraj jeszcze straszniejsze karty Treat Cards do walki z hordą wrogów mających bzika na punkcie higieny.",
+      "ru": "Исследуйте жуткие пейзажи в разных эпохах, примеряйте новые стильные наряды, превращающие недотепу в мегавоина, и собирайте ещё более жуткие карты, которые помогут выстоять в бою с озабоченными гигиеной плохишами.",
+      "ar": "استكشف المناظر الطبيعية المخيفة العابرة للزمن، وارتدِ أزياء جديدة رائعة تتحول إلى محاربي هالو (Hallo) الأشداء، واجمع حتى بطاقات Creepier Treat لتستخدمها في القتال ضد مجموعة من الأشرار المهووسين بالنظافة.",
+      "zh": "穿越时空，探索吓人的景观，穿上可爱的服装，化身为强力的万圣节战士，并收集更奇诡零食卡片（Creepier Treat Card），将其作为武器，和洁癖坏蛋军团战斗。",
+      "ja": "時間を超えた不気味な世界を探検し、パワフルなハロウィン戦士に変身できるカワイイ新しいコスチュームを着て、より一層不気味になったCreepier Treat Cardを集め、潔癖症の悪玉軍団とのバトルで使いこなそう。"
+    }
   },
   "death-stranding": {
     "description": "From legendary game creator Hideo Kojima comes an all-new, genre-defying experience. Sam Bridges must brave a world utterly transformed by the Death Stranding. Carrying the disconnected remnants of our future in his hands, he embarks on a journey to reconnect the shattered world",
     "developer": "KOJIMA PRODUCTIONS",
     "publisher": "505 Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "El legendario creador de videojuegos Hideo Kojima nos ofrece una nueva experiencia que redefine su género. Sam Bridges debe enfrentarse a un mundo completamente transformado por la muerte en Death Stranding.",
+      "pt-br": "Do lendário criador de jogos Hideo Kojima, surge uma experiência totalmente inédita que desafia o gênero. Sam Bridges precisa enfrentar um mundo profundamente transformado pelo Death Stranding. Carregando os restos desconectados do nosso futuro em suas mãos, ele embarca em uma jornada para reconectar o mundo destruído.",
+      "de": "Von Entwickler-Legende Hideo Kojima kommt ein bahnbrechendes Erlebnis. Sam Bridges muss in einer Welt bestehen, die der Gestrandete Tod völlig verändert hat. In seinen Händen hält er die zusammenhanglosen Überreste unserer Zukunft und begibt sich auf eine Reise, um die zerstörte Welt wiederzuvereinen.",
+      "tr": "Efsanevi oyun yapımcısı Hideo Kojima'dan yepyeni, türlere meydan okuyan bir deneyim geliyor. Sam Bridges, Death Stranding tarafından tamamen dönüştürülmüş bir dünyaya meydan okumalıdır. Geleceğimizin kopuk kalıntılarını taşıyarak paramparça olmuş dünyayı yeniden birleştirmek üzere bir yolculuğa çıkar.",
+      "pl": "Hideo Kojima, legendarny twórca gier, oferuje zupełnie nowe, niespotykane w tym gatunku podejście do rozgrywki. Sam Bridges musi stawić czoła światu, który został całkowicie przekształcony przez fenomen zwany Death Stranding.",
+      "ru": "Легендарный разработчик Хидео Кодзима выпускает новую знаковую для жанра игру. Сэм Бриджес должен отважиться преодолеть мир, трансформированный Петлёй смерти. Держа в своих руках бессвязные остатки нашего будущего, он отправляется в дорогу, чтобы восстановить связь между осколкам.",
+      "ar": "من صانع الألعاب الأسطوري Hideo Kojima، تأتي تجربة جديدة كليًا تتحدى هذا النوع من الألعاب. يجب على سام بريدجز أن يتحلى بالشجاعة في عالم تحول كليًا بفعل Death Stranding. حاملاً على عاتقه ما تبقى من آثار مستقبلنا، ينطلق في رحلة لإعادة الاتصال بالعالم المحطم.",
+      "zh": "传奇游戏缔造者小岛秀夫再出新作，为你带来颠覆传统类型的游戏体验。Sam Bridges 必须勇敢面对被死亡搁浅（Death Stranding）完全颠覆的世界。带着来自未来的碎片，他踏上了一段旅程，逐渐将支离破碎的世界重新连接到一起。",
+      "ja": "伝説のゲームクリエイター小島秀夫が贈るジャンルを超えた新たなゲーム体験。プレイヤーはサム・ポーター・ブリッジズとして、「デス・ストランディング」により、大きく変貌した世界に立ち向かわねばならない。分断された人類の未来の残骸を背負い、サム・ポーター・ブリッジズは破壊された世界を繋げていく旅に出ることとなる。"
+    }
   },
   "deathloop": {
     "description": "DEATHLOOP is a next-gen first person shooter from Arkane Lyon, the award-winning studio behind Dishonored. In DEATHLOOP, two rival assassins are trapped in a mysterious timeloop on the island of Blackreef, doomed to repeat the same day for eternity.",
     "developer": "Arkane Studios",
     "publisher": "Bethesda Softworks",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "DEATHLOOP es un shooter en primera persona de nueva generación desarrollado por Arkane Lyon, el galardonado estudio creador de Dishonored. Dos asesinos rivales se ven atrapados en un bucle temporal en la misteriosa isla de Blackreef, condenados a repetir una y otra vez el mismo día.",
+      "pt-br": "DEATHLOOP é um jogo de tiro em primeira pessoa da nova geração da Arkane Lyon, a desenvolvedora premiada por trás da série Dishonored. Em DEATHLOOP, dois assassinos rivais estão presos em uma misteriosa distorção temporal na ilha de Blackreef, condenados a repetir o mesmo dia por toda a eternidade.",
+      "de": "DEATHLOOP ist ein innovativer Next-Gen-FPS von Arkane Lyon, den preisgekrönten Machern von Dishonored. In DEATHLOOP sehen sich zwei rivalisierende Assassinen auf der Insel Blackreef in einer Zeitschleife, einem Loop, gefangen und sind dazu verdammt, den gleichen Tag bis in alle Ewigkeit wieder und wieder zu durchleben.",
+      "tr": "DEATHLOOP, Dishonored serisinin arkasındaki ödüllü stüdyo Arkane Lyon imzalı yeni nesil bir birinci şahıs nişancı oyunu. DEATHLOOP'ta, Blackreef Adası'nda aynı günü sonsuza dek tekrar etmeye mahkum olan iki rakip suikastçı var.",
+      "pl": "DEATHLOOP to pierwszoosobowa strzelanka nowej generacji, stworzona przez Arkane Lyon – studio stojące za marką Dishonored. W DEATHLOOP dwójka rywalizujących ze sobą skrytobójców jest uwięziona w tajemniczej pętli czasu na wyspie Blackreef i skazana na powtarzanie w nieskończoność tego samego dnia.",
+      "ru": "DEATHLOOP — шутер нового поколения от студии Arkane Lyon, авторов серии Dishonored. DEATHLOOP — это история о двух идеальных убийцах, застрявших в загадочной временной петле. Они обречены проживать один и тот же день снова и снова.",
+      "ar": "DEATHLOOP هي أحدى ألعاب التصويب من منظور الشخص الأول للجيل الثاني من إنتاج شركة Arkane Lyon، وهي الشركة المنتجة للعبة Dishonored الحائزة على جوائز. في لعبة DEATHLOOP، يجد اثنين من القتلة المتنافسين أنفسهم في حلقة زمنية تتصف بالغموض على جزيرة Blackreef، ومحكوم عليهم بتكرار نفس اليوم إلى الأبد.",
+      "zh": "《DEATHLOOP》是一款次世代第一人称射击游戏，由屡获殊荣的 Arkane 里昂开发。此工作室曾打造好评如潮的《Dishonored》系列。本游戏中，两名敌对刺客受困于黑礁岛神秘的时间循环，注定要永远重复同一天。",
+      "ja": "『DEATHLOOP』は、『Dishonored』を手掛けた数々の受賞歴を誇るスタジオ、Arkane Lyonによる次世代の一人称視点シューティングゲーム。『DEATHLOOP』の舞台となるブラックリーフ島では、敵対する2人の暗殺者が謎のタイムループに閉じ込められ、永遠に同じ一日を繰り返す運命に翻弄される。"
+    }
   },
   "defense-grid-the-awakening": {
     "description": "Defense Grid: The Awakening is the ultimate tower defense game that appeals to players of all skill levels. A horde of enemies is invading, and it's up to the player to stop them by strategically building defensive towers around their base.",
     "developer": "Hidden Path Entertainment",
     "publisher": "Hidden Path Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Defense Grid: The Awakening es el juego de defensa de torres definitivo que atraerá la atención de jugadores de todos los niveles de habilidad. Una horda de enemigos invade el territorio, y el jugador deberá detenerlos construyendo de manera estratégica torres defensivas alrededor de la base.",
+      "pt-br": "Defense Grid: The Awakening é o jogo de defesa definitivo que atrai jogadores de todos os níveis de habilidade. Uma horda de inimigos está invadindo e cabe ao jogador detê-los construindo estrategicamente torres de defesa ao redor da base.",
+      "de": "Defense Grid: The Awakening ist das ultimative Tower-Defense-Spiel für Spieler aller Spielstärken. Eine Horde von Feinden fällt ein, und es liegt an dir, sie aufzuhalten, indem du strategische Befestigungstürme um deinen Stützpunkt herum baust.",
+      "tr": "Defense Grid: The Awakening, her beceri seviyesinden oyunculara hitap eden nihai kule savunma oyunudur. Bir düşman ordusu istilası yaşanıyor ve üssün etrafına stratejik olarak savunma kuleleri inşa ederek onları durdurmak oyuncuya kalmış durumda.",
+      "pl": "Defense Grid: The Awakening to najlepsza gra typu tower defense, która przypadnie do gustu graczom o każdym poziomie umiejętności. Najeżdżają Cię hordy wroga i to od Ciebie zależy, czy uda się je powstrzymać – budując w strategicznych miejscach wokół bazy umocnione wieże.",
+      "ru": "Defense Grid: The Awakening — это бескомпромиссная игра в жанре «башенная защита», рассчитанная на игроков с навыками любого уровня. На планету вторглись полчища инопланетных захватчиков, и игроку предстоит организовать эффективную оборону своей базы, размещая защитные башни, чтобы остановить врага.",
+      "ar": "Defense Grid: The Awakening هي أفضل ألعاب الدفاع عن الأبراج التي تروق للاعبين من جميع المستويات. حشود الأعداء قادمة للغزو، وتقع على عاتق اللاعب مهمة التصدي لهم من خلال بناء أبراج تحصين حول قاعدته بصورة إستراتيجية.",
+      "zh": "无论你是塔防小白，还是塔防大佬，《Defense Grid: The Awakening》这款终极塔防游戏都能吸引到你。一波敌人正在逼近，玩家们要战略性地在基地附近修筑防御塔，阻止敌人的脚步。",
+      "ja": "『Defense Grid: The Awakening』は、プレイヤーのスキルレベルに関わらず、誰もが楽しめる究極のタワーディフェンスゲームです。敵の大群が侵入してきます。どんな戦略で、敵の基地周辺に防御タワーを築いて敵を阻止するのかはプレイヤー次第。"
+    }
   },
   "dnf-duel": {
     "description": "Action fighting at its extreme! Enter the new beat’em up world of Arad as your favorite character from the beloved Dungeon and Fighter franchise!",
     "developer": "NEOPLE Inc., Arc System Works, EIGHTING Co., Ltd.",
     "publisher": "NEXON",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "¡Prepárate para la pelea definitiva en el nuevo juego de lucha de Dungeon & Fighter!",
+      "pt-br": "Prepare-se para a luta suprema no novo jogo de Dungeon & Fighter!",
+      "de": "Wappne dich für den ultimativen Kampf im neuen Kampfspiel von Dungeon & Fighter!",
+      "tr": "Dungeon & Fighter'ın yeni dövüş oyununda nihai çarpışmaya hazırlanın!",
+      "pl": "Przygotuj się na niezwykłe starcia w nowej grze walki z serii Dungeon & Fighter!",
+      "ru": "Готовьтесь к боям на пике возможностей в новом файтинге серии Dungeon & Fighter!",
+      "ar": "استعد للقتال الفائق في اللعبة القتالية الجديدة Dungeon & Fighter!",
+      "zh": "极限的格斗，就从DNF Duel开启！",
+      "ja": "アラド戦記の新しい格闘ゲームで戦いの極みを満喫せよ！"
+    },
+    "steamApp": "1216060"
   },
   "enter-the-gungeon": {
     "description": "Enter the Gungeon is a bullet hell dungeon crawler following a band of misfits seeking to shoot, loot, dodge roll and table-flip their way to personal absolution by reaching the legendary Gungeon’s ultimate treasure: the gun that can kill the past.",
     "developer": "Dodge Roll",
     "publisher": "Devolver Digital",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Enter the Gungeon es un juego de mazmorras con tiroteos centrado en un grupo de marginados que buscan la redención a base de disparos, saqueos, volteretas y derribos de mesas para obtener el tesoro supremo de la legendaria Armazmorra: el arma que puede matar el pasado.",
+      "pt-br": "Enter the Gungeon é um jogo de exploração de masmorra estilo chuva de balas que acompanha um bando de desajustados que vão atirar, saquear, desviar e arrasar tudo no caminho em busca da redenção usando o maior tesouro do Balabirinto: a arma que pode matar o passado.",
+      "de": "Enter the Gungeon ist ein bleihaltiger Dungeoncrawler, bei dem eine Gruppe von Außenseitern durch Schießen, Plündern, Ausweichrollen und das Umkippen von Tischen die persönliche Erlösung zu finden versucht. Dazu müssen sie zum finalen Schatz des Gungeons gelangen: Die Waffe, die die Vergangenheit auslöschen kann.",
+      "tr": "Kurşun cehennemi zindan tarama oyunu olan Enter the Gungeon'da bir uyumsuzlar çetesi, kendilerini aklamak için ateş ederek, yağmalayarak, hileyle atlatarak ve elini masaya vurarak efsanevi Gungeon'un nihai hazinesine ulaşmayı amaçlar: geçmişi öldürebilen silah.",
+      "pl": "Enter the Gungeon to połączenie strzelanki i dungeon crawlera, w którym banda wyrzutków strzela, rabuje, wykonuje uniki z przewrotem i przewraca stoły, dążąc do odkupienia poprzez zdobycie legendarnego skarbu Lochu Giwer: giwery mogącej zabić przeszłość.",
+      "ru": "Enter the Gungeon — это приключение в подземелье жанра «bullet hell» про группу неудачников, которым предстоит стрелять, грабить, перекатываться и опрокидывать столы, чтобы добраться до легендарного сокровища Оружелья: оружия, которое может убить прошлое.",
+      "ar": "Enter the Gungeon هي لعبة قتل زواحف جهنم بالرصاص حيث تتبع مجموعة من غير الأسوياء الذين يسعون إلى إطلاق النار والنهب والمراوغة وقلب الطاولة لتحقيق الغفران الشخصي عن طريق الوصول إلى كنز Gungeon الأسطوري: السلاح الذي يمكن أن يقتل الماضي.",
+      "zh": "《Enter the Gungeon》是款弹幕地牢冒险游戏，玩家将扮演很不搭嘎的英雄们挺进枪弹地牢，运用射击、翻滚躲避和翻桌来过关斩将，直捣传说枪弹地牢的终极宝藏：一杆能过抹煞过去的枪。选择扮演一位英雄或在合作模式下与好友一同战斗，一路杀到枪牢的最底层，挺过最具挑战且越来越强大但又可爱的亡命弹头怪（Gundead）与可怕的枪牢魔王们。收集珍贵的掠夺品、揭开隐藏秘密以及跟投机的商人们聊聊，顺便买买强大的物品来提升生存优势。 枪弹地牢：《Enter the…",
+      "ja": "『Enter the…"
+    }
   },
   "escape-academy": {
     "description": "Welcome to Escape Academy. Train to become the ultimate Escapist. Solve Puzzles. Hack Servers. Meet the Faculty. Brew the perfect cup of tea. Escape Rooms in single player or co-op with a friend - local or online!",
     "developer": "Coin Crew Games",
     "publisher": "iam8bit Presents",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Escape Academy te da la bienvenida. Entrena para convertirte en todo un as de las escape rooms. Resuelve acertijos, hackea servidores, conoce a los profes o prepara el té perfecto. Juega en solitario o en modo cooperativo con un colega: ¡local o en línea!",
+      "pt-br": "Boas-vindas à Escape Academy. Treine para se tornar o mestre supremo de Escape Rooms. Resolva quebra-cabeças. Hackeie servidores. Conheça o corpo docente. Faça o chá perfeito. Jogável no modo solo ou multijogador com um amigo de forma local e online!",
+      "de": "Willkommen in der Escape Academy. Hier wirst du zum Meister aller Escape Rooms. Löse Rätsel. Hacke Server. Triff die Professoren. Koche den perfekten Tee. Komplett spielbar im Einzelspielermodus oder im Koop mit einem Freund – lokal oder online!",
+      "tr": "Escape Academy'ye hoş geldin. Yetkin bir Kaçış Odası ustası olmak için eğitim al. Bulmacaları çöz. Sunucuları hack'le. Fakülteyle tanış. Bir fincan çay demle. Tek oyuncu modunda ya da arkadaşınla eşli oyun modunda yerel veya çevrimiçi oynayabilirsin!",
+      "pl": "Witamy w Escape Academy. Ćwicz, aby stać się mistrzem escape roomów. Rozwiązuj zagadki. Hakuj serwery. Poznaj wykładowców. Zaparz kubek idealnej herbaty. Gra jest dostępna w trybie solo lub ze znajomym, lokalnie albo przez internet!",
+      "ru": "Добро пожаловать в Академию побега! Готовьтесь стать лучшим мастером по побегам из комнат. Решайте головоломки. Взламывайте серверы. Познакомьтесь с факультетом. Приготовьте идеальную чашку чая. В игре есть одиночный и совместные режимы по локальной или интернет-сети!",
+      "ar": "مرحبًا بك في Escape Academy. تدرّب لإتقان مهارات الخروج من غرف الهروب. حل الألغاز. واخترق خوادم البيانات. وقابل فريق التدريس. وقم بإعداد التوليفة المثالية للاستمتاع باللعب. يمكنك اللعب بالكامل في وضع اللاعب الفردي أو التعاون مع صديق - على جهازك الخاص أو عبر الإنترنت!",
+      "zh": "欢迎来到逃脱学院。受训成为终极密室逃脱大师。解开谜题，入侵服务器。认识教职员工。泡上一杯香茶。无论是单人作战，还是与好友组队，都能让你玩得开心。游戏支持局域网联机和联网游玩！",
+      "ja": "『エスケープ・アカデミー』へようこそ。パズルを解いたり、サーバーにハッキングしたり、教員たちに会ったり、美味しいお茶を淹れたり… 脱出ゲームの究極の達人になるために訓練しよう。ゲーム全体で、ひとりプレイもしくは友達との協力プレイ（ローカルまたはオンライン）が可能！"
+    },
+    "steamApp": "1812090"
   },
   "europa-universalis-iv": {
     "description": "Rule your land and dominate the world with unparalleled freedom, depth and historical accuracy. Write a new history of the world and build an empire for the ages.",
     "developer": "Paradox Development Studio / Paradox Tinto",
     "publisher": "Paradox Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Gobierna tu territorio y domina el mundo con libertad, profundidad y rigor histórico sin precedentes. Reescribe la historia del mundo y construye un imperio para la posteridad.",
+      "pt-br": "Governe as suas terras e domine o mundo com níveis sem precedentes de liberdade, profundidade e precisão histórica. Escreva uma nova história do mundo e construa um império para a eternidade.",
+      "de": "Beherrsche dein Land – und vielleicht die Welt – mit unvergleichlicher Freiheit, Tiefe und historischer Genauigkeit. Schreibe die Geschichte der Welt neu und errichte ein Reich, das die Zeitalter überdauert.",
+      "tr": "Ülkeni yönet ve eşi benzeri görülmemiş özgürlük, derinlik ve tarihsel tutarlılıkla dünyanın hakimi ol. Dünyanın tarihini yeniden yaz ve çağlara meydan okuyacak bir imparatorluk inşa et.",
+      "pl": "Sprawuj rządy nad swoją ziemią i zawładnij światem, korzystając z niezrównanej swobody, głębi rozgrywki i realizmu historycznego. Napisz historię świata na nowo i zbuduj imperium, które przetrwa wieki.",
+      "ru": "Управляйте своими землями и миром с полной свободой действий, проработанным игровым процессом и исторической точностью.",
+      "ar": "احكم أرضك، وسيطر على العالم بحرية، وتعمُّق، ودقة تاريخية لا مثيل لها. اكتب تاريخًا جديدًا للعالم، وابنِ إمبراطورية يشهد لها التاريخ.",
+      "zh": "以前所未见的自由、深度及历史真实性统治您的领土，最终称霸世界。撰写全新的世界历史，建立经久不衰的伟大帝国。",
+      "ja": "他に例を見ないレベルの自由度、奥深さ、歴史的正確さを備えたこのゲームで、自分の国を統治し、世界を征服しましょう。世界の歴史を書き換え、歴史に名を残す帝国を作り上げるのです。"
+    }
   },
   "fallout-3-game-of-the-year-edition": {
     "description": "Prepare for the Future™ Experience the most acclaimed game of 2008 like never before with Fallout 3: Game of the Year Edition. Create a character of your choosing and descend into a post-apocalyptic world where every minute is a fight for survival",
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Prepárate para el Futuro™ Con Fallout 3: Edición Juego del Año, disfruta del juego más aclamado del 2008 como nunca. Crea un personaje de tu elección y entra en un mundo posapocalíptico donde debes luchar por la supervivencia en cada momento.",
+      "pt-br": "Prepare-se para o futuro™ Experimente um dos jogos mais aclamados de 2008 com Fallout 3: Game of the Year Edition. Crie um personagem de sua escolha e mergulhe em um mundo pós-apocalíptico, onde você precisará lutar pela sua sobrevivência a cada minuto.",
+      "de": "Halten Sie sich bereit für die Zukunft!™ Mit der Fallout 3: Game of the Year Edition erleben Sie das gefeierte Spiel von 2008 wie noch nie zuvor. Tauchen Sie in eine post-apokalyptische Welt ein, in der jede Minute ein Kampf ums Überleben ist.",
+      "tr": "Geleceğe Hazır Ol™ Fallout 3: Game of the Year Edition ile 2008'in en beğenilen oyununu daha önce hiç olmadığı bir şekilde deneyimle. Karakterini dilediğince oluştur ve her anı hayatta kalma mücadelesiyle geçen bir kıyamet sonrası dünyasına gir.",
+      "pl": "Przygotuj się na przyszłość™ W Fallout 3: Edycji Gry Roku poznaj najbardziej docenioną grę roku 2008 jak nigdy wcześniej. Stwórz wybraną postać i zanurz się w postapokaliptycznym świecie, gdzie każda minuta jest walką o przetrwanie.",
+      "ru": "Приготовьтесь к будущему™. Получите новые ощущения от самой титулованной игры 2008 года с изданием Fallout 3: Game of the Year Edition. Создайте персонажа и окунитесь в постапокалиптический мир, где борьба за выживание не прекращается ни на минуту.",
+      "ar": "استعدوا للمستقبل™ استمتعوا باللعبة الأكثر تميزًا لعام 2008 بشكل لم يسبق له مثيل مع Fallout 3: Game of the Year Edition. ابتكروا شخصية من اختياركم وانخرطوا في عالم منكوب حيث كل دقيقة هي معركة من أجل البقاء.",
+      "zh": "Prepare for the Future™《Fallout 3》年度最佳游戏版为你献上 2008 年最受欢迎的游戏，收获前所未有的体验。根据你的选择创造角色，深入每一分钟都须为生存而奋战的末日世界。",
+      "ja": "未来に備えよ™『Fallout 3: Game of the Year Edition』で、2008年に最も絶賛されたゲームを存分に楽しみましょう。思いのままにキャラクターを作り、常に生き残りを掛けた戦いが強いられる文明崩壊後の世界へ降り立ちましょう。"
+    }
   },
   "figment": {
     "description": "Figment is an action-adventure game that invites you to explore a unique surreal universe filled with music, humor and multi layered narrative.",
     "developer": "Bedtime Digital Games",
     "publisher": "Bedtime Digital Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Figment es un juego de acción y aventuras que te invita a explorar un universo único y surrealista repleto de música, humor y una narrativa con múltiples capas.",
+      "pt-br": "Figment é um jogo de ação e aventura que convida você a explorar um universo surreal incomparável, cheio de música, humor e narrativas em várias camadas.",
+      "de": "Figment ist ein Action-Abenteuer-Spiel, das dich dazu einlädt, ein einzigartiges, surreales Universum voller Musik, Humor und einer vielschichtigen Handlung zu erleben.",
+      "tr": "Figment, müzik, mizah ve çok katmanlı hikaye anlatımıyla dolu benzersiz soyut bir evreni keşfetmeye davet eden bir aksiyon macera oyunudur.",
+      "pl": "Figment to gra łącząca akcję i przygodę, która zaprasza Cię do wyjątkowego, surrealistycznego świata przepełnionego muzyką, humorem i wielowątkową fabułą.",
+      "ru": "Figment — это повествовательная бродилка, в которой вы будете постигать неповторимый мир, полный музыки, юмора и глубокого смысла.",
+      "ar": "إن Figment لعبة مغامرات مثيرة تدعوك لاستكشاف عالم خيالي فريد زاخر بالموسيقى والمرح والسرد الروائي متعدد الطبقات.",
+      "zh": "《Figment》是一款动作冒险游戏，这里的独特超现实世界充满了音乐、幽默和多层叙事，等待你来探索。",
+      "ja": "『Figment』は、音楽、ユーモア、そして幾重にも重なるストーリー満載のユニークで非現実的な世界を探検できるアクションアドベンチャーゲームです。"
+    }
   },
   "fist-forged-in-s-torch": {
     "description": "Explore more than a dozen unique areas in a Metroidvania style map. The Fist, Drill, and Whip are three weapons with completely different fighting styles that offer seamless switching between high combo, high damage, and long range attacks.",
     "developer": "TiGames",
     "publisher": "Antiidelay",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Explora más de una decena de zonas únicas en un mapa de estilo metroidvania. El Fist (puño), el Drill (taladro) y el Whip (látigo) son tres armas con estilos de lucha completamente diferentes que te permiten alternar entre combo alto, daño elevado y ataques de largo alcance de forma fluida.",
+      "pt-br": "Explore diversas áreas exclusivas em um mapa no estilo Metroidvania. Fist (Punho), Drill (Broca) e Whip (Chicote) são três armas com estilos de luta completamente diferentes que oferecem a alternância perfeita entre grandes combos, dano alto e ataques de longo alcance.",
+      "de": "Erkunde auf einer Karte im Metroidvania-Stil mehr als ein Dutzend einzigartige Bereiche. Faust, Bohrer und Peitsche sind drei Waffen mit völlig unterschiedlichen Kampfstilen, die einen nahtlosen Wechsel zwischen hoher Kombo, hohem Schaden und Angriffen mit großer Reichweite bieten.",
+      "tr": "Metroidvania tarzı bir haritada bir düzineden fazla benzersiz bölgeyi keşfet. Yumruk (Fist), Matkap (Drill) ve Kırbaç (Whip); yüksek kombo, yüksek hasar ve uzun menzilli saldırılar arasında sorunsuz geçiş sağlayan tamamen farklı dövüş stillerine sahip üç silahtır.",
+      "pl": "Odkryj ponad tuzin wyjątkowych obszarów na mapie w stylu meitroidvanii. Fist, Drill i Whip to trzy bronie, które oferują zupełnie różne style walki i umożliwiają płynne przełączanie między zabójczymi kombinacjami, wysokimi obrażeniami i atakami z dystansu.",
+      "ru": "Исследуйте десяток с лишним уникальных зон на карте, созданной в жанре метроидвании. Кулак, бур и хлыст — три вида оружия с совершенно разными боевыми стилями, между которыми можно быстро переключаться, чтобы проводить высокоэффективные комбинации ударов, наносить огромный урон или атаковать врагов издалека.",
+      "ar": "استكشف أكثر من اثنتي عشرة منطقة فريدة في خريطة بنمط مترويدفنيا. تُعتبر القبضة والمثقاب والسوط ثلاثة أسلحة لها أساليب قتال مختلفة تمامًا، وتمنحك تبديلاً سلسًا بين المجموعات العالية والضرر الكبير والهجمات طويلة المدى.",
+      "zh": "在银河城风格的地图中探索十几个设计迥异的区域。借助铁拳、钻头和电鞭三种截然不同的武器，在高连击、高伤害和长距离伤害无缝切换。",
+      "ja": "メトロイドヴァニアスタイルのマップで、十か所を超えるエリアを探索しよう。フィスト、ドリル、ムチといった3つの武器は全く異なる戦闘スタイを提供し、高度なコンボ、高ダメージ、遠距離攻撃のシームレスな切り替えが可能となっている。"
+    }
   },
   "for-the-king": {
     "description": "For The King is a challenging blend of strategy, turn-based combat, and roguelike elements. Each playthrough is unique with procedural maps, quests, and events. Explore Fahrul in either single player, local, or online co-op.",
     "developer": "IronOak Games",
     "publisher": "Curve Digital",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "For The King es una desafiante combinación de estrategia, combate por turnos y elementos de exploración de mazmorras. Cada partida es única, con mapas de procedimientos, misiones y eventos propios. Explora Fahrul en los modos para un jugador, cooperativo local o juego cooperativo en línea.",
+      "pt-br": "For The King é uma mistura desafiadora de estratégia, combate por turnos e elementos de roguelike. Cada aventura é única com mapas, missões e eventos processuais. Explore Fahrul no modo de um jogador, cooperativo local ou online.",
+      "de": "For The King ist eine fordernde Mischung aus Strategie, rundenbasiertem Kampf und Roguelike-Elementen. Jeder Spieldurchlauf ist dank prozeduraler Karten, Quests und Ereignisse einzigartig. Erkunde Fahrul im Einzelspieler-, Lokal- oder Online-Koop-Modus.",
+      "tr": "For The King stratejinin, sıra temelli savaşın ve rogue benzeri unsurların zorlayıcı bir karışımıdır. Yöntemsel haritalar, görevler ve olaylar sayesinde her oyun eşsizdir. Tek oyuncu, yerel veya çevrimiçi eşli seçeneklerle Fahrul'u keşfedin.",
+      "pl": "For the King to wymagające połączenie strategii, systemu walki w trybie turowym i elementów gier z gatunku roguelike. Każda rozgrywka jest wyjątkowa dzięki proceduralnie generowanym mapom, zadaniom i wydarzeniom. Poznaj świat Fahrul w trybie dla pojedynczego gracza albo w trybie współpracy lokalnej lub sieciowej.",
+      "ru": "For The King — сложная смесь стратегии, пошаговых боев и элементов rogue-like. Каждое прохождение уникально благодаря процедурной генерации карт, квестов и событий. Исследуйте Фарул в одиночном или кооперативном режиме по локальной сети или через Интернет.",
+      "ar": "For The King عبارة عن مزيج صعب من الإستراتيجية والقتال القائم على تناوب الأدوار وعناصر الحركة والمحاكاة. كل مرة لعب هي فريدة من نوعها مع خرائط وأسئلة وأحداث مختلفة. استكشف فاهرول كلاعب منفرد أو لعب تعاوني محلي أو عبر الإنترنت.",
+      "zh": "《For The King》是一个具有战略，回合制战斗和Roguelike元素的混合体。每一次游玩都是独一无二的随机地图、任务、奖励和事件。单人游玩，或者通过局域网合作模式或在线合作模式来探索Fahrul。",
+      "ja": "『For The King』は、ストラテジー、ターン制バトル、ローグライク要素をミックスしたやりがいのあるゲーム。手順に沿って生成されるマップ、クエスト、イベントでプレイするたびに新鮮。シングルプレイヤー、ローカル/オンライン協力プレイでファーラル王国を探索しよう。"
+    }
   },
   "galactic-civilizations-iii": {
     "description": "Build a civilization that will stand the test of time! Choose from dozens of unique races and make a name for yourself across the galaxy through diplomacy, espionage, technological advances, and more.",
     "developer": "Stardock Entertainment",
     "publisher": "Stardock Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "¡Crea una civilización que resista el paso del tiempo! Elige entre decenas de razas únicas y lábrate un nombre por toda la galaxia gracias a la diplomacia, el espionaje, los avances tecnológicos y mucho más.",
+      "pt-br": "Construa uma civilização que resistirá ao teste do tempo! Escolha entre dezenas de raças singulares e fique famoso em toda a galáxia usando diplomacia, espionagem, avanços tecnológicos e muito mais.",
+      "de": "Erschaffe eine Zivilisation, die die Zeit überdauert! Wähle unter Dutzenden von einzigartigen Völkern und mache dir mit Hilfe von Diplomatie, Spionage, technologischem Fortschritt und mehr einen Namen in der Galaxie.",
+      "tr": "Zamana meydan okuyacak bir uygarlık kur! Düzinelerce eşsiz ırk arasından seçim yaparak diplomasi, casusluk, teknolojik gelişmeler ve daha fazlasıyla galakside adını duyur!",
+      "pl": "Zbuduj cywilizację, która wytrzyma próbę czasu! Wybieraj spośród dziesiątek unikalnych ras i wyrób sobie markę w całej galaktyce dzięki dyplomacji, szpiegostwu, postępowi technologicznemu i nie tylko.",
+      "ru": "Постройте цивилизацию, которая выдержит испытание временем! Выбирайте свою расу из десятков доступных и ведите свой народ к величию, используя дипломатию, шпионаж, техническое превосходство и другие средства.",
+      "ar": "شيّد حضارة تصمد أمام اختبار الزمن! اختر من بين عشرات الأعراق الفريدة من نوعها واصنع لنفسك اسمًا في جميع أنحاء المجرة من خلال الدبلوماسية والتجسس والتقدم التكنولوجي وغير ذلك.",
+      "zh": "建立一个经得起时间考验的文明！从几十个独特的种族中选择，并通过外交、间谍活动、技术进步等，在银河系中为自己扬名立万。",
+      "ja": "時の試練に耐えうる文明を打ち立てよう！数十種の特徴的な種族から選択し、外交、スパイ活動、技術進化などを通じて銀河中に名声を轟かせよう。"
+    }
   },
   "ghostrunner": {
     "description": "Ghostrunner offers a unique single-player experience: fast-paced, violent combat, and an original setting that blends science fiction with post-apocalyptic themes. It tells the story of a world that has already ended and its inhabitants who fight to survive.",
     "developer": "One More Level and 3D Realms",
     "publisher": "505 Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Ghostrunner ofrece una experiencia única para un solo jugador con combates trepidantes y violentos, además de una ambientación que combina la ciencia ficción con temas posapocalípticos. Descubre la historia de un mundo que ha llegado a su fin y cuyos habitantes luchan por sobrevivir.",
+      "pt-br": "Ghostrunner proporciona uma experiência de jogador solo única: combate violento em ritmo acelerado e um cenário original, que combina temas de ficção científica com temas pós-apocalípticos. Ele conta a história de um mundo que já chegou ao fim e de seus habitantes, que lutam para sobreviver.",
+      "de": "Ghostrunner bietet ein einzigartiges Einzelspieler-Erlebnis: rasante, gewalttätige Kämpfe und eine originelle Umgebung, die Science-Fiction mit postapokalyptischen Elementen verbindet. Es wird die Geschichte einer bereits untergegangenen Welt und ihrer Bewohner erzählt, die ums Überleben kämpfen.",
+      "tr": "Ghostrunner tek oyunculu benzersiz bir deneyim sunar: Hızlı tempolu bir oyun, şiddet içeren bir savaş ve bilim kurguyu kıyamet sonrası temalarla bir araya getiren orijinal bir ortam. Bu oyun, zaten sona ermiş bir dünyanın ve hayatta kalmak için savaşan sakinlerinin hikâyesini anlatır.",
+      "pl": "Ghostrunner zapewnia wyjątkowe wrażenia dla jednego gracza: angażującą, brutalną walkę i oryginalną scenerię, która łączy cyberpunk z elementami postapokaliptycznymi. Opowiada o świecie, który już się skończył, i o jego mieszkańcach walczących o przetrwanie.",
+      "ru": "Игра Ghostrunner предлагает уникальный режим одиночной игры: динамичное жестокое сражение в оригинальной атмосфере, где научная фантастика сочетается с постапокалиптической тематикой. Игра расскажет вам историю мира, который остался в прошлом и обитатели которого вынуждены постоянно сражаться, чтобы выжить.",
+      "ar": "تقدم لعبة Ghostrunner تجربة فريدة لوضع اللاعب الواحد: قتال عنيف سريع الخطى، وإعدادات أصلية تمزج الخيال العلمي مع نُسُق ما بعد نهاية العالم. فهي تروي قصة عالم انتهى بالفعل وسكانه الذين يقاتلون من أجل البقاء.",
+      "zh": "《幽灵行者》提供了独特的单玩家游戏体验：快节奏的暴力战斗，以及将科幻故事与世界末日主题相融合的原生环境。它讲述了一个已终结的世界，以及在其中为生存而战的居民的故事。",
+      "ja": "『ゴーストランナー』はシングルプレイ・エクスペリエンスを提供しています。アクションたっぷりの激しい戦闘、そして文明崩壊後の世界とサイエンスフィクションの融合をテーマにした、独創的な舞台。終焉を迎えた世界に生き残った人々のサバイバルを描く。"
+    }
   },
   "ghostrunner-2": {
     "description": "Blood will run in Ghostrunner 2, a hardcore FPP slasher set in a post-apocalyptic cyberpunk future. Become the ultimate cyber ninja and prepare for epic boss fights, improved skills, an interactive story, new game modes, and captivating synthwave soundtrack.",
     "developer": "One More Level",
     "publisher": "505 Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Correrá la sangre en Ghostrunner 2, juego de acción en 1.ª persona en un futuro ciberpunk postapocalíptico. Sé el mejor ciberninja con luchas contra jefes, habilidades mejoradas, una historia interactiva, nuevos modos y una banda sonora synthwave cautivadora.",
+      "pt-br": "O sangue irá correr em Ghostrunner 2, um FPP slasher hardcore em um futuro pós-apocalíptico. Torne-se o ciberninja supremo e prepare-se para épicas lutas contras chefes, habilidades melhoradas, história interativa, novos modos de jogo e uma cativante trilha sonora synthwave.",
+      "de": "Blut wird in Ghostrunner 2 fließen, dem Ego-Slasher in einer postapokalyptischen Cyberpunk-Zukunft. Werde zum Cyber-Ninja. Es warten epische Bosskämpfe, verbesserte Fähigkeiten, eine interaktive Geschichte, neue Spielmodi und ein Synthwave-Soundtrack.",
+      "tr": "Kıyamet sonrası siberpunk bir gelecekte geçen birinci şahıs slasher Ghostrunner 2'de kan akacak. En iyi siber ninja ol ve destansı elebaşı dövüşlerine, gelişmiş becerilere, interaktif bir hikâyeye, yeni oyun modlarına ve büyüleyici synthwave müziğine hazırlan.",
+      "pl": "W Ghostrunner 2 poleje się krew. Nadchodzi hardcorowy slasher FPP w cyberpunkowej, postapokaliptycznej przyszłości. Czekają cię niezwykłe walki z bossami, ulepszone umiejętności, interaktywna historia i nowe tryby gry polane synthwave'ową ścieżkę dźwiękową.",
+      "ru": "Кровь прольётся в Ghostrunner 2 — слэшере от первого лица, действие которого происходит в киберпанковом мире. Станьте совершенным киберниндзя и приготовьтесь к схваткам с боссами, интерактивной истории, новым режимам и потрясающему синтвейв-саундтреку.",
+      "ar": "ستُراق الدماء في لعبة Ghostrunner 2، وهي لعبة رعب صعبة من منظور الشخص الأول في مستقبل السايبر بانك بعد نهاية العالم. كن النينجا الآلي الأفضل على الإطلاق واستعد لخوض معارك زعماء حامية الوطيس، بمهارات محسّنة وقصة تفاعلية وأوضاع جديدة في اللعبة وموسيقى تصويرية مذهلة.",
+      "zh": "在赛博朋克末世中冒险，体验这款令人热血贲张的第一人称视角硬核砍杀游戏。 成为终极赛博忍者，与 BOSS 进行史诗般的决战。改进的技能系统、互动性剧情、全新的游戏模式，以及令人着迷的合成波原声配乐。",
+      "ja": "サイバーパンクの未来を舞台にしたハードコアFPPアクションゲーム『ゴーストランナー2』で、再び死線を駆け抜けろ！ 最強のサイバー忍者となり、シンセサイザー・トラックを聴きながら、大迫力のボス戦、進化したスキル、インタラクティブなストーリー、新たなゲームモードに挑む！"
+    }
   },
   "ghostwire-tokyo": {
     "description": "Tokyo's population has vanished and deadly supernatural forces prowl the streets. Hone your otherwordly abilities to unravel the truth behind the disappearance and save the city. Explore brand-new single player content with the Spider's Thread update!",
     "developer": "Tango Gameworks",
     "publisher": "Bethesda Softworks",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "La población de Tokio se ha desvanecido, y fuerzas sobrenaturales recorren las calles. Afina tus destrezas ultraterrenales para desvelar la verdad tras las desapariciones y salvar la ciudad. ¡Explora nuevo contenido para un jugador con El hilo de la araña!",
+      "pt-br": "A população de Tóquio desapareceu e forças sobrenaturais mortais se espalharam pelas ruas. Refine suas habilidades extraterrenas para descobrir a verdade e salve a cidade. Explore conteúdos inéditos para um jogador com a Atualização de Fio da Aranha!",
+      "de": "Tokios Einwohner sind verschwunden und übernatürliche Mächte machen die Stadt unsicher. Nutze ein Arsenal an Elementarfähigkeiten, um die Wahrheit aufzudecken und Tokio zu retten. Das Update „Der Faden der Spinne“ bietet jetzt noch mehr spannende Inhalte.",
+      "tr": "Tokyo'nun nüfusu ortadan kayboldu ve ölümcül doğaüstü güçler sokaklarda kol geziyor. Uhrevi becerilerini geliştirerek insanların kayboluşunun ardındaki gerçeği açığa çıkar ve şehri kurtar. Spider's Thread güncellemesiyle yepyeni tek oyunculuk içeriği keşfet!",
+      "pl": "Mieszkańcy Tokio zniknęli, a na ulicach miasta grasują mordercze istoty nadprzyrodzone. Wykorzystaj swoje nadzwyczajne zdolności, aby rozwikłać zagadkę tajemniczych zniknięć i ocalić Tokio. Odkryj zupełnie nową zawartość aktualizacji Pajęcza Nić!",
+      "ru": "Жители Токио исчезли, а городские улицы заполнили опасные потусторонние существа. В вашем распоряжении мощные способности и сила стихий. Узнайте, что стало с пропавшими людьми, и спасите Токио. Сюжетное обновление «Паутинка» с новым контентом для одного игрока можно загрузить совершенно бесплатно.",
+      "ar": "لقد اختفى سكان طوكيو، وتجوب الشوارع قوى مميتة خارقة للطبيعة. طوّر قدراتك الخارقة للمألوف لكشف حقيقة الاختفاء وأنقذ طوكيو. استكشف محتوى اللعب الفردي الجديد مع تحديث خيوط العنكبوت!",
+      "zh": "东京的人口已消隐无踪，致命超自然之力席卷街头。使用你的异世界技能，解开人口消失背后的真相，拯救东京。在蜘蛛丝更新中体验全新的单人模式内容！",
+      "ja": "突然、東京の人々が消失し、かつての大都市は禍々しき異界の存在の手に落ちた。「超常」の元素を操る能力を行使して、消失事件の謎を解き明かし、東京の危機に立ち向かえ。「蜘蛛の糸アップデート」で大幅に追加された、新たなコンテンツを楽しもう！"
+    }
   },
   "horizon-chase-turbo": {
     "description": "Horizon Chase Turbo is a racing game inspired by the great hits of the 80's and 90's. It recreates the classic arcade gameplay with unbound speed limits of fun. Full throttle on and enjoy!",
     "developer": "AQUIRIS",
     "publisher": "AQUIRIS",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Horizon Chase Turbo es un juego de carreras inspirado en los grandes éxitos de los años 80 y 90. Revive la jugabilidad arcade clásica y disfruta de una diversión sin límites de velocidad. ¡Pisa a fondo y pásatelo en grande!",
+      "pt-br": "Horizon Chase Turbo é um jogo de corrida inspirado nos grandes sucessos dos anos 80 e 90. Ele recria a jogabilidade de arcades clássicos e oferece velocidade e diversão ilimitadas. Coloque o pé na tábua e divirta-se!",
+      "de": "Horizon Chase Turbo ist ein Rennspiel, das von den großen Hits der 80er und 90er Jahre inspiriert ist. Es imitiert das klassische Arcade-Gameplay mit rasantem Rennspaß. Gib Vollgas und der Spaß geht los!",
+      "tr": "Horizon Chase Turbo, 80'lere ve 90'lara damgasını vuran oyunlardan esinlenen bir yarış oyunu. Bu oyun sınırsız bir eğlence ile klasik arcade oynanışı yeniden yaratıyor. Gazı kökle ve tadını çıkar!",
+      "pl": "Horizon Chase Turbo to gra wyścigowa zainspirowana największymi hitami lat 80. i 90. Odtwarza ona klasyczną arkadową rozgrywkę i oferuje zabawę bez ograniczeń (prędkości). Gaz do dechy i jazda!",
+      "ru": "Horizon Chase Turbo — это гоночная игра, навеянная великолепными хитами 80-х и 90-х. Здесь воссоздан классический аркадный геймплей, где нет скоростных ограничений. Так что газ в пол — и вперёд!",
+      "ar": "Horizon Chase Turbo هي لعبة سباق مستوحاة من الألعاب الشهيرة الرائعة خلال حقبتي الثمانينيات والتسعينيات. وتعيد اللعبة إحياء طريقة لعب الأركيد الكلاسيكية مع آفاق من المرح بسرعة غير محدودة. اضغط على بدال السرعة لآخره واستمتع!",
+      "zh": "《Horizon Chase Turbo》的灵感源自 80 年代和 90 年代的流行赛车游戏。 它重现了经典街机游戏，让你可以随心所欲地畅玩飙车。 踩下油门，尽情享受吧！",
+      "ja": "『Horizon Chase Turbo』は1980年代から1990年代に人気を博したゲームにインスピレーションを得たレーシングゲームです。 クラシックなアーケードレーシングゲームの感触を余すところなく再現したこのゲームに、楽しさのスピード制限はありません。 フルスロットルで楽しみましょう！"
+    }
   },
   "hyper-light-drifter": {
     "description": "Echoes of a dark and violent past resonate throughout a savage land, steeped in treasure and blood. Hyper Light Drifter is an action adventure RPG in the vein of the best 16­bit classics, with modernized mechanics and designs on a much grander scale.",
     "developer": "Heart Machine",
     "publisher": "Heart Machine",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Los ecos de un pasado oscuro y violento resuenan en una tierra salvaje repleta de tesoros y sangre. Hyper Light Drifter es una aventura de rol y acción que sigue la estela de los juegos clásicos de 16 ­bits, con mecánicas y diseños modernizados a gran escala.",
+      "pt-br": "Ecos de um passado sombrio e violento ressoam por uma terra selvagem, imersa em tesouros e sangue. Hyper Light Drifter é um RPG de ação e aventura que segue a linha dos clássicos de 16 bits, com mecânicas e desenhos modernos em uma escala muito maior.",
+      "de": "Die Echos einer dunklen und brutalen, längst vergangenen Zeit schwingen durch ein wildes Land voller Schätze und Blut. Hyper Light Drifter ist ein Action-Adventure im Stil großartiger 16-Bit-Klassiker, mit modernen Spielmechaniken und aktuellem Design in ganz neuer Größenordnung.",
+      "tr": "Karanlık ve şiddetli bir geçmişin yankıları, hazine ve kanla dolu vahşi topraklar boyunca yankılanıyor. Hyper Light Drifter, çok daha büyük bir ölçekte modern mekaniklere ve tasarımlara sahip, en iyi 16bit klasikleri ayarında bir aksiyon macera RYO oyunudur.",
+      "pl": "Echa mrocznej i brutalnej przeszłości rozbrzmiewają w, przesiąkniętym krwią i pełnym skarbów, dzikim kraju. Hyper Light Drifter to przygodowa gra akcji w stylu najlepszych 16-bitowych klasyków, ze zmodernizowaną mechaniką rozgrywki i projektami na znacznie większą skalę.",
+      "ru": "Отзвуки темного и жестокого прошлого слышны в диких краях, полных сокровищ и кровопролития. Hyper Light Drifter — приключенческая ролевая игра в лучших традициях 16-битной классики с современными механиками и масштабными улучшениями игрового процесса.",
+      "ar": "أصداء الماضي المظلم العنيف يتردد صداها في جميع أنحاء أرض متوحشة، غارقة في الكنوز والدماء. Hyper Light Drifter هي لعبة مغامرة وحركة عبر تقمص الأدوار في سياق أفضل ألعاب 16بت الكلاسيكية، مع آليات وتصاميم محدثة على نطاق أعظم بكثير.",
+      "zh": "在这片充满财富和鲜血的蛮荒之地上，黑暗暴力的过去之声不断回响。 《Hyper Light Drifter》是一款动作冒险RPG游戏，采用最出色的经典16位像素风、现代游戏机制以及更加宏大的设计规模。",
+      "ja": "暗く暴力的な過去の残響が、宝と血に染まった荒地に響き渡る。 『Hyper Light Drifter』は、16ビット風の雰囲気の中に現代のメカニクスを搭載し、より壮大なスケールで開発したアクションアドベンチャーRPG。"
+    }
   },
   "idle-champions-of-the-forgotten-realms": {
     "description": "Idle Champions of the Forgotten Realms is a Dungeons & Dragons strategy management game uniting characters from throughout the D&D multiverse into a grand adventure.",
     "developer": "Codename Entertainment",
     "publisher": "Codename Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Idle Champions of the Forgotten Realms es un juego de estrategia de Dungeons & Dragons donde se reúnen los personajes de todo el multiverso de D&D en una gran aventura.",
+      "pt-br": "Idle Champions of the Forgotten Realms é um jogo de gerenciamento de estratégia de Dungeons & Dragons que reúne personagens de todo o multiverso de D&D em uma grande aventura.",
+      "de": "Idle Champions of the Forgotten Realms ist ein strategisches Management-Spiel aus der Welt von Dungeons & Dragons, das Charaktere aus dem gesamten D&D-Multiversum in einem großen Abenteuer vereint.",
+      "tr": "Idle Champions of the Forgotten Realms, D&D çoklu evrenlerindeki karakterleri tek bir büyük macerada toplayan bir Dungeons & Dragons strateji yönetim oyunudur.",
+      "pl": "Idle Champions of the Forgotten Realms to gra strategiczna Dungeons & Dragons łącząca postacie z różnych uniwersów D&D w jedną wielką przygodę.",
+      "ru": "Idle Champions of the Forgotten Realms — это стратегическая игра, действие которой происходит в мире Dungeons & Dragons. Она объединяет персонажей со всей мультивселенной D&D в одно грандиозное приключение.",
+      "ar": "Idle Champions of the Forgotten Realms هي أحد ألعاب Dungeons & Dragons من فئة إدارة الاستراتيجيات، وفيها تجتمع الشخصيات من جميع أنحاء الكون المتعدد لـ D&D لخوض مغامرة كبرى.",
+      "zh": "《Idle Champions of the Forgotten Realms》是一款“龙与地下城”系列战略管理游戏，它将“龙与地下城”多元宇宙世界的角色汇入一场宏大的冒险旅程当中。",
+      "ja": "『Idle Champions of the Forgotten Realms』は、「ダンジョンズ＆ドラゴンズ」の多元宇宙のキャラクターが一堂に会し、大冒険を繰り広げる戦略管理ゲームです。"
+    }
   },
   "inside": {
     "description": "Hunted and alone, a boy finds himself drawn to the center of a dark project.",
     "developer": "Playdead",
     "publisher": "Playdead",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Perseguido y solo, un niño se ve sumido en un proyecto siniestro.",
+      "pt-br": "Um garoto perseguido e sozinho é atraído para o centro de um projeto sombrio.",
+      "de": "Allein auf der Flucht – ein Junge gerät immer tiefer in die Machenschaften eines dunklen Projekts.",
+      "tr": "Terk edilmiş ve yalnız bir çocuk, kendini karanlık bir projenin merkezine çekilmiş bir halde buluyor.",
+      "pl": "Samotny, ścigany chłopiec zostaje wciągnięty w sam środek mrocznego projektu.",
+      "ru": "Гонимый и одинокий мальчик держит путь к самому центру зловещего проекта.",
+      "ar": "يجد فتى نفسه عالقًا ووحيدًا في منتصف مشروع سري مظلم.",
+      "zh": "孤身只影且遭到追击，男孩发现自己身陷于某个黑暗计划之中。",
+      "ja": "追われに追われて一人きり、少年はいつのまにか闇のプロジェクトの中枢に引きずり込まれていた。"
+    }
   },
   "into-the-breach": {
     "description": "Control powerful mechs from the future to defeat an alien threat. Each attempt to save the world presents a new randomly generated challenge in this turn-based strategy game from the makers of FTL.",
     "developer": "Subset Games",
     "publisher": "Subset Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Controla poderosos mechs del futuro para derrotar a una amenaza alienígena. Cada intento de salvar el mundo presenta un nuevo desafío generado de forma aleatoria en este juego de estrategia por turnos de los creadores de FTL.",
+      "pt-br": "Controle poderosos mechs do futuro para derrotar uma ameaça alienígena. Cada tentativa de salvar o mundo traz um novo desafio gerado aleatoriamente neste jogo de estratégia em turnos desenvolvido pelos criadores de FTL.",
+      "de": "Steuere mächtige Mechs aus der Zukunft, um eine außerirdische Bedrohung zu besiegen. In diesem rundenbasierten Strategiespiel der Macher von FTL stellt jeder Versuch, die Welt zu retten, dich vor eine neue zufällig generierte Herausforderung.",
+      "tr": "Uzaydan gelen bir tehdidi yenmek için geleceğin güçlü mekanik robotlarını kontrol edin. FTL'nin yaratıcılarından bu sıra temelli strateji oyununda dünyayı kurtarmaya yönelik her girişim, rastgele oluşturulmuş yeni bir meydan okuma anlamına geliyor.",
+      "pl": "Przejmij kontrolę nad potężnymi mechami z przyszłości i zwalcz zagrożenie ze strony kosmitów. Podczas każdej próby ratowania świata w tej strategicznej grze turowej od twórców FTL staniesz przed nowym, wygenerowanym losowo wyzwaniem.",
+      "ru": "Управляйте мощными мехами из будущего, чтобы отразить инопланетную угрозу. В этой пошаговой стратегии от создателей FTL каждая попытка спасти мир — это новая случайно сгенерированная миссия.",
+      "ar": "تحكم في آليات قوية من المستقبل لهزيمة تهديد فضائي. تقدم كل محاولة لإنقاذ العالم تحديًا جديدًا تم إنشاؤه عشوائيًا في هذه اللعبة الإستراتيجية القائمة على تناوب الأدوار من صانعي FTL.",
+      "zh": "控制来自未来的强大机甲打败外星威胁。这款回合制策略游戏由《FTL》作者制作，游戏中每一次的救世尝试都会带来一个新的随机生成挑战。",
+      "ja": "未来の世界でパワフルなMechを操り、エイリアンの脅威を退けよ。世界を救おうとするたびに、新たなチャレンジがランダムで生成される。『FTL』のクリエイター達が贈るターン型ストラテジーゲームをぜひお試しあれ。"
+    }
   },
   "invincible-presents-atom-eve": {
     "description": "Become Atom Eve and take control of your own path as one of the most powerful superheroes in the Invincible universe! Unravel a mystery and balance the dangers and responsibilities of being a superhero with the relatable challenges of everyday life.",
     "developer": "Terrible Posture Games",
     "publisher": "Skybound Games",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    },
+    "steamApp": "2060870"
   },
   "jotun-valhalla-edition": {
     "description": "Jotun is a hand-drawn action-exploration game set in Norse mythology. In Jotun, you play Thora, a Viking warrior who died an inglorious death and must prove herself to the Gods to enter Valhalla. Impress the Gods!",
     "developer": "Thunder Lotus",
     "publisher": "Thunder Lotus",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Jotun es un juego de acción y exploración dibujado a mano ambientado en la mitología nórdica. En Jotun jugarás con Thora, una guerrera vikinga que tuvo una muerte deshonrosa y que, por tanto, debe probar su valía ante los dioses del Valhalla. ¡Impresiona a los dioses!",
+      "pt-br": "Jotun é um jogo de ação e exploração desenhado à mão, ambientado na mitologia nórdica. Você interpreta Thora, uma guerreira viking que sofreu uma morte inglória e precisa provar seu valor aos deuses para entrar em Valhalla. Impressione os deuses!",
+      "de": "Jotun ist ein handgezeichnetes Action- und Entdeckungsspiel nach dem Vorbild nordischer Mythologie. In Jotun spielst du Thora, eine Wikingerkriegerin, die einen ruhmlosen Tod starb und sich vor den Göttern beweisen muss, um Walhalla zu erreichen. Beeindrucke die Götter!",
+      "tr": "Jotun, İskandinav mitolojisinde geçen elle çizilmiş aksiyon keşif oyunudur. Jotun'da, utandırıcı bir ölümle hayatı son bulan ve Valhalla'ya girmek için Tanrılara kendini kanıtlaması gereken bir Viking savaşçısı olan Thora'yı oynuyorsunuz. Tanrıları etkileyin!",
+      "pl": "Jotun to gra akcji z ręcznie rysowaną grafiką, osadzona w mitologii nordyckiej. Podczas gry w Jotun wcielasz się w Thorę, wikińską wojowniczkę. Nie zginęła ona chwalebną śmiercią i teraz musi udowodnić bogom, że jest warta Valhalli. Zaimponuj bogom!",
+      "ru": "Jotun — это рисованный приключенческий экшен в мире скандинавской мифологии. В Jotun вы играете за Тору, воина-викинга, которая умерла бесславной смертью и должна доказать богам, что достойна попасть в Вальхаллу. Произведите впечатление на богов!",
+      "ar": "Jotun هي لعبة استكشاف وحركة مرسومة يدويًا وتقع أحداثها في الأساطير الإسكندنافية. في Jotun، أنت تلعب دور ثورا، محاربة الفايكنج التي ماتت موتة شائنة ويجب أن تثبت نفسها للآلهة كي تدخل فالهالا. أثر إعجاب الآلهة!",
+      "zh": "《Jotun》是一款基于北欧神话的手绘风格动作探险游戏。在《Jotun》中，你将扮演Thora，一位死得毫无尊严的维京战士，她必须再次向诸神证明自己才能进入英灵殿。折服众神！",
+      "ja": "『Jotun』は北欧神話をテーマとした手描きのアクション探索ゲームです。あなたは、不名誉な死を遂げたバイキングの戦士Thoraとして、神々に自らの力を示しValhallaへと向かわねばなりません。神々を驚かせよう！"
+    }
   },
   "killing-floor-2": {
     "description": "In KILLING FLOOR 2, players descend into continental Europe after it has been overrun by horrific, murderous clones called Zeds that were created by rogue elements of the Horzine Corporation. 6-player Co-Op & 12-player VS Zed-slaughtering mayhem.",
     "developer": "Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "En KILLING FLOOR 2, los jugadores se adentran en una Europa continental infestada por unos horripilantes y sanguinarios clones llamados Zeds, creados por elementos corruptos de Horzine Corporation. 6 jugadores en modo cooperativo y 12 jugadores contra Zeds en caóticas masacres.",
+      "pt-br": "Em KILLING FLOOR 2, os jogadores descem para a Europa continental depois que ela é invadida por clones horripilantes e assassinos chamados Zeds, que foram criados por elementos nocivos da Horzine Corporation. Um jogo cooperativo de 6 jogadores e 12 jogadores contra os Zeds em uma carnificina caótica.",
+      "de": "In KILLING FLOOR 2 begeben sich die Spieler auf das europäische Festland, das von grauenvollen, blutrünstigen Klonen, „Zeds“ genannt, überrannt wurde, die von skrupellosen Elementen der Horzine Corporation erschaffen wurden. 6-Spieler-Koop- und 12-Spieler-gegen-Zeds-Gemetzel.",
+      "tr": "KILLING FLOOR 2'de oyuncular, Horzine Corporation'ın art niyetli unsurlarınca yaratılan Zed adı verilen korkunç katillerin işgal ettiği Avrupa kıtasına iner. 6 kişilik Eşli oyun modu ve 12 kişilik VS modu ile Zed katliamlarıyla dolu bir kargaşa.",
+      "pl": "W KILLING FLOOR 2 gracze udają się do kontynentalnej Europy opanowanej przez przerażające, zabójcze klony zwane Zedami, które stworzyli zbuntowani pracownicy Horzine Corporation. Gra zawiera tryb kooperacyjny dla sześciu graczy i szalony tryb wspólnego likwidowania Zedów dla 12 graczy.",
+      "ru": "В KILLING FLOOR 2 игроки оказываются в континентальной Европе после того, как она была захвачена ужасными смертоносными клонами, Зедами, созданными безумным учёным из корпорации Horzine. Совместная мясорубка на 6 игроков против адской орды Зедов или на 12 игроков с возможностью почувствовать себя в шкуре мутанта.",
+      "ar": "يهبط اللاعبون، في لعبة KILLING FLOOR 2، على قارة أوروبا بعد أن اجتاحتها مخلوقات مستنسخة مريعة وقاتلة تُدعى Zeds قامت بتصنيعها عناصر خبيثة من شركة Horzine Corporation. العب في وضع لعب تعاوني بمشاركة 6 لاعبين وفوضى مجازر 12 لاعب في مواجهة مخلوقات Zed.",
+      "zh": "在《KILLING FLOOR 2》中，玩家将深入欧洲大陆。在这里，因为 Horzine Corporation 的实验失败，出现了大批可怕的凶残“Zed”克隆体，整个欧洲陷入了瘫痪和混乱。你将投入 6 人合作小队，或者 12 人混战，来掀起“Zed”屠虐风暴。",
+      "ja": "『KILLING FLOOR 2』では、プレイヤーは、Horzine社の不良変異体によって作り出されたZedと呼ばれる恐ろしい殺人的なクローンに侵略された後の欧州大陸に降下する。6人での協力プレイ、そして12人のプレイヤー対Zedの虐殺攻勢。"
+    }
   },
   "kingdom-come-deliverance": {
     "description": "Kingdom Come: Deliverance is a story-driven open-world RPG that immerses you in an epic adventure in the Holy Roman Empire. Avenge your parents' death as you battle invading forces, go on game-changing quests, and make influential choices.",
     "developer": "Warhorse Studios",
     "publisher": "Prime Matter",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Kingdom Come: Deliverance es un juego de rol de mundo abierto y corte narrativo que te sumerge en una aventura épica en el Sacro Imperio Romano. Venga la muerte de tus padres mientras luchas contra las fuerzas invasoras, realizas misiones que cambian el juego y tomas decisiones influyentes.",
+      "pt-br": "Kingdom Come: Deliverance é um RPG de mundo aberto que avança conforme a narrativa, no qual você mergulha em uma aventura épica no Sacro Império Romano. Vingue a morte de seus pais enquanto luta contra forças invasoras, cumpra missões que mudam o jogo e faça escolhas importantes.",
+      "de": "Kingdom Come: Deliverance ist ein handlungsbetontes RPG mit offener Spielwelt, das dich auf eine abenteuerliche Reise ins Heilige Römische Reich entführt. Bekämpfe die einfallenden Horden, erfülle den Spielverlauf verändernde Quests, triff richtungsweisende Entscheidungen und räche den Tod deiner Eltern.",
+      "tr": "Kingdom Come: Deliverance, seni Kutsal Roma İmparatorluğu'nda destansı bir maceraya sürükleyen, hikâye odaklı bir açık dünya RYO'dur. İstilacı güçlerle savaşırken ebeveynlerinin ölümünün intikamını al, oyunun gidişatını değiştiren görevlere devam et ve etkili tercihler yap.",
+      "pl": "Kingdom Come: Deliverance to fabularna gra RPG osadzona w otwartym świecie, która przeniesie Cię na terytorium Świętego Cesarstwa Rzymskiego i umożliwi przeżycie wciągającej przygody. Pomścij śmierć swoich rodziców, walcząc z najeźdźcami, wykonując zadania wpływające na grę i podejmując ważne dla jej przebiegu wybory.",
+      "ru": "Kingdom Come: Deliverance — это сюжетная ролевая игра с открытым миром, в которой вас ждёт великое приключение на территории Священной Римской империи. Отомстите за смерть родителей, сражаясь с силами захватчиков, выполняйте судьбоносные задания и принимайте важнейшие решения.",
+      "ar": "Kingdom Come: Deliverance هي لعبة تقمص أدوار تعتمد على قصة تدور أحداثها في عالم مفتوح تلعب فيها بجميع حواسك في مغامرة ملحمية في الإمبراطورية الرومانية المقدسة. انتقم لمقتل والديك بينما تقاتل القوات الغازية، وتنفذ المهام التي تغيّر مسار اللعبة، وتتخذ قرارات مؤثرة.",
+      "zh": "《天国：拯救》是一款故事驱动的开放世界角色扮演游戏，让你沉浸在神圣罗马帝国时代的史诗级冒险旅程之中。你必须击退侵略势力、肩负起影响世界的任务并做出举足轻重的重大抉择，来为你的家人们的死报仇。",
+      "ja": "『Kingdom Come: Deliverance』は、神聖ローマ帝国を舞台にした、壮大な冒険に没入できるストーリー主体のオープンワールドRPG。両親の仇を討つために侵略軍と戦い、形勢を一変させるクエストに挑戦し、影響力のある選択をしよう。"
+    }
   },
   "kingdom-new-lands": {
     "description": "Tales spread of far off isles with mysteries waiting to be discovered. Rulers will need all the strength of their subjects to sail away and find new kingdoms in these New Lands. Be brave, ruler, and fight to the bitter end, lest these New Lands conquer you instead.",
     "developer": "noio",
     "publisher": "Raw Fury",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Cuenta la historia que existen unas lejanas islas con misterios que aguardan ser descubiertas. Para navegar, los dirigentes necesitarán de sus súbditos todas las fuerzas y encontrar nuevos reinos en estas nuevas tierras.",
+      "pt-br": "As lendas falam de ilhas distantes com mistérios à espera de serem descobertos. Os senhores vão precisar de toda a força dos seus súditos para saírem navegando e encontrarem novos reinos nesses New Lands. Seja corajoso, senhor, e lute até o amargo fim, ou os New Lands é que haverão de o derrotar.",
+      "de": "Man erzählt sich Geschichten von entfernten Inseln, deren Mysterien nur auf die Erkundung warten. Herrscher werden die gebündelte Stärke ihrer Untertanen benötigen, um fortzusegeln und neue Königreiche in diesen neuen Landen zu finden.",
+      "tr": "Keşfedilmeyi bekleyen gizemler barındıran uzak adalara dair öyküler anlatılıyor. Bu Yeni Diyarlara yelken açıp yepyeni krallıklar kurmak için hükümdarların, tebaasının gücüne ihtiyacı olacak. Cesaretini topla ve sonuna kadar savaş, ey hükümdar! Yoksa Yeni Diyarlar seni fethedecek.",
+      "pl": "Opowieści o dalekich lądach i czekających na odkrycie tajemnicach zataczają coraz szersze kręgi. Aby pożeglować do tych nowych ziem i założyć tam królestwa, władcy będą potrzebować wspólnej pracy wszystkich swoich poddanych. Odwagi, Wasza Wysokość! Walcz wytrwale i nie pozwól, by Nowe Ziemie cię pokonały.",
+      "ru": "До ваших земель дошли слухи о дальних островах, полных тайн и загадок. Правителям понадобятся все силы и ресурсы их подданных, чтобы отправиться в эти новые земли и основать там колонии. Проявите отвагу и сражайтесь до конца. Иначе новые земли вам не покорить.",
+      "ar": "تنتشر حكايات عن جزر بعيدة بها ألغازٍ من المنتظر اكتشافها. سيحتاج الحكام كل قوة رعاياهم للإبحار بعيدًا والعثور على ممالك جديدة على هذه الأرض الجديدة. تحلَّ بالشجاعة، وكُن الحاكم، وقاتل حتى نهاية المعركة الأليمة، خشية أن تقهرك الأراضي الجديدة عوضًا عن ذلك.",
+      "zh": "勇敢前行，成为统治者并奋战到最后， 否则这些新大陆就会政征服你。 《Kingdom》是一款极简的微型策略游戏，拥有现代复古美学元素和环境音轨。玩家们会控制一名国王，在游戏中探索世界、招募忠诚的臣民并抵御贪婪生物的夜袭，以此白手起家，奋力建立王国。",
+      "ja": "このNew Landsに逆に支配されないよう、 勇敢に命をかけて戦おう。 Kingdomは最小限の要素からなるマイクロストラテジーゲームで、レトロなビジュアルと環境音を取り入れたサウンドが特徴です。プレイヤーは国を持たぬ君主となって世界を探索し、忠臣を集め、夜にはグリードの攻撃に耐えながら、自分の王国を作り上げます。"
+    }
   },
   "lego-star-wars-the-skywalker-saga": {
     "description": "Play through all nine Skywalker saga films in a game unlike any other. With over 300 playable characters, over 100 vehicles, and 23 planets to explore, a galaxy far, far away has never been more fun! Includes classic Obi-Wan Kenobi playable character",
     "developer": "TT Games",
     "publisher": "Warner Bros. Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Juega a través de las nueve películas de la saga Skywalker en un videojuego distinto de cualquier otro. Con más de 300 personajes jugables, más de 100 vehículos y 23 planetas para explorar, ¡viajar a una galaxia muy muy lejana nunca ha sido tan divertido! Incluye el personaje jugable Obi-Wan Kenobi clásico",
+      "pt-br": "Jogue todos os nove filmes da saga Skywalker em um jogo diferente de qualquer outro. Com mais de 300 personagens jogáveis, mais de 100 veículos e 23 planetas para explorar, essa galáxia muito, muito distante nunca foi tão divertida! Inclui o Obi-Wan Kenobi clássico como personagem jogável",
+      "de": "Spiele in einem unvergleichlichen Videospiel durch alle neun Filme der Skywalker-Saga. Die weit, weit entfernte Galaxis bietet über 300 spielbare Charaktere, über 100 Schiffe und Fahrzeuge und 23 erkundbare Planeten – noch nie hat sie so viel Spaß gemacht!",
+      "tr": "Eşi benzeri olmayan bir oyunda dokuz Skywalker filminin tamamını oynayın. 300'den fazla oynanabilir karakter, 100'den fazla araç ve keşfedilecek 23 gezegen ile uzak, çok uzak bir galaksi hiç bu kadar eğlenceli olmamıştı! Klasik Obi-Wan Kenobi oynanabilir karakterini içeriyor",
+      "pl": "Zagraj we wszystkie dziewięć filmów sagi Skywalkerów w grze, jakiej jeszcze nie było. Ponad 300 grywalnych postaci, przeszło 100 pojazdów i 23 planety do odkrycia – odległa galaktyka nigdy nie była tak fajna! Zawiera klasyczną i grywalną postać Obi-Wana Kenobiego",
+      "ru": "Пройдите все девять фильмов саги Скайуокеров в игре, не похожей ни на какую другую. Более 300 игровых персонажей, более 100 транспортных средств и 23 планеты для исследования — далёкая-далёкая галактика ещё никогда не была такой увлекательной! Сюда входит классический игровой персонаж Оби-Ван Кеноби",
+      "ar": "يمكنك اللعب عبر جميع أفلام سلسلة سكاي ووكر التسعة في لعبة فريدة من نوعها. مع ما يزيد على 300 شخصية قابلة للعب بها وما يزيد على 100 مركبة و23 كوكبًا للاستكشاف، أصبح من الممكن الاستمتاع بمرح استثنائي في مجرة بعيدة جدًا! تتضمن شخصية أوبي-وان كينوبي الكلاسيكية والقابلة للعب",
+      "zh": "在这款与众不同的游戏中体验所有九部《天行者传奇》电影的情节。游戏中拥有超过 300 名可使用角色、100 余种载具以及 23 颗行星供你探索，在遥不可及的银河系中体验前所未有的趣味性！ 包括经典可使用角色欧比旺·克诺比",
+      "ja": "今までにないゲームで、『スカイウォーカー・サーガ』全9作品を遊び尽くそう。300以上のプレイアブルキャラクター、100台以上のビークル、そして23の探索可能な惑星が登場し、遥か彼方の銀河系がかつてないほど楽しくなりました！ 限定プレイアブルキャラクターのクラシック オビ＝ワン・ケノービを収録"
+    }
   },
   "limbo": {
     "description": "Uncertain of his sister's fate, a boy enters Limbo.",
     "developer": "Playdead",
     "publisher": "Playdead",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Un chico, al desconocer el destino de su hermana, entra en Limbo.",
+      "pt-br": "Um garoto entra no Limbo para descobrir o que aconteceu à irmã dele.",
+      "de": "Ein Junge will wissen, was mit seiner Schwester passiert ist. So betritt er Limbo.",
+      "tr": "Kız kardeşinin kaderinden habersiz olan bir çocuk Limbo'ya girer.",
+      "pl": "Chcąc poznać los, jaki spotkał jego siostrę, chłopiec wkracza do otchłani – wprost w Limbo.",
+      "ru": "Надеясь узнать о судьбе своей сестры, мальчик входит в Limbo.",
+      "ar": "حالة الغموض تجاه مصير شقيقته دفعت الصبي إلى دخول Limbo.",
+      "zh": "为了探明妹妹未知的命运，男孩进入了Limbo的世界。",
+      "ja": "運命に逆らい、妹を探して少年は Limbo の世界に足を踏み入れる"
+    }
   },
   "loop-hero": {
     "description": "The Lich has thrown the world into a timeless loop and plunged its inhabitants into never ending chaos. Wield an expanding deck of mystical cards to place enemies, buildings, and terrain along each unique expedition loop for the brave hero.",
     "developer": "Four Quarters",
     "publisher": "Devolver Digital",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "El Lich ha enviado al mundo entero a un bucle atemporal y ha sumido a sus habitantes en un interminable caos. Utiliza un mazo de cartas místicas en constante expansión para colocar enemigos, edificios y terrenos en cada bucle único de expedición a disposición del valiente héroe.",
+      "pt-br": "O Lich aprisionou o mundo em um ciclo atemporal e mergulhou seus habitantes em um caos sem fim. Empunhe um deck de cards místicos em expansão e posicione inimigos, estruturas e terrenos ao longo de cada ciclo de expedição exclusivo do nosso corajoso herói.",
+      "de": "Der Lich hält die Welt in einer endlosen Zeitschleife gefangen und hat ihre Bewohner in ein Chaos ohne Ende gestürzt! Platziere mit deinem wachsenden Deck mystischer Karten auf jeder der einzigartigen Expeditionsschleifen Gegner, Gebäude und Gelände für den Helden.",
+      "tr": "Lich, dünyayı sonsuz bir döngünün içerisine soktu ve bu dünyanın sakinlerini bitmek bilmeyen bir kaosa sürükledi. Cesur kahramanın girdiği her benzersiz keşif seferi döngüsü boyunca düşmanlar, yapılar ve araziler yerleştirmek için genişleyen bir mistik kart destesi kullan.",
+      "pl": "Licz wrzucił świat w ponadczasową pętlę, pogrążając jego mieszkańców w niekończącym się chaosie. Wykorzystuj możliwą do rozbudowania talię mistycznych kart, aby rozmieszczać wrogów, budynki oraz pola terenu podczas kolejnych wypraw dzielnego bohatera zapętlonego w czasoprzestrzeni.",
+      "ru": "Лич заточил мир во вневременную петлю, и всех его обитателей поглотил нескончаемый хаос. В вашем распоряжении растущая колода загадочных карт, с помощью которой вам предстоит размещать врагов, здания и элементы ландшафта на пути отважного героя в каждом из его неповторимых путешествий.",
+      "ar": "ألقى المسخ (Lich) العالم داخل حلقة أبدية وأغرق سكانه في فوضى لا تنتهي. تسلّح بمجموعة متمددة من البطاقات الخيالية لتضع الأعداء والمباني والأرض على امتداد كل حلقة بعثة فريدة للبطل الشجاع.",
+      "zh": "巫妖（The Lich）让世界陷入了永无止境的循环之中，所有人都饱经无尽混乱的摧残。玩家需操纵一摞不断扩充的神秘卡牌，为英勇的英雄每次独特的冒险循环中设定敌人、建筑和各类地形。",
+      "ja": "Lich（死神）は時を超えたループに世界を投げ込み、住民を終わりのない混乱に陥れた。プレイヤーは、拡張する神秘的なカードデッキを使いこなし、勇敢なヒーローが探検するそれぞれ独自のループに沿って敵、建物、地形を配置していく。"
+    }
   },
   "mages-of-mystralia": {
     "description": "In a world of magic, your mind is your greatest weapon. Learn the ways of magic and design your own spells to fight enemies, navigate treacherous terrain, and right past wrongs in the kingdom of Mystralia.",
     "developer": "Borealys Games",
     "publisher": "Borealys Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "En un mundo de magia, tu mente es tu mejor arma. Aprende el arte de la magia y diseña tus propios hechizos para enfrentarte a tus enemigos, atravesar terrenos peligrosos y enmendar errores del pasado en el reino de Mystralia.",
+      "pt-br": "Em um mundo de magia, sua mente é a sua maior arma. Aprenda os caminhos da magia e crie seus próprios feitiços para lutar contra inimigos, navegar por terrenos traiçoeiros e corrigir erros passados no reino de Mystralia.",
+      "de": "In einer Welt der Magie ist der Verstand deine stärkste Waffe. Erlerne die Magie und entwickle im Königreich Mystralia deine eigenen Zauber, um Gegner zu bekämpfen, tückisches Gelände zu überwinden und Fehler der Vergangenheit wiedergutzumachen.",
+      "tr": "Büyü dünyasında zihnin senin en büyük silahın. Düşmanlarınla savaşmak için farklı büyüleri öğren ve kendi büyülerini tasarla, sinsi arazilerde yolunu bul ve Mystralia krallığında geçmişin yanlışlarını düzelt.",
+      "pl": "W świecie magii Twój umysł to najpotężniejsza broń. Poznaj tajniki magii i twórz własne zaklęcia, żeby pokonać wrogów, odnaleźć się w zdradzieckim terenie oraz naprawić błędy z przeszłości w królestwie Mystralia.",
+      "ru": "В мире волшебства ваш ум — самое мощное оружие. Постигайте мудрость магии и создавайте собственные заклинания, чтобы бороться с врагами, ориентироваться на коварной местности и исправлять ошибки прошлого королевства Мистралия (Mystralia).",
+      "ar": "في عالم السحر، عقلك هو أعظم سلاح تمتلكه. تعلم أساليب السحر وطرقه، وصمم التعاويذ الخاصة بك لمحاربة الأعداء، وتنقل عبر أراضٍ شديدة الوعورة، وصحح أخطاء الماضي في مملكة Mystralia.",
+      "zh": "在一个魔法的世界里，想象力是你最大的武器。了解和打造属于你自己的魔法咒语，探索诡秘多变的地形，消灭凶猛残暴的敌人，并让正义在 Mystralia 王国得到伸张。",
+      "ja": "魔法の世界では、あなたの意志が最大の武器になります。魔法を学び、敵に対抗できる自分だけの呪文を編み出しながら、危険な環境を進み、ミストラリア王国の過去の過ちを正しましょう。"
+    }
   },
   "metro-2033-redux": {
     "description": "In 2013, the world was devastated by an apocalyptic event, annihilating almost all mankind and turning the earth’s surface into a poisonous wasteland. A handful of survivors took refuge in the depths of the Moscow underground, and human civilization entered a new Dark Age. The year is 2033.",
     "developer": "4A Games",
     "publisher": "Deep Silver",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "En el año 2013, el mundo ha quedado devastado por una catástrofe apocalíptica que ha aniquilado a toda la humanidad y ha convertido la superficie terrestre en un páramo contaminado.",
+      "pt-br": "Em 2013, o mundo foi devastado por um evento apocalíptico, aniquilando quase toda a humanidade e transformando a superfície terrestre em um deserto tóxico. Alguns sobreviventes se refugiaram nas profundezas do metrô de Moscou e a civilização humana entrou em uma nova idade das trevas. O ano é 2033.",
+      "de": "2013 wurde die Welt von einem Ereignis apokalyptischen Ausmaßes verwüstet. Fast die gesamte Menschheit wurde vernichtet und die Erdoberfläche verwandelte sich in verseuchtes Ödland.",
+      "tr": "2013'te dünya, neredeyse tüm insanlığı yok eden ve dünya yüzeyini zehirli bir çorak araziye dönüştüren kıyamet benzeri bir olayla harap oldu. Hayatta kalan bir avuç insan, Moskova'nın yeraltı derinliklerine sığındı ve insan uygarlığı yeni bir Karanlık Çağa girdi. Yıl 2033.",
+      "pl": "W 2013 roku świat został zniszczony w wyniku kataklizmu, a prawie cała ludzkość uległa zagładzie. Powierzchnia ziemi stała się trującym pustkowiem. Garstka ocalałych schroniła się w podziemiach moskiewskiego metra, a cywilizację człowieka znów ogarnął mrok średniowiecza. Jest rok 2033.",
+      "ru": "В 2013 году трагическая катастрофа стерла человечество с лица земли и превратила планету в токсичную пустошь. Горстка выживших нашла убежище в глубинах московского метро, а человеческая цивилизация вновь погрузилась в Темные века. 2033 год.",
+      "ar": "في عام 2013، دمر العالم حدث مروع، أهلك كل البشر تقريبًا وحوّل سطح الأرض إلى أرض خراب سامة. لجأت حفنة من الناجين إلى أعماق مترو موسكو، ودخلت الحضارة الإنسانية عصر مظلم جديد. العام هو 2033.",
+      "zh": "2013年，世界已经崩坏，物种灭绝，几乎所有人类都被消灭，地球表面仅剩一片有毒荒原。一些幸存者躲藏在莫斯科地底深处避难，人类的文明进入一个新的黑暗时代。 现在是2033年。整个新世代都在地底下出生和成长，他们彼此围聚在地铁里的沿站城市，挣扎着求生，外面等待着的则是虎视眈眈的变异怪物。 你扮演Artyom，大火的前几天出生，在地底下成长。从未踏出城市探险的你，因地铁系统中心一场命中注定的事件，引发一件危急的任务，警告幸存者一场恐怖威胁即将来临。 这段旅程将你从被人遗忘的地铁地下墓穴，带到地表上毫无人烟的荒野，在那里你的行动将会决定人类的命运。 但如果真正的威胁就在我们之中，又该如何是好呢？",
+      "ja": "2013年、黙示録さながらの出来事によって世界は崩壊した。人類は絶滅の危機に追いやられ、地上は汚染された荒れ地で覆われている。わずかに生き残った人々はモスクワの地下深くに難を逃れ、人類の文明は新たな暗黒時代に入った。 2033年、地下では新しい世代が生まれ、育っていたが、地下鉄の駅を中心とする閉塞した都市では、人間同士あるいは地上でうごめくミュータントとの生き残りを懸けた戦いが繰り広げられている。…"
+    }
   },
   "metro-last-light-redux": {
     "description": "It is the year 2034. Beneath the ruins of post-apocalyptic Moscow, in the tunnels of the Metro, the remnants of mankind are besieged by deadly threats from outside… and within. Mutants stalk the catacombs beneath the desolate surface and hunt amidst the poisoned skies above.",
     "developer": "4A Games",
     "publisher": "Deep Silver",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Es el año 2034. Bajo las ruinas de una Moscú posapocalíptica, en los túneles del metro, los supervivientes de la humanidad están asediados por amenazas mortales del exterior… y el interior. Los mutantes acechan las catacumbas subterráneas y cazan bajo los cielos tóxicos que cubren la superficie desolada.",
+      "pt-br": "Estamos no ano de 2034. Abaixo das ruínas da Moscou pós-apocalíptica, nos túneis de Metrô, o que sobrou da humanidade está cercado por ameaças externas… e internas também. Mutantes vagam pelas catacumbas abaixo da superfície assolada e caçam sob os céus envenenados.",
+      "de": "Wir schreiben das Jahr 2034. Unter den Trümmern des postapokalyptischen Moskaus steht der Rest der Menschheit tödlichen Bedrohungen von innen und von außen gegenüber. Mutanten suchen die Katakomben unter den trostlosen Trümmern heim und jagen durch die vergifteten Lüfte des Himmels.",
+      "tr": "Yıl 2034. Kıyamet sonrası dönemdeki Moskova'nın harabelerinin altında, Metro tünellerinde insanlığın kalıntıları, dışarıdan ve içeriden gelen ölümcül tehditlerle kuşatıldı. Mutantlar, terk edilmiş yüzeyin altındaki yeraltı mezarlarına gizlice girip yukarıdaki zehirli göklerin arasında avlanıyorlar.",
+      "pl": "Jest rok 2034. Głęboko pod ziemią, poniżej ruin post-apokaliptycznej Moskwy biegnie sieć tuneli Metra, gdzie resztka ocalałych przedstawicieli rasy ludzkiej walczy o przetrwanie w obliczu śmiertelnego zagrożenia, nie tylko z zewnątrz…również wewnętrznego.",
+      "ru": "На дворе 2034 год. Под руинами постапокалиптической Москвы в туннелях метро остатки человеческой расы сражаются со смертельными угрозами – внешними и внутренними. Мутанты рыщут в катакомбах под пустынной поверхностью и парят в отравленных небесах.",
+      "ar": "إنه عام 2034. تحت أنقاض موسكو ما بعد نهاية العالم، في أنفاق المترو، بقايا البشرية مُحاصرة بتهديدات قاتلة من الخارج… وبالداخل. تطارد المسوخ سراديب الموتى تحت السطح المهجور وتصيد وسط السماوات المسمومة أعلاه.",
+      "zh": "2034年。 灭世后的俄罗斯地底，Metro隧道之中，残存的人类陷入重围，危险不仅来自外界……还来自内部。 变种人肆意横行，潜伏在地底墓穴之中，游荡在有毒的天空之下。 然而，地铁城Metro并没有团结一心，却为一种终极力量而互相争斗：D6军事仓库中的一种末日设备。内战正暗潮汹涌，而这可能彻底消灭地球上残存的人类。 玩家扮演Artyom，身负愧疚，却拥抱希望。玩家执掌人类生存的关键——至暗时刻最后的一束光芒……",
+      "ja": "2034年。 核戦争後によって廃墟となったモスクワの地下、かろうじて生き残った人類は、地下鉄のトンネルの中で外部と…"
+    }
   },
   "minit": {
     "description": "Minit is a peculiar little adventure played sixty seconds at a time.",
     "developer": "JW, Kitty, Jukio, and Dom",
     "publisher": "Devolver Digital",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Minit es una pequeña aventura peculiar cuyas partidas duran 60 segundos.",
+      "pt-br": "Minit é uma pequena e peculiar aventura jogada sessenta segundos por vez.",
+      "de": "Minit ist ein kurioses kleines Abenteuer, das jeweils 60 Sekunden dauert.",
+      "tr": "Minit, bir seferde altmış saniye oynanan tuhaf bir maceradır.",
+      "pl": "„Minit” to osobliwa krótka przygoda rozgrywana w 60-sekundowych podejściach.",
+      "ru": "Minit — необычное мини-приключение, каждый игровой сеанс в котором занимает шестьдесят секунд.",
+      "ar": "Minit هي مغامرة صغيرة غريبة تلعب ستين ثانية في كل مرة.",
+      "zh": "《Minit》是一款奇特的冒险小游戏，每局时长只有60秒。",
+      "ja": "『Minit』は1回のプレイが60秒以内で終了する、ちょっと変わったアドベンチャーアクションゲーム。"
+    }
   },
   "mortal-shell": {
     "description": "Mortal Shell is a deep action-RPG that tests your sanity and resilience in a shattered world. Your adversaries spare no mercy, with survival demanding superior awareness and precision. Possess lost warriors, discover hidden sanctums, and face formidable foes.",
     "developer": "Cold Symmetry",
     "publisher": "Playstack Ltd",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Mortal Shell es un RPG repleto de acción que pondrá a prueba tu cordura y resiliencia en un mundo hecho pedazos. Tus adversarios no muestran compasión, con una conciencia y precisión superiores necesarias para la supervivencia. Posee guerreros perdidos, descubre santuarios ocultos y enfréntate a enemigos formidables.",
+      "pt-br": "Mortal Shell é um RPG de ação profunda que coloca sua sanidade e resiliência à prova em um mundo destruído. Seus adversários não demonstrarão misericórdia, e a sobrevivência exige superioridade de consciência e precisão. Possua guerreiros perdidos, descubra santuários ocultos e enfrente inimigos formidáveis.",
+      "de": "Mortal Shell ist ein anspruchsvolles Action-Rollenspiel, das dich an den Rand des Wahnsinns treiben und deine Belastbarkeit in dieser zersplitterten Welt auf die Probe stellen wird. Deine Gegner kennen keine Gnade und dein Überleben verlangt höchste Aufmerksamkeit und Präzision.",
+      "tr": "Mortal Shell, paramparça olmuş bir dünyada akıl sağlığını ve direncini test eden, derin bir aksiyon-RYO'dur. Düşmanlarının merhameti yok; hayatta kalmak için üstün farkındalık ve keskinlik gerekiyor. Kayıp savaşçıları ele geçir, gizli kutsal yerleri keşfet ve korkunç düşmanlarla yüzleş.",
+      "pl": "Mortal Shell to intensywna gra RPG akcji, która przetestuje Twój zdrowy rozsądek i odporność Twojego umysłu w wyniszczonym świecie. Twoi wrogowie są bezlitośni, więc Twoje przetrwanie wymagać będzie najwyższej gotowości i precyzji.",
+      "ru": "Mortal Shell — это глубоко проработанный ролевой боевик, который испытает ваш рассудок и стойкость в разрушенном мире. Ваши враги безжалостны, поэтому для выживания потребуются незаурядные инстинкты, повышенная настороженности и прицельная меткость.",
+      "ar": "تنتمي Mortal Shell لفئة ألعاب تقمص الأدوار التي تزخر بالحركة وتتسم بالعمق والقسوة والتي تختبر رجاحة عقلك ومرونتك في عالم ممزق. خصومك لا يُظهرون أي نوع من أنواع الرحمة، فالبقاء حيًا يتطلب إدراكًا ودقة فائقين. امتلك المحاربين المفقودين واكتشف المعابد الخفية وواجه أعداءًا هائلين.",
+      "zh": "《Mortal Shell》是一款深度动作类角色扮演游戏。在这个支离破碎的世界中，你的精神和适应能力都将受到严峻的挑战。你的对手们毫无怜悯之心，你需要超强的感知力、精准度和直觉才能在他们手下生存。控制死去的勇士，探索隐藏的圣所，直面强大的敌人。",
+      "ja": "『Mortal Shell』は、荒廃した世界の中でプレイヤーの精神力と適応力を試す、奥の深いアクションRPGだ。敵には微塵の情けもなく、サバイバルには自覚と正確性が必要だ。堕ちた戦士に取り憑き、隠された聖所を探し出し、手ごわい敵に立ち向かおう。"
+    }
   },
   "moving-out": {
     "description": "Moving Out is a ridiculous physics-based moving simulator that brings new meaning to \"couch co-op\"! As a newly certified Furniture Arrangement & Relocation Technician, you’ll take on moving jobs all across the busy town of Packmore.",
     "developer": "SMG Studio & Devm Games",
     "publisher": "Team17",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Moving Out es un divertido simulador de mudanzas basado en la física que da un nuevo significado a los juegos cooperativos en multijugador local. Como \"fulano adiestrado en la reubicación de trastos\", tendrás la oportunidad de encargarte de las mudanzas por toda la bulliciosa ciudad de Packmore.",
+      "pt-br": "Moving Out é um simulador de mudanças absurdo e baseado em física que traz um novo significado aos \"jogos cooperativos para jogar no sofá\"! Como técnico de organização e relocação de móveis recém-qualificado, você receberá tarefas de mudança em toda a movimentada cidade de Packmore.",
+      "de": "Moving Out ist ein lustiger, physikbasierter Umzugssimulator, der dem Begriff „Couch-Koop“ eine ganz neue Bedeutung gibt! Als frischgebackener „Furchtloser Umzugstechniker, der so Richtig Zertifiziert ist“ übernimmst du überall in der geschäftigen Stadt Packmore Umzugsaufträge.",
+      "tr": "Moving Out, \"kanepeden eşli oynama\" kavramına yeni bir anlam getiren absürt fizik tabanlı bir taşıma simülatörüdür! Sertifikasını yeni almış bir Eşya Düzenleme ve Taşıma Teknisyeni olarak kalabalık Packmore kasabası boyunca taşıma işlerini üstleneceksin.",
+      "pl": "Moving Out to prześmieszny, oparty na fizyce symulator ruchu, który nadaje nowe znaczenie terminowi „kanapowy tryb kooperacji”! Masz certyfikat w zakresie układania i przenoszenia mebli i podejmujesz się prac przeprowadzkowych w ruchliwym mieście Packmore.",
+      "ru": "Moving Out — это уморительный симулятор переезда, основанный на законах физики, который перевернёт ваше представление о совместной игре на диване! В качестве сертифицированного специалиста-новичка по расстановке и перемещению мебели, вы возьмёте на себя бизнес по переездам по всему городку Пакмор (Packmore).",
+      "ar": "Moving Out هي عبارة عن لعبة محاكاة هزلية للحركة تعتمد على قواعد الفيزياء وتمنحك معنى جديد \"للعب التعاوني على نفس الجهاز\"! بصفتك فني معتمد حديثًا متخصص في ترتيبات نقل الأثاث، ستتولى مهام النقل في جميع أنحاء بلدة باكامور (Packmore) المزدحمة.",
+      "zh": "《Moving Out》是一款无厘头的物理模拟搬家游戏，将为 \"本地合作游戏\" 赋予崭新的意义！玩家将扮演一名初出茅庐的家具规划及搬运师傅，在繁忙的 Packmore 小镇承接各式各样的搬家任务。",
+      "ja": "『ムービングアウト（Moving Out）』は物理演算に基づいた、おかしな引っ越しシミュレーター。「ローカル協力プレイ」の新境地を開拓しました！認定されたての家具配置移転技術者として、賑やかな街「パックモア」で、引っ越し案件を引き受けます。"
+    }
   },
   "mutant-year-zero-road-to-eden": {
     "description": "Mankind has been eradicated by climate change, nuclear war, and pandemics. Will your team of mutants survive the Zone? Mutant Year Zero: Road to Eden is a tactical adventure game combining turn-based combat with real-time exploration, story, stealth, and strategy.",
     "developer": "The Bearded Ladies",
     "publisher": "Funcom",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "La humanidad ha sido erradicada por el cambio climático, la guerra nuclear y las pandemias. ¿Podrá sobrevivir tu equipo de mutantes a la Zona? Mutant Year Zero: Road to Eden es una aventura táctica que combina el combate por turnos con el sigilo y la exploración en tiempo real.",
+      "pt-br": "A humanidade foi erradicada por mudanças climáticas, guerra nuclear e pandemias. Será que sua equipe de mutantes sobreviverá à Zona? Mutant Year Zero: Road to Eden é um jogo de aventura tático que combina combate baseado em turnos com exploração, história, furtividade e estratégia em tempo real.",
+      "de": "Die Menschheit wurde durch den Klimawandel, Nuklearwaffen und Pandemien ausradiert. Kann dein Team aus Mutanten die Zone überleben? Mutant Year Zero: Road to Eden ist ein taktisches Abenteuer, das rundenbasierten Kampf mit Erkundungsmissionen, Story und Strategie in Echtzeit verbindet.",
+      "tr": "İnsanlık, iklim değişikliği, nükleer savaş ve salgın hastalıklarla yok edildi. Mutant ekibiniz Bölge'de hayatta kalacak mı? Mutant Year Zero: Road to Eden, sıra temelli dövüşü gerçek zamanlı keşif, hikaye, gizlilik ve strateji ile birleştiren bir taktiksel macera oyunudur.",
+      "pl": "Ludzkość została zniszczona przez zmiany klimatu, wojnę nuklearną i pandemie. Czy Twój zespół mutantów przetrwa w Zonie? Mutant Year Zero: Road to Eden to taktyczna gra przygodowa łącząca w sobie walkę turową z eksploracją w czasie rzeczywistym, fabułą, skradaniem się i strategią.",
+      "ru": "Климатические изменения, ядерная война и глобальная эпидемия истребили человечество. Выживет ли ваш отряд мутантов в Зоне?",
+      "ar": "تم القضاء على الجنس البشري بسبب تغير المناخ والحرب النووية والأوبئة. هل سينجو فريقك من المسوخ من المنطقة؟ Mutant Year Zero: Road to Eden هي لعبة مغامرة تكتيكية تجمع بين القتال القائم على تناوب الأدوار مع الاستكشاف، والقصة، والتسلل، والاستراتيجية جميعها في الوقت الحقيقي.",
+      "zh": "人类已经因气候变化、核战争和传染病而灭绝。 你的变种人队伍能在中央存活下来吗？ 《Mutant Year Zero: Road to Eden》是一款战术冒险游戏，结合回合制战斗、实时搜索、剧情、潜行和战略。",
+      "ja": "極端な気候変動、核戦争、そして致命的なパンデミックで人類は滅亡した。 ミュータントのチームはゾーンを生き抜けるだろうか？ 『Mutant Year Zero: Road to Eden』は、ターン制バトルと、リアルタイムに展開する探検、ストーリー、ステルス機能、ストラテジーを組み合わせた戦術アドベンチャーゲーム。"
+    }
   },
   "never-alone-kisima-ingitchuna": {
     "description": "Experience the epic journey of Nuna and Fox as they search for the source of an eternal blizzard that threatens the survival of everything they have ever known.",
     "developer": "Upper One Games, E-Line Media",
     "publisher": "E-Line Media",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Vive con Nuna y Fox una épica aventura en la que deberán buscar el origen de una ventisca eterna que amenaza la supervivencia de todo cuanto conocen.",
+      "pt-br": "Vivencie a jornada épica de Nuna e a Raposa em sua busca pela fonte da nevasca eterna que ameaça a sobrevivência de tudo o que elas conhecem.",
+      "de": "Erlebe die epische Reise von Nuna und dem Fuchs. Sie suchen nach der Ursache eines ewigen Schneesturms, der das Überleben von allem bedroht, was sie kennen.",
+      "tr": "Bildikleri tüm dünyaya karşı bir tehdit oluşturan ebedi bir kar fırtınasının kaynağını bulmaya çalışan Nuna ve Tilki'nin destansı macerasına sen de katıl.",
+      "pl": "Wyrusz z Nuną i Lisem w epicką podróż w poszukiwaniu źródła wiecznej zamieci, która zagraża przetrwaniu wszystkiego, co znają.",
+      "ru": "Окунитесь в эпическое путешествие Нуны (Nuna) и Лиса (Fox), стремящихся найти источник непрекращающейся метели, которая может разрушить весь их мир.",
+      "ar": "عش تجربة رحلة ملحمية متقمصًا شخصية Nuna وFox في سعيهم للبحث عن مصدر العاصفة الثلجية الأبدية التي تهدد بقاء كل شيء عرفوه.",
+      "zh": "体验 Nuna 与 Fox 的史诗旅程，她们需要找出那威胁着她们所知一切的生存的永恒暴风雪的源头。",
+      "ja": "ヌナとキツネの壮大な旅を体験し、知るもの全ての生存を脅かす永遠のブリザードの根源を探しましょう。"
+    }
   },
   "offworld-trading-company": {
     "description": "Mars has been colonized, and Earth's corporate titans fight to dominate this new market. Competition is fierce in this fast-paced economic RTS from Civilization IV Lead Designer, Soren Johnson.",
     "developer": "Mohawk Games",
     "publisher": "Stardock Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Marte ha sido colonizado y los titanes corporativos de la Tierra compiten por dominar este nuevo mercado. La competición es feroz en este trepidante RTS económico del diseñador jefe de Civilization IV, Soren Johnson.",
+      "pt-br": "Marte foi colonizada, e os maiores titãs corporativos da Terra lutam para dominar esse novo mercado. A concorrência é feroz neste RTS econômico de ritmo acelerado do designer líder do Civilization IV, Soren Johnson.",
+      "de": "Der Mars wurde besiedelt und die Riesenkonzerne der Erde kämpfen um die Vorherrschaft auf diesem neuen Markt. Der Konkurrenzkampf in diesem Wirtschafts-Echtzeitstrategiespiel von Soren Johnsen, dem Leaddesigner von Civilization IV, ist unerbittlich.",
+      "tr": "Mars'ta koloniler kuruldu ve Dünya'nın ticari devleri bu yeni pazara hükmetmek için savaşıyor. Civilization IV'ün baş tasarımcısı Soren Johnson tarafından geliştirilen bu hızlı ekonomiyle ilgili gerçek zamanlı strateji oyununda kıran kırana bir mücadele var.",
+      "pl": "Mars został skolonizowany, a największe ziemskie korporacje rywalizują o dominację na tym nowym rynku. W tej nowej strategii ekonomicznej stworzonej przez głównego projektanta gry Civilization IV, Sorena Johnsona, walka o rynek jest równie zaciekła co na polu bitwy.",
+      "ru": "Марс колонизирован, и величайшие корпоративные титаны Земли сражаются за доминирование на новом рынке. Жёсткая конкуренция за доминирование на рынке царит в этой быстро развивающейся экономической стратегии от ведущего дизайнера Civilization IV Сорена Джонсона.",
+      "ar": "لقد تم استعمار المريخ، وتتصارع كبرى المؤسسات العملاقة بكوكب الأرض للسيطرة على هذا السوق الجديد. احتدمت المنافسة في تلك اللعبة الإستراتيجية في الوقت الفعلي سريعة الإيقاع والتي يقدمها لكم سورين جونسون، كبير مصممي لعبة Civilization IV.",
+      "zh": "火星已被殖民，地球上的企业大鳄们互相斗争，欲在这个新市场上争霸。在这款由《Civilization IV》首席设计师Soren Johnson出品的快节奏的经济即时战略游戏中，竞争极为激烈。",
+      "ja": "火星がコロニーになった。地球で最も偉大な企業家が、この新しい市場を支配するため闘う。Civilization IVのトップデザイナーであるソレン・ジョンソン氏による、このペースの速い経済RTSゲームで、競争が日々激しくなっている。"
+    }
   },
   "orcs-must-die-3": {
     "description": "Slice, burn, toss, zap, grind and gib massive hordes of repugnant orcs in this long-awaited successor to the award-winning Orcs Must Die! series.",
     "developer": "Robot Entertainment",
     "publisher": "Robot Entertainment",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Corta, quema, lanza, electrocuta, pulveriza y apalea hordas enormes de repugnantes orcos en este esperado sucesor de la galardonada serie Orcs Must Die!.",
+      "pt-br": "Fatie, queime, arremesse, eletrocute, pique e trucide hordas gigantescas de orcs repulsivos neste aguardado herdeiro da série premiada Orcs Must Die!",
+      "de": "Zerschneide, elektrifiziere und vernichte Horden hässlicher Orks in diesem langersehnten Nachfolger der preisgekrönten Reihe namens Orcs Must Die!",
+      "tr": "Ödüllü Orcs Must Die! serisinin bu yeni oyununda akın akın gelen tiksinç Orc sürülerini kes, yak, savur, çarp, öğüt ve şişle.",
+      "pl": "Siecz, pal, ciskaj, raź, miel i masakruj potężne hordy odrażających orków w tej długo oczekiwanej kontynuacji obsypanej nagrodami serii Orcs Must Die!",
+      "ru": "Режьте, поджигайте, расплющивайте, испепеляйте, перемалывайте и потрошите огромные орды отвратительных орков в этом долгожданном продолжении прославленной серии Orcs Must Die!",
+      "ar": "قطِّع حشود الأورك القبيحين واحرقهم وأسقِطهم أرضًا واصعقهم واسحقهم في هذا الجزء الجديد الذي طال انتظاره من سلسلة Orcs Must Die الحائزة على جوائز!",
+      "zh": "在玩家翘首以盼的《兽人必须死！》续作中，玩家可以使用武器和陷阱对付来犯的兽人大军。切碎它们！烧焦它们！电击它们！",
+      "ja": "不快なオークたちの大軍を切って、燃やして、放り投げて、ついでに感電させて、すり潰して骨抜きにしてやろう。受賞作品であるOrcs Must Die!シリーズの待望の続編が登場。"
+    },
+    "steamApp": "1522820"
   },
   "overcooked": {
     "description": "Overcooked is a chaotic couch co-op cooking game for one to four players. Working as a team, you and your fellow chefs must prepare, cook and serve up a variety of tasty orders before the baying customers storm out in a huff.",
     "developer": "Ghost Town Games Ltd.",
     "publisher": "team17",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Overcooked es un juego de cocina cooperativo, casual y caótico al que pueden jugar de uno a cuatro jugadores. Mediante el trabajo en equipo, tú y los demás chefs debéis preparar, cocinar y servir una serie de sabrosos pedidos antes de que la oleada de clientes se marche furiosa.",
+      "pt-br": "Overcooked é um jogo caótico de cooperação na cozinha para um a quatro jogadores. Trabalhando em equipe, você e seus colegas chefes de cozinha precisam preparar, cozinhar e servir uma variedade de pedidos deliciosos antes que os clientes chatos saiam irritados.",
+      "de": "Overcooked ist ein chaotisches Couch-Koop-Kochspiel für ein bis vier Spieler. Arbeitet mit anderen Köchen im Team, um leckere Gerichte zuzubereiten und sie den hungrigen Gästen zu servieren, bevor sie wütend davonstürmen. Schärft eure Messer und setzt eure Kochmützen auf.",
+      "tr": "Overcooked, bir ila dört oyuncu için birlikte oynanan kaotik bir yemek pişirme oyunudur. Siz ve şef arkadaşlarınız birlikte çalışarak müşteriler kızıp gitmeden önce lezzetli siparişleri pişirip servis etmelisiniz. Bıçaklarınızı bileyin ve aşçı önlüklerinizi silkeleyin.",
+      "pl": "Overcooked to zwariowana gra dla maksimum czterech osób, w której gracze siedzący przy jednym ekranie muszą wspólnie coś upichcić. Pracując wspólnie z kumplami-kucharzami, musisz przyrządzić, ugotować i podać całą gamę smakowitych zamówień. Zrób to szybko, bo inaczej zniecierpliwieni klienci się wkurzą i sobie pójdą.",
+      "ru": "OVERCOOKED — кулинарная игра для 1–4 игроков. Работайте в команде и готовьте блюда, пока клиенты не покинули ресторан. Заточите ножи и отряхните поварские куртки, стейки очень высоки! Луковое королевство в опасности, и только лучшие повара могут спасти его!",
+      "ar": "Overcooked هي لعبة طهي تدريبية تعاونية فوضوية يلعبها من لاعب إلى أربعة لاعبين. اعمل كفريق واحد، حيث يجب عليك أنت وزملاءك من الطهاة إعداد مجموعة متنوعة من الطلبات اللذيذة وطهيها وتقديمها قبل أن يأتي العملاء في هجوم. اشحذ سكاكينك وجهز الباس الأبيض للطاهي، لا يوجد مجال للخطأ والمخاطر مرتفعة في هذه المطابخ المجنونة!",
+      "zh": "《Overcooked》是一款乱作一团的合作烹饪游戏，可供一到四人游玩。 你与其他大厨同伴必须在客人气走之前，携手合作备料、烹饪，然后呈上各式各样的美味佳肴。 磨利你的刀，洗净你的大厨战衣，在这疯狂的厨房里不会给你犯错的机会，惊险异常，不容有失！ 洋葱王国岌岌可危，只有最精湛的厨艺方能拯救它！ 在《Overcooked》里，玩家要在不同严酷又异常的厨房中冒险来蜕变为厨神，并消灭肆虐大地的上古邪恶。 可以单人游戏，也可以在经典又混乱的合作模式中，体验多达四人的互助但又充满竞争性的挑战模式。 你们将会烹煮各式风格迥异的美食，并且一同合作成为最有效率的终极团队！ 烹饪任务…",
+      "ja": "『Overcooked』は、1人または4人までのプレイヤーでソファに座ってのんびり楽しめるハチャメチャなクッキングゲームです。 仲間のシェフとチームを組んでさまざまな料理を準備、調理して客に提供しましょう。ただし、ぐずぐずすしていると怒った客が怒鳴り込んできます。 包丁を研ぎ、シェフのユニフォームに身を包んだものの、しっちゃかめっちゃかなキッチンではマッシュルームが見当たらず、ステーキ用の肉にも簡単には手が届きません！ オニオン王国は危機に瀕し、それを救えるのは一流の料理だけ！…"
+    }
   },
   "prey": {
     "description": "In Prey, you awaken aboard Talos I, a space station orbiting the moon in the year 2032. You are the key subject of an experiment meant to alter humanity forever – but things have gone terribly wrong.",
     "developer": "Arkane Studios",
     "publisher": "Bethesda Softworks",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "En Prey te despertarás a bordo de la Talos I, una estación espacial en órbita alrededor de la Luna en el año 2032. Eres el sujeto clave de un experimento que espera cambiar la humanidad para siempre… pero las cosas se han complicado de forma terrible.",
+      "pt-br": "Em Prey, você acorda a bordo de Talos I, uma estação espacial orbitando a Lua no ano de 2032. Você é o elemento-chave de um experimento destinado a alterar a humanidade para sempre, mas algo deu terrivelmente errado.",
+      "de": "In Prey erwachst du an Bord der Raumstation Talos I, die im Jahr 2032 um den Mond kreist. Du bist der Hauptproband eines Experiments, das die Menschheit für immer verändern soll – aber etwas läuft fürchterlich schief.",
+      "tr": "Prey'de 2032 yılında ayın yörüngesinde yer alan Talos I uzay istasyonunda uyanıyorsun. İnsanlığı sonsuza dek değiştirecek bir deneyin önemli deneklerinden birisin ancak işler hiç de iyi gitmiyor.",
+      "pl": "W Prey budzisz się na pokładzie Talosa I, stacji kosmicznej orbitującej w 2032 roku wokół Księżyca. Jesteś kluczowym obiektem doświadczalnym w eksperymencie, który na zawsze ma odmienić oblicze ludzkości.",
+      "ru": "Действие Prey происходит в 2032 году. Вы обнаруживаете себя на лунной орбите, на борту космической станции «Талос-1». Эксперимент, в котором вы участвовали, должен был навсегда изменить человеческую расу, но привёл к катастрофическим последствиям.",
+      "ar": "في لعبة Prey، تستيقظ على متن المحطة الفضائية Talos I، التي تدور حول القمر عام 2032. أنت العنصر الأساسي في تجربة هدفها تغيير البشرية إلى الأبد – ولكن تسري الأمور في اتجاه خاطئ على نحو مريع.",
+      "zh": "在《Prey》中，你于 2032 年，在月球上空的空间站 Talos I 中醒来。你是一个将能永远改变人类的实验中的重要实验体——但现在一切都出了问题。",
+      "ja": "『Prey』であなたは、2032年の月を周回する宇宙ステーション、タロスIで目を覚まします。あなたは、人類を永遠に変えることを意図した実験における重要な実験対象です。しかし、事態は手に負えない状況に陥ってしまいます。"
+    }
   },
   "rebel-galaxy": {
     "description": "Rebel Galaxy is a game of action-packed combat, exploration, discovery, trade, and “negotiation” with the outlandish denizens at the edge of the known universe. You’ll battle pirates, explore anomalies, befriend aliens, scavenge battle wreckage, mine asteroids, and discover artifacts.",
     "developer": "Double Damage Games, Inc.",
     "publisher": "Double Damage Games, Inc.",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Rebel Galaxy es un juego de combates lleno de acción, exploración, descubrimiento, comercio y «negociación», con unos extravagantes habitantes en los confines del universo conocido.",
+      "pt-br": "Rebel Galaxy é um jogo de ação cheio de combates, exploração, descobertas, transações e “negociações\" com os seres estranhos que habitam a borda do universo que conhecemos.",
+      "de": "Rebel Galaxy ist ein Spiel vollgepackt mit actionreichen Kämpfen, Erkundung, Entdeckung, Handel und „Verhandlungen“ mit den außerirdischen Bewohnern am Rand des bekannten Universums. Du bekämpfst Piraten, erforschst Anomalien, freundest dich mit Aliens an, plünderst Wracks, baust Asteroiden ab und entdeckst Artefakte.",
+      "tr": "Rebel Galaxy, bilinen evrenin ucundaki tuhaf sakinlerle aksiyon dolu bir savaş, keşif, buluş, ticaret ve \"pazarlık\" oyunudur. Korsanlarla savaşacak, anormallikleri keşfedecek, uzaylılarla arkadaş olacak, savaş enkazlarını yağmalayacak, asteroitlerden kaynak çıkaracak ve yapıtları keşfedeceksiniz.",
+      "pl": "Rebel Galaxy to przepełniona akcją gra pełna walk, eksploracji, odkryć, handlu i „negocjacji” z mieszkańcami kosmosu na skraju znanego wszechświata. Zmierzysz się z piratami, zbadasz anomalie, nawiążesz przyjaźnie z kosmitami, ograbisz z łupów kosmiczne wraki, wydobędziesz zasoby z asteroid i odkryjesz artefakty.",
+      "ru": "Rebel Galaxy — это динамичная игра, в которой вам предстоит сражаться, исследовать мир, делать открытия, торговать и «договариваться» с местными инопланетными обитателями на самом краю известной Вселенной.",
+      "ar": "Rebel Galaxy هي لعبة مليئة بالأعمال القتالية والاستكشافية والاستطلاعية والتجارية و \"التفاوض\" مع المقيمون الخارجيين على حافة الكون المعروف. ستقوم بمحاربة القراصنة، وتستكشف أوجه النقص، والأصدقاء الفضائيين، وستقوم أيضًا بالتخلص من حطام المعركة، والكويكبات التي تعمل بالألغام، وتكتشف القطع الأثرية.",
+      "zh": "《Rebel Galaxy》是一款动感十足的游戏，玩家在已知宇宙的尽头与异国居民作战、探险、发现、交易和“谈判”。 你将和海盗作战、探索异象、和外星人交友、搜寻战事残骸、挖掘行星矿物并且发现古器物。在这场活灵活现的星际探险之中，你可以选择成为一名狡诈星际交易者，看似流氓但实为好人，或者是一名渴望权势的私掠船长。",
+      "ja": "『Rebel Galaxy』は、アクション満載の戦闘、探検、発見、交易など、たくさんの要素が詰まった盛りだくさんなゲームです。宇宙の辺境での奇妙な住民との交渉も楽しみの1つ。 海賊と戦い、未開の星を探検し、異星人と友達になり、戦闘の残骸からお宝を手に入れ、小惑星で採掘し、秘宝を発見しよう。この荒唐無稽なスペースアドベンチャーで、何にでも口を出すおせっかいになるのか、狡猾な交易業者になるのか、強欲な海賊になるのかは君次第だ。"
+    }
   },
   "remnant-from-the-ashes": {
     "description": "The world has been thrown into chaos by an ancient evil from another dimension. As one of the last remnants of humanity, you must set out alone or alongside up to two other survivors to face down hordes of deadly enemies to retake what was lost.",
     "developer": "Gunfire Games",
     "publisher": "Arc Games",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Unas fuerzas malignas de otra dimensión han sumido al mundo en un caos absoluto. Como superviviente de la humanidad, te embarcarás en una aventura para enfrentarte a hordas de enemigos mortales, con el fin de recuperar y reconstruir aquello que la humanidad ya daba por perdido.",
+      "pt-br": "O mundo foi lançado no caos por um terror antigo de outra dimensão. Você, um dos últimos remanescentes da humanidade, vai enfrentar sozinho - ou acompanhado por até dois outros sobreviventes - as hordas de inimigos mortais e os chefes épicos para tentar retomar o que foi perdido.",
+      "de": "Die Welt wurde von einer uralten bösen Macht aus einer anderen Dimension ins Chaos gestürzt. Als einer der letzten Überlebenden der Menschheit, um dich gegen Horden tödlicher Feinde zu behaupten, um das zurückzuerobern, was verloren wurde.",
+      "tr": "Dünya, başka bir boyuttan gelen kadim bir kötülük yüzünden kaosa girdi. Hayatta kalan son insanlardan biri olarak kendi başına veya en fazla iki hayatta kalanla birlikte ölümcül düşman sürüleri ve reislerle karşılaşarak kaybolanları tekrar kazanmaya çalışacaksın.",
+      "pl": "Świat pogrążył się w chaosie przez starożytne zło z innego wymiaru. Jako jeden z ostatnich pozostałych przy życiu członków ludzkości musisz wyruszyć w podróż, aby stawić czoła hordom zabójczych przeciwników, założyć bazę, odbudować znany nam świat i odzyskać wszystko, co zostało utracone.",
+      "ru": "Мир был ввергнут в хаос с приходом древнего зла из другого измерения. В роли одного из последних представителей человечества вам предстоит в одиночку или в отряде до трех человек сразиться с несметными ордами монстров в надежде вернуть утраченное.",
+      "ar": "تحول العالم إلى فوضى عارمة. كواحد من آخر من تبقى من البشر، ستواجه وحدك أو مع اثنين آخرين أعداء فتاكين، وستنحت موطئ قدم وتعيد البناء وتسترد ما تم الاستيلاء عليه.",
+      "zh": "人类世界受到了来自另一个次元的古老邪恶生物的入侵，陷入彻底的毁灭和混乱中。作为最后一批人类幸存者中的一员，你需要孤身一人或是与另外最多两名玩家合作，对抗潮水般的恐怖敌人来夺回失去的一切。",
+      "ja": "別次元から現れた古代の悪によって、世界は混沌に陥っています。人類最後の残党勢力の一員としてプレイヤーは、単独または最大2名のプレイヤーと共に、恐ろしい敵の集団に立ち向かい、失われたものを取り戻さなければなりません。"
+    }
   },
   "rising-storm-2-vietnam": {
     "description": "Red Orchestra Series' take on Vietnam: 64-player MP matches; 20+ maps; US Army & Marines, PAVN/NVA, NLF/VC; Australians and ARVN forces; 50+ weapons; 4 flyable helicopters; mines, traps and tunnels; Brutal. Authentic. Gritty. Character customization.",
     "developer": "Antimatter Games | Tripwire Interactive",
     "publisher": "Tripwire Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "La saga Red Orchestra se lleva a cabo en Vietnam: partidas multijugador de 64 jugadores, más de 20 mapas, Ejército y Marina de EE. UU.",
+      "pt-br": "A versão do Vietnã da Red Orchestra Series: partidas multijogador com 64 jogadores; mais de 20 mapas; exército e fuzileiros navais dos EUA, PAVN/NVA, NLF/VC; forças australianas e ARVN; mais de 50 armas; 4 helicópteros pilotáveis; minas, armadilhas e túneis; Brutal. Autêntico. Corajoso. Personalização de Personagem.",
+      "de": "Die Version der Red-Orchestra-Reihe von Vietnam: Mehrspielerpartien mit 64 Spielern; über 20 Karten; US Army und Marines, PAVN/NVA, NLF/VC; Australische und Südvietnamesische Streitkräfte; über 50 Waffen; 4 steuerbare Hubschrauber; Minen, Fallen und Tunnel. Brutal. Authentisch. Hart. Charakteranpassung.",
+      "tr": "Red Orchestra Serisinin Vietnam yorumu: 64 oyunculu Çok Oyunculu karşılaşmalar; 20+ harita; ABD Ordusu ve Deniz Kuvvetleri, PAVN/NVA, NLF/VC; Avustralyalılar ve ARVN kuvvetleri; 50+ silah; 4 uçurabilen helikopter; mayınlar, tuzaklar ve tüneller; Vahşi. Özgün. Cesur. Karakter özelleştirme.",
+      "pl": "Red Orchestra w Wietnamie: mecze wieloosobowe dla 64 graczy, ponad 20 map, Armia Stanów Zjednoczonych i Marines, Wietnamska Armia Ludowa, Wietkong/Narodowy Front Wyzwolenia Wietnamu Południowego; Australijczycy i Armia Republiki Wietnamu; ponad 50 broni; 4 helikoptery do pilotowania; miny, pułapki i tunele.",
+      "ru": "Серия Red Orchestra — во Вьетнаме: матчи на 64 игрока, более 20 карт, морская пехота и Армия США, ВНА, НФОЮВ (ВК), австралийцы и войска ВСРВ, более 50 видов оружия, 4 вертолёта, мины, ловушки и туннели. Безжалостность. Историчность. Суровый реализм. Изменение персонажей.",
+      "ar": "معالجة سلسلة Red Orchestra للإصدار Vietnam تشمل الآتي: مباريات متعددة اللاعبين بمشاركة 64 لاعبًا؛ أكثر من 20 خريطة؛ جيش وبحرية الولايات المتحدة الأمريكية، الجيش الشعبي الفيتنامي/جيش فيتنام الشمالي (PAVN/NVA)، الجبهة الوطنية للتحرير/فيت كونغ (NLF/VC)؛ القوات الأسترالية والجيش الجمهوري الفيتنامي…",
+      "zh": "Red Orchestra 系列对越南战争的诠释；供 64 位玩家共同游玩的多人比赛；多达 20 张以上地图；美国陆军与陆战队员，北越南陆军，越共；澳大利亚陆军及越南共和国陆军；50 种以上武器；4 种可驾驶直升机；地雷，绊网与隧道；残酷。逼真。硬派。角色定制。",
+      "ja": "『Red Orchestra』シリーズのベトナム編：64名のプレイヤーによるマルチプレイヤーマッチ、20種以上のマップ、米国陸軍および海兵隊、ベトナム人民軍（北ベトナム軍）、南ベトナム解放民族戦線（べトコン）、オーストラリア軍およびベトナム共和国陸軍、50種以上の武器、4種の操縦可能なヘリコプター、地雷、罠、トンネルを収録。残酷。本格的。気骨。キャラクターのカスタマイズ。"
+    }
   },
   "rollercoaster-tycoon-3-complete-edition": {
     "checked": "2027-01-01"
@@ -363,114 +1020,327 @@
     "description": "Embark on a unique and unforgettable journey and guide Sable through her Gliding; a rite of passage that will take her across vast deserts and mesmerizing landscapes, capped by the remains of spaceships and ancient wonders.",
     "developer": "Shedworks",
     "publisher": "Raw Fury",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Embárcate en viaje único e inolvidable en el que acompañarás a Sable durante su planeo, un rito de iniciación que la llevará a recorrer vastos desiertos y parajes impresionantes repletos de maravillas de otros tiempos y de restos de naves espaciales.",
+      "pt-br": "Embarque em uma jornada inesquecível encarnando Sable durante seu Avoo, um rito de passagem que a levará por desertos vastos e paisagens fascinantes, repletas de destroços de naves espaciais e vestígios de maravilhas de um passado distante.",
+      "de": "Begib dich mit Sable während ihres Gleitens auf eine unvergessliche und einzigartige Reise – ein Ritual, das sie durch riesige Wüsten und faszinierende Landschaften voller Raumschiffwracks und uralter Wunder führt.",
+      "tr": "Eşsiz ve unutulmaz bir yolculuğa çık ve Sable'a, Gliding denen yetkinliğe adım atma yolculuğunda uzay gemisi kalıntıları ve antik yapılarla kaplı geniş çöllerden, büyüleyici manzaralardan geçerken kılavuzluk yap.",
+      "pl": "Pomóż Sable przejść życiowy sprawdzian, wybierz się w niezwykłą podróż i poszybuj z nią nad ogromnymi pustyniami, podziwiając zapierające dech w piersi krajobrazy przyozdobione fragmentami statków kosmicznych i starożytnych budowli.",
+      "ru": "Отправляйтесь в незабываемое священное путешествие вместе с Сэйбл, скользите через бескрайние пустыни и завораживающие пейзажи, осматривайте остовы космических кораблей и открывайте для себя чудеса древних цивилизаций.",
+      "ar": "انطلق في رحلة فريدة لا تُنسى واستمتع بها ببطء، وارشد \"سابل\" بطائرتها الشراعية عبر صحاري شاسعة ومناظر طبيعية خلابة، يزيّنها حطام السفن الفضائية والعجائب القديمة.",
+      "zh": "化身沙贝，踏上独特而又令人难忘的旅程，穿越广袤的沙原，走过一处又一处迷人的景观，邂逅飞船残骸和古老的奇观，完成滑行，完成你的成人仪式。",
+      "ja": "通過儀礼としてセーブルが向かった先は、広大な砂漠と引き込まれるような風景。そしてそこには宇宙船の瓦礫と、古代に残された神秘が広がっていた。またとない忘れられぬ旅へ出発し、彼女を導こう。"
+    }
   },
   "second-extinction": {
     "description": "Face mutated dinosaurs alone or team up with up to two of your friends in co-op mode. Roam vast open maps, choose one of six characters and use their unique abilities to wipe out the deadly dinosaurs.",
     "developer": "Systemic Reaction™",
     "publisher": "Systemic Reaction™",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Enfréntate a dinosaurios mutados en solitario o en un equipo de dos junto con tus amigos en el modo cooperativo. Explora enormes mapas, elige uno de los seis personajes y aprovecha sus habilidades especiales para acabar con los letales dinosaurios.",
+      "pt-br": "Encare hordas de dinossauros mutantes sozinho ou com até dois amigos no modo cooperativo. Escolha um dos seis personagens e use as habilidades únicas deles para exterminar os dinossauros mortais enquanto desbrava os grandes mapas abertos.",
+      "de": "Stelle dich alleine oder im Koop-Modus mit bis zu zwei Freunden mutierten Dinosauriern. Durchstreife weitläufige Karten, wähle einen von sechs Charakteren aus und nutze seine einzigartigen Fähigkeiten, um die tödlichen Dinosaurier auszurotten.",
+      "tr": "Mutasyona uğramış dinozorlarla ister tek başına yüzleş, istersen de eşli modda iki arkadaşınla takım ol. Devasa haritalarda gez, altı farklı karakterden birini seç ve eşsiz yetenekleriyle ölümcül dinozorları yok et.",
+      "pl": "Zmierz się ze zmutowanymi dinozaurami w pojedynkę lub współpracuj z maksymalnie dwoma znajomymi w trybie kooperacji. Przemierzaj rozległe, otwarte mapy, wybierz jedną z sześciu postaci i wykorzystaj ich unikalne zdolności, aby wyeliminować śmiercionośne dinozaury.",
+      "ru": "Сражайтесь с динозаврами-мутантами в одиночку или в компании 2 друзей в кооперативном режиме. Исследуйте просторные карты в открытом мире, выбирайте одного из шести персонажей и используйте их уникальные способности для ликвидации смертоносных ящеров.",
+      "ar": "واجه الديناصورات المتحولة بمفردك أو تعاون مع ما يصل إلى اثنين من أصدقائك في الوضع التعاوني. تجوّل في خرائط مفتوحة واسعة، واختر شخصية من ست شخصيات واستخدم قدراتها الفريدة من نوعها للقضاء على الديناصورات الفتاكة.",
+      "zh": "独自面对变异恐龙或与最多两个好友在合作模式中组队。在广阔的开放地图漫游，从六名角色中选择一个，并使用他们独特的能力消灭致命的恐龙。",
+      "ja": "単独、または最大2名のフレンドと一緒に遊べる協力モードで、変異型恐竜に立ち向かおう。6名のキャラクターから1名選び、広大なオープンマップを歩き回って、キャラクター特有の能力を使って危険な恐竜を一掃しよう。"
+    }
   },
   "severed-steel": {
     "description": "A stylish single-player FPS featuring a fluid stunt system, destructible voxel environments, loads of bullet time, a unique one-armed protagonist, and a dark electronic soundtrack.",
     "developer": "Greylock Studio",
     "publisher": "Digerati",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Un visceral y estiloso juego de disparos en primera persona para un jugador con un sistema de acrobacias fluido, entornos vóxel destruibles, cámara lenta a gogó, una protagonista con una sola mano y una banda sonora electro-industrial.",
+      "pt-br": "Um jogo de tiro em primeira pessoa para um jogador, apresentando um sistema de acrobacias fluído, ambientes em voxel destrutíveis, bastante bullet time, uma protagonista de um braço só e uma trilha sonora eletrônica sombria.",
+      "de": "Ein stilvoller und instinktiver Singleplayer-FPS mit einem flüssigen Stunt-System, zerstörbaren Voxel-Umgebungen, haufenweise Bullet-Time, einer einzigartigen einhändigen Protagonistin und einem dunklen Elektro-Soundtrack.",
+      "tr": "Akıcı bir akrobasi sistemi, yok edilebilir voxel çevreler, tonla ağır çekim, karanlık elektronik müzikler ve eşsiz, tek kollu bir ana karakter sunan şık ve içgüdüsel bir tek oyunculu birinci şahıs nişancı oyunu.",
+      "pl": "Stylowa, pełnokrwista gra FPS dla pojedynczego gracza charakteryzująca się płynnym systemem wyczynów kaskaderskich, podatnym na zniszczenia środowiskiem, efektami bullet-time i mroczną ścieżką dźwiękową.",
+      "ru": "Стильный и интуитивно понятный шутер от первого лица для одного игрока с динамической системой трюков, уничтожаемым объёмным окружением, множеством визуальных эффектов «bullet time», необычной однорукой героиней и мрачным электронным саундтреком.",
+      "ar": "لعبة إطلاق نار أنيقة من منظور الشخص الأول للاعب الفردي تتميز بنظام حيل مرن وبيئات فوكسل يمكن تدميرها والكثير من التأثيرات البصرية بأسلوب الفصل الزماني والمكاني وبطل فريد بذراع واحد وموسيقى تصويرية إلكترونية ذات طابع سوداوي.",
+      "zh": "这是一款时尚而接地气的单人FPS游戏，具有流畅的特技系统、可摧毁的立体像素环境、大量的子弹时间、独特的独臂主人公，以及暗黑系电子原声音乐。",
+      "ja": "流れるようなスタントシステム、破壊可能なボクセル環境、多数のバレットタイム、個性あふれる片腕の主人公、そしてダークなエレクトロニックサウンドトラックを特徴とする、スタイリッシュで直感的なシングルプレイFPS。"
+    }
   },
   "shadow-of-the-tomb-raider-definitive-edition": {
     "description": "In Shadow of the Tomb Raider Definitive Edition experience the final chapter of Lara’s origin as she is forged into the Tomb Raider she is destined to be.",
     "developer": "Eidos-Montréal, Crystal Dynamics, Nixxes Software",
     "publisher": "Crystal Dynamics",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "En Shadow of the Tomb Raider: Definitive Edition, vive el capítulo final de la historia sobre el origen de Lara, en el que se convierte en la saqueadora de tumbas que está destinada a ser.",
+      "pt-br": "Em Shadow of the Tomb Raider: Definitive Edition você vivenciará o último capítulo da origem de Lara, no qual ela cumprirá seu destino e se tornará a Tomb Raider.",
+      "de": "Erlebe in Shadow of the Tomb Raider: Definitive Edition das letzte Kapitel von Laras Origin-Story, in dem sich ihr Schicksal erfüllt und sie zum Tomb Raider wird.",
+      "tr": "Shadow of the Tomb Raider: Definitive Edition'da, kaderinde yazılı olan Tomb Raider'a dönüştürülen Lara'nın başlangıç hikâyesinin son bölümünü deneyimle.",
+      "pl": "Shadow of the Tomb Raider: Definitive Edition przedstawia ostatni rozdział początków Lary, w którym wypełnia ona swoje przeznaczenie, stając się Tomb Raiderem.",
+      "ru": "В игре Shadow of the Tomb Raider: Definitive Edition вас ждёт финал истории о юной Ларе и о том, как она становилась той самой расхитительницей гробниц.",
+      "ar": "في Shadow of the Tomb Raider: Definitive Edition، عِش تجربة الفصل الأخير من أصل Lara التي تتحول إلى شخصية Tomb Raider التي قُدّر لها أن تكونها.",
+      "zh": "在《Shadow of the Tomb Raider：最终版》中，探索劳拉最初为何会注定成为古墓侠盗的最终章。",
+      "ja": "「シャドウ オブ ザ トゥームレイダー ディフィニティブエディション」の最終章で、ララが運命の「トゥームレイダー」として鍛えられていくララの原点を体験しよう。"
+    }
   },
   "shadow-tactics-blades-of-the-shogun": {
     "description": "Shadow Tactics is a hardcore tactical stealth game set in Japan around the Edo period. A new Shogun seizes power over Japan and enforces nationwide peace. He recruits five specialists with extraordinary skills for assassination, sabotage and espionage.",
     "developer": "Mimimi Games",
     "publisher": "Daedalic Entertainment",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Shadow Tactics es un juego de estrategia táctica y sigilo ambientado en la dinastía Edo de Japón. Un nuevo shogun se hace con el poder en Japón e impone la paz en toda la nación. En su lucha contra las conspiraciones y las rebeliones, recluta a cinco especialistas con habilidades extraordinarias para matar y espiar.",
+      "pt-br": "Shadow Tactics é um jogo furtivo, tático e exigente ambientado no Japão durante o período Edo Um novo Shogun toma o poder no Japão e impõe a paz em todo o país. Ele recruta cinco especialistas com habilidades extraordinárias de assassinato, sabotagem e espionagem.",
+      "de": "Shadow Tactics ist ein Echtzeit-Strategie Spiel mit Fokus auf Taktik und Stealth, welches in Japan zur Edo-Ära spielt. Japan, 1615. Ein neuer Shogun herrscht über das Land und sorgt für Frieden.",
+      "tr": "Shadow Tactics, Edo döneminde Japonya'da geçen zorlu bir taktiksel gizlilik oyunudur. Yeni bir Shogun, Japonya yönetimini ele geçiriyor ve yurt genelinde barış uyguluyor. O, komplo ve isyana karşı savaşında sabotaj, suikast ve casusluk gibi sıra dışı becerilere sahip beş uzman topluyor.",
+      "pl": "Shadow Tactics to hardkorowa skradanka taktyczna osadzona w Japonii w okresie Edo. Nowy Szogun przejmuje władzę nad Japonią i egzekwuje ogólnokrajowy pokój. Rekrutuje pięciu fachowców o niezwykłych umiejętnościach w zakresie zabójstw, sabotażu i szpiegostwa.",
+      "ru": "Shadow Tactics — классическая тактическая игра в стиле стелс, действие которое происходит в Японии в период Эдо. Новый сегун захватил власть в Японии и хочет добиться мира во всей стране. Он нанимает пять специалистов с исключительными навыками убийства, саботажа и шпионажа.",
+      "ar": "Shadow Tactics هي لعبة تسلل تكتيكية قوية تقع أحداثها في اليابان قرابة فترة Edo. سيطر شوغون جديد على اليابان ويفرض السلام على مستوى البلاد. قام بتجنيد خمسة أخصائيين ذوي مهارات استثنائية في الاغتيالات والتخريب والتجسس.",
+      "zh": "《Shadow Tactics》是一款以江户时代日本为背景的潜行战术游戏。一位新的幕府将军夺取了日本的权力，巩固了全国的和平。他招募了五名拥有非凡暗杀、破坏和间谍技能的专家。",
+      "ja": "Shadow Tactics は江戸時代の日本を舞台としたハードコア戦術ステルスゲームです。新たな将軍が日本の覇権を握り、国全体の平和を確固としたものにする。そして、暗殺、破壊工作、スパイ活動に突出したスキルを持つ5人の達人が彼に雇われたのだった。"
+    }
   },
   "sifu": {
     "description": "Sifu is a realistic third-person brawler with tight Kung Fu combat mechanics and cinematic martial arts action embarking you on a path for revenge.",
     "developer": "Sloclap",
     "publisher": "Sloclap",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Sifu es un juego de peleas realista en tercera persona con unas excelentes mecánicas de combate basadas en el kung\\-fu y acción cinemática de artes marciales que te embarcará en el camino de la venganza.",
+      "pt-br": "Sifu é um jogo de luta realista em terceira pessoa, com uma rígida mecânica de combate de Kung Fu e ação cinemática de artes marciais, que conduz você em uma jornada por vingança.",
+      "de": "Sifu ist ein realistisches Kampfspiel aus der Third\\-Person\\-Perspektive mit präzisen Kung\\-Fu\\-Techniken und kinoreifer Kampfkunst\\-Action – folge dem Weg der Rache\\!",
+      "tr": "Sifu, yetenek isteyen Kung Fu dövüş mekanikleri ve sinematik dövüş sanatları aksiyonuyla oyuncuyu intikam dolu bir maceraya sürükleyen gerçekçi bir üçüncü şahıs dövüş oyunudur.",
+      "pl": "Sifu to realistyczna, trzecioosobowa bijatyka z doskonałą mechaniką walki kung fu i scenami walk rodem z filmów, gdzie celem jest zemsta.",
+      "ru": "Sifu — реалистичный боевик от третьего лица с напряжёнными боями в стиле кунг\\-фу и кинематографичными драками об одиноком воине, который ищет возмездия.",
+      "ar": "Sifu هي لعبة تشاجر عنيف واقعية من منظور الشخص الثالث تتضمن ميكانيكا قتالية قوية لفن الكونغ فو وآكشن فنون القتال السينمائية التي تدفعك إلى طريق الانتقام.",
+      "zh": "《Sifu》是一款力求真实的第三人称清版游戏，有着紧密的功夫战斗机制以及电影般的武术动作戏，你将在本作中踏上一段复仇之路。",
+      "ja": "『Sifu』はリアルな三人称視点の格闘ゲーム。厳しいカンフー戦闘システムと映画のような武術アクションを駆使して、復讐への道を歩もう。"
+    }
   },
   "snakebird-complete": {
     "description": "Do you like puzzles, fruit and the notion of crossing a snake with a bird for no good reason? If the answer to at least one of those questions is yes, then Snakebird might be the game for you. Solve your way through this headscratcher of a puzzle game and help the snakebirds sate their hunger.",
     "developer": "Noumenon Games",
     "publisher": "Noumenon Games",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    },
+    "steamApp": "357300"
   },
   "sorry-were-closed": {
     "description": "Sorry We're Closed is an eccentric story-driven survival horror game about demons, angels and what happens when both sides collide. A mix of classic fixed-camera exploration and arcade-style shooting where Michelle must use her Third Eye to see between worlds, uncover secrets and solve puzzles.",
     "developer": "à la mode games",
     "publisher": "Akupara Games",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Sorry We're Closed es un juego narrativo de terror y supervivencia sobre un conflicto entre ángeles y demonios. Combina la exploración con cámaras fijas y el combate de estilo arcade. Michelle debe usar su tercer ojo para ver entre los mundos, descubrir secretos y resolver puzles.",
+      "pt-br": "Sorry We're Closed é um jogo de terror de sobrevivência focado em narrativa com os lados dos anjos e demônios colidindo. Ele mistura exploração com câmera fixa e tiroteio ao estilo arcade, e Michelle precisa usar seu Terceiro Olho para ver entre os mundos, desvendar segredos e resolver enigmas.",
+      "de": "Sorry We're Closed ist ein eigenwilliges, storybasiertes Survival-Horror-Spiel über die Begegnung von Dämonen und Engeln mit festen Kameraperspektiven und Kämpfen im Arcade-Stil. Michelle muss ihr drittes Auge nutzen, um zwischen den Welten zu sehen, Geheimnisse zu finden und Rätsel zu lösen.",
+      "tr": "Sorry We're Closed meleklerle şeytanlar birbirine karışınca olan olayları konu alan hikaye odaklı bir hayatta kalma korku oyunudur. Sabit kamera keşfiyle arcade tarzı nişancı unsurlarının harmanlandığı oyunda Michelle başka dünyaları görmek ve sırları açığa çıkarmak için Üçüncü Gözünü açmalıdır.",
+      "pl": "Sorry We're Closed to ekscentryczna gra fabularna typu survival horror o aniołach i demonach. Połączenie eksploracji z klasycznym widokiem statycznym i strzelanki w stylu arkadowym, w której Michelle używa trzeciego oka, aby ujrzeć rzeczywistość między światami, odkryć tajemnice i rozwiązać zagadki.",
+      "ru": "Sorry We're Closed — необычная игра в жанре survival horror с классической фиксированной камерой и аркадными боями. Откройте третий глаз Мишель, чтобы исследовать междумирье, раскрыть тайны и решить головоломки в истории о противостоянии ангелов и демонов.",
+      "ar": "",
+      "zh": "《Sorry We're Closed》是一款古怪离奇的剧情向生存恐怖游戏，将经典固定视角探索与街机风格射击相结合，讲述恶魔、天使以及二者碰撞后的故事。主角米歇尔必须使用她的第三只眼来看破不同世界，揭晓其中秘密并破解各种谜题。",
+      "ja": "『Sorry We're Closed』は、天使と悪魔、そして両者が繰り広げる衝突を描いた、ストーリー重視のエキセントリックなサバイバルホラーゲーム。固定カメラによる探索とアーケードスタイルシューティングを組み合わせた本作で、ミシェルの第三の目を使って世界の狭間を見つめ、秘密を暴き、謎を解き明かせ。"
+    },
+    "steamApp": "1796580"
   },
   "surviving-mars": {
     "description": "The time has come to stake your claim on the Red Planet and build the first functioning human colonies on Mars! There will be challenges to overcome. Execute your strategy and improve your colony's chances of survival while unlocking the mysteries of this alien world.",
     "developer": "Haemimont Games",
     "publisher": "Paradox Interactive",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Surviving Mars es un juego de construcción de ciudades en el que tendrás que colonizar Marte y sobrevivir en el intento. Escoge una agencia espacial para obtener recursos y apoyo financiero antes de establecer la ubicación de tu colonia.",
+      "pt-br": "Surviving Mars é um jogo de ficção científica para você construir cidades, colonizar Marte e, ainda por cima, sobreviver. Mas, antes de definir o lugar da sua colônia, você precisa escolher uma agência espacial para lhe dar recursos e apoio financeiro.",
+      "de": "Surviving Mars ist ein Science-Fiction-Builder, bei dem sich alles darum dreht den Mars zu besiedeln und dabei zu überleben. Wähle eine Weltraumagentur aus, die dich mit Geld und Rohstoffen unterstützt, und überlege dir dann, wo deine Kolonie errichtet werden soll.",
+      "tr": "Surviving Mars, konusu Mars'ta bir koloni kurup bu süreçte hayatta kalmayı içeren bir bilim kurgu şehir kurma oyunudur. Koloniniz için bir yer belirlemeden önce kaynak ve finansal destek için bir uzay ajansı seçin.",
+      "pl": "Surviving Mars to symulator zarządzania miastem w realiach sci-fi, którego motywem przewodnim jest kolonizacja Marsa i przetrwanie. Przed podjęciem decyzji o najlepszej lokalizacji dla swojej kolonii wybierz jedną z agencji kosmicznych zapewniających zasoby i wsparcie finansowe.",
+      "ru": "Surviving Mars — научно-фантастический симулятор градостроительства, в котором вам предстоит колонизировать Марс и выжить в этих условиях. Выберите космическое агентство, которое будет предоставлять вам ресурсы и финансовую поддержку, а затем определите местоположение колонии.",
+      "ar": "Surviving Mars هي خيال علمي لبناء مدينة، وتتعلق بالكامل عن استعمار المريخ والبقاء على قيد الحياة أثناء هذه العملية. اختر وكالة فضاء لتحصل على الموارد والدعم المالي قبل تحديد موقع مستعمرتك. ابن القباب والبنية التحتية، وابحث عن إمكانيات جديدة واستخدم الطائرات بدون طيار لفتح طرق أكثر تفصيلا لتشكيل وتوسيع مستوطنتك.",
+      "zh": "《火星求生》是一款科幻城市建造游戏，专注于在火星建立殖民地，并在此过程中努力求生。为殖民地选址前，要先选择宇航局以获得资源和财务支援。建造穹顶和基础设施，探索新的可能性，并利用无人机，解锁更多精心构思的方法，从而设计并扩展你的殖民地。自己种植食物，开采矿产，或是在一天辛苦的工作后，坐在酒吧旁休息。然而最重要的是，让你的殖民者活下去。身处陌生新星球，活命并非易事。",
+      "ja": "『Surviving Mars』は、火星への植民と生き残りをテーマにしたSF都市建設ゲームです。コロニーの場所を決める前に、まずは資源や財政を支援してくれる宇宙開発機関を選ぶところから始めねばなりません。火星ではドームやインフラを建設し、新たな可能性を見いだすべく研究を進め、ドローンを活用しながら、効率的な植民地の形成と拡大手段を見つけていきます。植民地で使う食料は自分たちで作り、鉱物は自分で採掘しなければなりません。一日働いたらバーで一杯飲むのもお忘れなく。最も大切なのはコロニーを維持し続けること。慣れない新しい惑星ではそれが難しいのです。"
+    }
   },
   "the-bridge": {
     "description": "The Bridge is a logic puzzle game that forces the player to reevaluate their preconceptions of physics and perspective. It is Isaac Newton meets M.C. Escher. Manipulate gravity to redefine the ceiling as the floor while venturing through impossible architectures.",
     "developer": "The Quantum Astrophysicists Guild",
     "publisher": "The Quantum Astrophysicists Guild",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "The Bridge es un juego de lógica rompecabezas que obliga al jugador a reconsiderar sus ideas preconcebidas sobre la física y la perspectiva. Es como una fusión de Escher con Isaac Newton. Manipula la gravedad para convertir el techo en suelo mientras te adentras en arquitecturas imposibles.",
+      "pt-br": "The Bridge é um jogo de quebra-cabeça lógico que leva o jogador a reavaliar suas percepções de física e perspectiva. É um verdadeiro encontro entre Escher e Isaac Newton. Manipule a gravidade para colocar o teto no lugar do piso e ouse com arquiteturas impossíveis.",
+      "de": "The Bridge ist ein logisches Denkspiel, das Spieler zwingt, ihr bisheriges Verständnis für Physik und Perspektive zu hinterfragen. Hier treffen Escher und Isaac Newton aufeinander. Manipuliere die Schwerkraft, um die Decke zum Boden zu machen, während du dich durch unmögliche Konstruktionen wagst.",
+      "tr": "The Bridge oyuncularını fizik ve perspektif kavramları hakkındaki ön yargılarını yeniden değerlendirmeye zorlayan bir bulmaca oyunu. Escher'in Isaac Newton ile bir araya gelmesi gibi bir durum. İmkansız mimari içerisinde gezerken tavanı zemin yapmak için yerçekimini değiştir.",
+      "pl": "The Bridge to logiczna łamigłówka, która zmusza gracza do zmiany swoich dotychczasowych przyzwyczajeń dotyczących fizyki i perspektywy. To tak, jakby Escher spotkał się z Isaakiem Newtonem. Manipuluj grawitacją, by sufit stał się podłogą, gdy Ty będziesz ryzykownie manewrować pośród niestworzonych budowli.",
+      "ru": "The Bridge — это двухмерная логическая игра, в ходе которой вам придется пересмотреть свой взгляд на физику и перспективу. Сложите Исаака Ньютона с М. К. Эшером — и получите The Bridge. Управляйте притяжением, ходите по потолку как по полу, и все это в декорациях невозможных сооружений.",
+      "ar": "تعد The Bridge لعبة ألغاز تعتمد على المنطق تجبر اللاعب على إعادة تقييم مفاهيمه السابقة عن الفيزياء ووجهات النظر. هنا يلتقي إيشر بإسحاق نيوتن. تلاعب بالجاذبية لتعيد تحديد السقف بحيث يصبح هو الأرضية، وذلك بينما تنطلق خلال الهياكل المعمارية المستحيلة.",
+      "zh": "《The Bridge》是一款挑战玩家对物理和观察视角的固有印象的逻辑解谜游戏。犹如埃舍尔邂逅艾萨克牛顿。控制重力，将地面化作天花板，穿过物理上不可能的建筑群。",
+      "ja": "The Bridgeは、物理学と遠近法に関する先入観をプレイヤーに再評価させる論理パズルゲームです。これは、エッシャーとアイザック・ニュートンの出会いです。重力を操作して天井を床として再定義し、あり得ない建物を通り抜けます。"
+    }
   },
   "the-callisto-protocol": {
     "description": "Survive to escape the horrors of Callisto. Using a unique blend of shooting and close-quarters combat, players will need to combat rapidly evolving creatures while scavenging to unlock new weapons and gear to outrun the growing threat of Jupiter's Dead Moon.",
     "developer": "Striking Distance Studios",
     "publisher": "KRAFTON, Inc.",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Sobrevive y escapa de los horrores de Calisto. Con una combinación única de combate cuerpo a cuerpo y a distancia, deberás combatir constantemente a medida que las criaturas evolucionan, además de conseguir nuevas armas y equipo, para huir de la amenaza de la Luna Muerta de Júpiter que se cierne sobre ti.",
+      "pt-br": "Sobreviva para fugir dos horrores de Calisto. Com uma combinação única de combate corpo a corpo e à distância, os jogadores terão de enfrentar criaturas que não param de evoluir enquanto procuram por novas armas e equipamentos para superarem a ameaça crescente na Lua Morta de Júpiter.",
+      "de": "Überlebe, um den Schrecken von Callisto zu entkommen.",
+      "tr": "Callisto'nun dehşetinden kaçmak için hayatta kal. Oyuncuların hızlıca evrimleşen yaratıklara karşı nişancı türü ve yakın mesafe dövüş türünün benzersiz bir karışımını kullanarak savaşması ve Jüpiter'in Ölü Uydusunun büyüyen tehlikesinden kaçarken yeni silahlar ve donanımlar açmak için etrafı yağmalaması gerekecek.",
+      "pl": "Przeżyj, uciekając przed makabrą Kallisto. Gracze, w unikalny sposób łączący prowadzenie ognia z walką wręcz, będą musieli zmieniać stosowaną taktykę, mierząc się z podlegającymi błyskawicznej ewolucji istotami.",
+      "ru": "Выживите и спаситесь от ужасов Каллисто. Игрокам нужно сражаться со стремительно развивающимися тварями с помощью оружия и врукопашную, попутно разыскивая новое оружие и снаряжение, дабы спастись от растущей угрозы на мёртвой луне Юпитера.",
+      "ar": "إنجُ بحياتك للهروب من أهوال قمر Callisto. باستخدام مزيج فريد من التصويب والقتال المتلاحم، سيحتاج اللاعبون إلى محاربة المخلوقات سريعة التطور أثناء البحث عن أسلحة ومعدات جديدة لتجاوز التهديد المتزايد للقمر الميت لكوكب المشتري.",
+      "zh": "活着逃离恐怖的木卫四。 游戏独具一格，融合了射击与近距离作战，玩家需要调整战术与迅速进化的生物作战，同时从废物中寻找有用物品来解锁新武器和装备，以逃脱木星死亡卫星中越来越可怕的威胁。",
+      "ja": "カリストに潜む恐怖から逃げ延びろ。 急激に進化を続けるクリーチャーを倒すには、射撃と近接戦闘をうまく組み合わせ、その場に適した戦術を用いる必要がある。敵を倒しながら、新たな武器や装備、アビリティを手に入れ、『木星の死の月』を覆いつくさんとする脅威から逃げ延びよう。"
+    }
   },
   "the-escapists": {
     "description": "You’ve landed yourself in prison again, and your only chance is to engineer an escape by any means necessary. How you do it is up to you! Why not cause a prison riot? Or dig a tunnel right under the walls of the prison? Or even steal a guard uniform to blend in with your captors?",
     "developer": "Mouldy Toof Studios",
     "publisher": "Team17 Digital Limited",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Has vuelto a terminar en la cárcel y tu única oportunidad de salir es idear una huida sea como sea. ¡Cómo hacerlo depende de ti! ¿Por qué no provocar disturbios en la prisión? ¿O cavar un túnel justo bajo las paredes de la cárcel? ¿O incluso robar un uniforme de guardia para confundirte con tus captores?",
+      "pt-br": "Você foi parar na prisão novamente e sua única chance é planejar uma fuga a qualquer custo. Como você fará isso depende de você! Por que não causar uma rebelião? Ou cavar um túnel bem abaixo dos muros da prisão? Ou até mesmo roubar um uniforme de guarda para se misturar com seus captores?",
+      "de": "Du bist mal wieder im Gefängnis gelandet, und deine einzige Chance, wieder herauszukommen, ist die Flucht – koste es, was es wolle. Wie du es anstellst, liegt ganz bei dir! Zettle einen Gefängnisaufstand an! Oder grabe einen Tunnel unter den Mauern durch!",
+      "tr": "Kendini tekrar hapse soktun ve tek şansın, her ne yolla olursa olsun bir kaçış planlamak. Nasıl yaptığın sana kalmış! Neden bir hapishane isyanına neden olmuyorsun? Ya da doğrudan hapishanenin duvarlarının altına bir tünel kazmıyorsun?",
+      "pl": "Znowu wtrącono Cię do wiezienia – jedyne co pozostaje, to znaleźć drogę ucieczki, chwytając się wszelkich niezbędnych środków. Decyzja o sposobie ucieczki należy do Ciebie! Może podjudzisz więźniów do buntu? Albo wykopiesz tunel wiodący za mury wiezienia?",
+      "ru": "Вы снова за решёткой, и ваш единственный шанс — любыми средствами придумать план побега. Как вы это сделаете, решать вам! Может, организовать бунт? Или прокопать туннель прямо под стенами тюрьмы? Или даже украсть форму охранника и смешаться с надзирателями?",
+      "ar": "لقد دخلت السجن مرة أخرى، وفرصتك الوحيدة هي رسم خطة هروب بأي وسيلة ضرورية. أما كيفية الهرب، فهو أمرٌ متروكٌ لك! لماذا لا تُحدث شغبًا داخل السجن؟ أو تحفر نفقًا أسفل جدران السجن مباشرة؟ أو حتى تسرق زي أحد الحراس لتختلط مع آسريك؟",
+      "zh": "你又锒铛入狱了，采用一切必要手段打造一条逃生之路，别放过唯一的机会！如何逃出生天，由你自己选择！何不制造一场监狱暴动？或是在监狱的围墙下挖一条地道？甚至是偷一件警卫制服，混进抓捕你的那些人之中？",
+      "ja": "刑務所に舞い戻ってしまった君の唯一の望みは、あらゆる手段を使い、策略を練って脱獄に成功することだ。どのような方法を採るかは君次第！たとえば、刑務所で暴動を起こしてみては？あるいは、刑務所の壁の真下にトンネルを掘るのは？それとも、看守の制服を盗んで、紛れて逃げるというのもアリかも？"
+    }
   },
   "the-outer-worlds-spacers-choice-edition": {
     "description": "The Outer Worlds: Spacer’s Choice Edition is the ultimate way to play the award-winning RPG from Obsidian Entertainment and Private Division. Including the base game and all DLC, this remastered masterpiece is the absolute best version of The Outer Worlds.",
     "developer": "Obsidian Entertainment",
     "publisher": "Xbox Game Studios",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "The Outer Worlds: Spacer's Choice Edition es la forma definitiva de jugar al galardonado RPG de Obsidian Entertainment y Private Division. Esta obra maestra remasterizada, que incluye el juego base y todos los DLC, es sin duda la mejor versión de The Outer Worlds.",
+      "pt-br": "The Outer Worlds: Spacer's Choice Edition é a melhor maneira de jogar o premiado RPG da Obsidian Entertainment e Private Division. Incluindo o jogo base e todos os DLCs, esta obra-prima remasterizada é a melhor versão de todas de The Outer Worlds.",
+      "de": "The Outer Worlds: Spacer's Choice Edition ist die ideale Art und Weise, das preisgekrönte RPG von Obsidian Entertainment und Private Division zu spielen. Mit dem Basisspiel und allen DLCs ist dieses überarbeitete Meisterwerk definitiv die beste Version von The Outer Worlds.",
+      "tr": "The Outer Worlds: Spacer's Choice Edition, Obsidian Entertainment ve Private Division'ın ödüllü RYO'sunu oynamanın en iyi yoludur. Temel oyun ve tüm DLC'leri içeren bu yeniden düzenlenmiş başyapıt, The Outer Worlds'ün kesinlikle en iyi versiyonudur.",
+      "pl": "The Outer Worlds: Spacer's Choice Edition zapewnia najlepsze wrażenia z nagradzanej gry RPG od Obsidian Entertainment i Private Division. To zremasterowane dzieło jest zdecydowanie najlepszą wersją The Outer Worlds, która obejmuje podstawową grę wraz ze wszystkimi dodatkami.",
+      "ru": "The Outer Worlds: Spacer's Choice Edition — однозначно лучший способ во всей полноте познакомиться с удивительным миром удостоенной наград ролевой игры от Obsidian Entertainment и Private Division. В обновлённое издание входит сам шедевр The Outer Worlds и все дополнения к игре.",
+      "ar": "The Outer Worlds: Spacer's Choice Edition هي الطريقة المثالية للعب لعبة تقمص الأدوار الحائزة على الجوائز من Obsidian Entertainment و Private Division. تشمل هذه التحفة المعاد تصميمها اللعبة الأساسية وجميع المحتويات القابلة للتنزيل، وهي أفضل نسخة على الإطلاق من The Outer Worlds.",
+      "zh": "《The Outer Worlds》Spacer’s Choice Edition 是游玩这款由 Obsidian Entertainment 和 Private Division 开发的备获大奖的角色扮演游戏的最佳方式。其中包含基础游戏以及全部 DLC，这款全面重置的大作是《The Outer Worlds》最终、最棒的版本。",
+      "ja": "『The Outer Worlds：Spacer's Choice Edition』は、Obsidian EntertainmentとPrivate Division制作の数々の受賞歴を誇るRPGに究極のプレイ方法を提供します。ゲーム本編とすべてのDLCを含むこの最高傑作のリマスター版は、間違いなく『The Outer Worlds』の最高のバージョンとなります。"
+    }
   },
   "the-vanishing-of-ethan-carter": {
     "description": "The Vanishing of Ethan Carter is a first-person mystery focused on exploration and discovery. As an occult-minded detective Paul Prospero, piece together the truth behind Ethan’s disappearance — and the fate of his family.",
     "developer": "The Astronauts",
     "publisher": "The Astronauts",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "The Vanishing of Ethan Carter es un juego de misterio en primera persona centrado en la exploración y el descubrimiento. En la piel del detective experto en ocultismo Paul Prospero, recompón la verdad tras la desaparición de Ethan y el destino de su familia.",
+      "pt-br": "The Vanishing of Ethan Carter é uma aventura de mistério em primeira pessoa centrada em explorações e descobertas. Como o detetive de mentalidade ocultista Paul Prospero, reconstitua a verdade por trás do desaparecimento de Ethan e o destino de sua família.",
+      "de": "The Vanishing of Ethan Carter ist ein Mystery-Spiel aus der Ego-Perspektive, mit Fokus auf Erkundung und Entdeckungen. Schlüpfe in die Rolle des an okkulten Phänomenen interessierten Detektivs Paul Prospero und entdecke die Wahrheit über Ethans Verschwinden – und das Schicksal seiner Familie.",
+      "tr": "The Vanishing of Ethan Carter keşiflere dayalı, birinci şahıs bir gizem oyunudur. Esrarengiz dedektif Paul Prospero olarak, Ethan'ın kayboluşunun ve ailesinin akıbetinin ardında yatan gerçeği keşfedeceksin.",
+      "pl": "The Vanishing of Ethan Carter to pierwszoosobowa gra pełna tajemnic, skupiona na eksploracji i odkrywaniu. Posiadający zdolności okultystyczne detektyw Paul Prospero próbuje dociec prawdy w związku ze zniknięciem Ethana – i poznać los jego rodziny.",
+      "ru": "The Vanishing of Ethan Carter — это детективная игра от первого лица, главное внимание в которой уделяется исследованию окружающего мира.",
+      "ar": "إن لعبة The Vanishing of Ethan Carter عبارة عن لغز من منظور الشخص الأول يركز على الاستكشاف والاكتشاف. ستقوم بدور المحقق الغامض بول بروسبيرو، وعليك ربط الحقائق وراء اختفاء إيثان - ومصير عائلته.",
+      "zh": "《The Vanishing of Ethan Carter》是一款着重于探索与发现的第一人称解谜游戏。作为超自然侦探 Paul Prospero，一步步还原 Ethan 的失踪背后的真相及其家族的命运。",
+      "ja": "『The Vanishing of Ethan Carter』は、探索と発見に焦点を当てた一人称視点のミステリーです。霊視能力のある探偵Paul Prosperoとなって、Ethanの失踪の背後にある真実と、家族の運命を明らかにしましょう。"
+    }
   },
   "thehunter-call-of-the-wild": {
     "description": "Discover an atmospheric hunting game like no other in this realistic, stunning open world – regularly updated in collaboration with the community. Immerse yourself in the single player campaign, or share the ultimate hunting experience with friends.",
     "developer": "Expansive Worlds",
     "publisher": "Expansive Worlds",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Descubre un atmosférico juego de caza sin parangón en un mundo abierto realista y sobrecogedor que se actualiza a menudo en colaboración con la comunidad. Sumérgete en la campaña de un jugador o comparte la experiencia definitiva de caza con amigos.",
+      "pt-br": "Descubra um jogo de caça atmosférico como nenhum outro neste mundo aberto realista e impressionante, atualizado regularmente com a colaboração da comunidade. Mergulhe na campanha para um jogador ou compartilhe a melhor experiência de caça com amigos.",
+      "de": "Erlebe ein außergewöhnlich stimmungsvolles Jagdspiel in einer realistischen offenen Welt und freue dich auf regelmäßige Updates, die in Zusammenarbeit mit der Community entstehen. Tauche in die Einzelspielerkampagne ab oder teile das ultimative Jagderlebnis mit Freunden.",
+      "tr": "Bu gerçekçi ve nefes kesici açık dünyada avının peşine düşerken eşsiz atmosferin tadını çıkar. Oyun, topluluğun fikirleri dikkate alınarak sürekli güncelleniyor. Tek oyunculu dünyaya kendini kaptır veya av deneyimini arkadaşlarınla sonuna kadar yaşa.",
+      "pl": "Poczuj się jak prawdziwy łowca w tej wyjątkowej grze z realistycznym, zachwycającym otwartym światem, który jest regularnie aktualizowany we współpracy ze społecznością. Zanurz się we wciągającej kampanii dla jednego gracza lub poluj wspólnie ze znajomymi.",
+      "ru": "Наслаждайтесь неповторимой атмосферной игрой про охоту в реалистичном и прекрасном открытом мире — игрой, которая регулярно обновляется при поддержке сообщества. Погрузитесь в одиночную кампанию или поделитесь незабываемым опытом с друзьями.",
+      "ar": "استكشف لعبة تتميز بأجواء صيد ليس لها مثيل داخل هذا العالم المفتوح الواقعي المذهل - لعبة تتطور بانتظام في تعاون مع مجتمع اللاعبين. انغمس في حملة اللاعب الفردي، أو تَشارَك مع الأصدقاء في أروع تجربة للصيد.",
+      "zh": "在这个风光旖旎又栩栩如生的开放世界中，体验与众不同、身临其境的狩猎游戏——我们与游戏社区携手合作，定期更新。可选择投身于单人狩猎模式，或与好友分享终极狩猎体验。",
+      "ja": "リアルかつ美しいオープンワールドで、他にはない趣ある狩りゲームを体験しましょう。ゲームはコミュニティと連携して定期的にアップデート。シングルプレイヤーキャンペーンにのめり込んでも、究極の狩り体験を友達と共有しても、お楽しみ頂けます。"
+    }
   },
   "torchlight-ii": {
     "description": "The adventure continues in Torchlight II! An Action RPG filled with epic battles, bountiful treasure, and a fully randomized world. Bring your friends along for the journey with online and LAN multiplayer.",
     "developer": "Runic Games",
     "publisher": "XD",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "¡La aventura continúa en Torchlight II! Un juego de rol y acción repleto de batallas épicas, generosos tesoros y un mundo completamente aleatorio. Llévate a tus amigos de aventura gracias al modo multijugador online y en red LAN.",
+      "pt-br": "A aventura continua no Torchlight II! Um RPG de Ação cheio de batalhas épicas, tesouros abundantes e um mundo completamente aleatório. Leve seus amigos na jornada com o modo multijogador por rede local ou on-line.",
+      "de": "Mit Torchlight II geht das Abenteuer weiter! Ein Action-Strategiespiel voller epischer Schlachten, reichhaltiger Schätze und einer komplett zufallsgenerierten Welt. Bestreite die Reise dank Online- und LAN-Mehrspieler gemeinsam mit deinen Freunden.",
+      "tr": "Macera Torchlight II'de devam ediyor! Epik savaşlarla, bolca hazineyle ve tamamen rastgele bir dünyayla dolu bir Aksiyon RPG oyunu. Çevrimiçi ve LAN çok oyuncu modlarıyla yolculuğuna arkadaşlarını da getir.",
+      "pl": "Kontynuacja przygody w grze Torchlight II! Gra akcji RPG z mnóstwem widowiskowych walk, wspaniałych skarbów i światem w całości generowanym losowo. Wyrusz na wyprawę wraz ze znajomymi, dzięki rozgrywce wieloosobowej w trybie online i w sieci LAN.",
+      "ru": "Torchlight II — это море новых приключений! Полностью случайный мир этой экшен-RPG полон невероятных сокровищ, за которые придется сразиться с эпическими врагами. Отправьтесь в путешествие вместе с друзьями, начав игру по Интернету или локальной сети.",
+      "ar": "تستمر المغامرة في لعبة Torchlight II! لعبة الحركة وتقمص الأدوار المليئة بالمعارك الملحمية، والكنوز الوفيرة، وعالم عشوائي بالكامل. اصطحب أصدقاءك في رحلتك باستخدام خاصية تعدد اللاعبين عن طريق شبكة الإنترنت أو شبكة الاتصالات المحلية (LAN)",
+      "zh": "冒险在Torchlight II中延续！一款有着史诗战斗、丰富的宝藏和一个完全随机化的世界的动作RPG游戏。通过在线和局域网多人游戏来和你的好友一起开启旅途吧。",
+      "ja": "『Torchlight II』で冒険はまだまだ続く！壮大なバトル、たっぷりあるお宝、ランダムに変わるワールドが詰まった充実のアクションRPG。オンラインやLANマルチプレイで友達と一緒に冒険に出かけよう。"
+    },
+    "steamApp": "200710"
   },
   "we-were-here-together": {
     "description": "As we explore these frozen wastes, misfortune strikes once again. Through the fierce blizzard, a flare lights the sky, followed by a cry for help over the radio - broken, dying… No one else can come to their rescue. Can we make it back - together?",
     "developer": "Total Mayhem Games",
     "publisher": "Total Mayhem Games",
-    "source": "steam"
+    "source": "steam",
+    "t": {
+      "es": "Mientras exploramos este páramo helado, la desgracia vuelve a caer sobre nosotros. A través de la feroz ventisca, una bengala de emergencia ilumina el cielo y la sigue una voz pidiendo ayuda por la radio; una voz rota, moribunda… Nadie más puede rescatarles. Pero ¿lograremos salir juntos?",
+      "pt-br": "Ao explorar esses desertos gelados, o infortúnio ataca novamente. Através da forte nevasca, um clarão ilumina o céu, seguido de um grito de socorro pelo rádio — sofrido, moribundo… Ninguém mais pode vir em seu socorro. Será que conseguimos voltar — juntos?",
+      "de": "Während wir die Eiswüste erkunden, schlägt das Unglück erneut zu. Eine Notfackel erleuchtet den heftigen Blizzard, gefolgt von einem Hilferuf über Funk – unterbrochen, kaum hörbar … Niemand anderes kann ihnen zu Hilfe kommen. Aber schaffen wir es, zusammen zurückzukehren?",
+      "tr": "Bu donmuş toprakları keşfederken talihsizlik bir kez daha bizi buluyor. Şiddetli tipinin arasında bir fişek gökyüzünü aydınlatıyor ve telsizden bir yardım çığlığı duyuluyor; bitap düşmüş, ölmek üzere olan bir ses… Başka kimse onlara yardım edemez. Birlikte geri dönebilir miyiz?",
+      "pl": "Gdy odkrywamy te zamarznięte pustkowia, nieszczęście znowu bierze górę. Pośród gwałtownej zamieci niebo rozświetla flara , a przez radio – głosem załamanym, umierającym – ktoś prosi o pomoc… Nikt inny nie jest w stanie ruszyć na ratunek. Ale czy wyjdziemy z tego cało – razem?",
+      "ru": "В ходе исследования этой морозной пустыни нас снова постигло несчастье. В страшную метель небо осветила сигнальная ракета, затем по рации раздался крик о помощи… крик умирающего… Больше никто не сможет прийти ему на помощь. Но выберемся ли мы назад — вместе?",
+      "ar": "بينما نستكشف هذه النفايات المجمدة، تحل المصيبة مرة أخرى. فمن خلال عاصفة ثلجية شرسة، تضيء شعلةُ السماءَ، وتليها صرخة استغاثة عبر الجهاز اللاسلكي - صوت مشوش، ثم يختفي… فلا أحد يستطيع أن يأتي لإنقاذهم. فهل يمكننا مساعدتهما للعودة - معًا؟",
+      "zh": "自踏足这片荒芜的冻原起，我们接二连三遇到怪事。咆哮的暴风雪，黑夜中的信号弹，还有无线电上断断续续的求救信号…但除了我们，没人能援救这群受困的人。但我们能活着回来呢？能一起回来么？",
+      "ja": "凍った荒地を探索している中、再び不運が訪れた。猛烈な吹雪の中、緊急照明弾の光が空に照らされ、無線からは壊れて死にそうな泣き声が聞こえてくる…誰も彼らを助けに来ることはできない。だが、一緒に…戻ることはできるのだろうか？"
+    },
+    "steamApp": "865360"
   },
   "wolfenstein-the-new-order": {
     "description": "Wolfenstein®: The New Order reignites the series that created the first-person shooter genre. Set against a backdrop of an alternate 1960s, discover an unfamiliar world ruled by a familiar enemy—one that has changed and twisted history as you know it.",
     "developer": "Machine Games",
     "publisher": "Bethesda Softworks",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Wolfenstein®: The New Order revitaliza la serie que creó el género de los shooters en primera persona. El telón de fondo son unos años sesenta alternativos en los que descubrirás un mundo desconocido gobernado por un enemigo conocido, un enemigo que ha cambiado y retorcido la historia que conoces.",
+      "pt-br": "Wolfenstein®: The New Order revitaliza a série que criou o gênero de tiro em primeira pessoa. Em uma realidade alternativa na década de 60, você descobrirá um mundo inexplorado e governado por um inimigo familiar, que conseguiu transformar os rumos da história que você conhecia.",
+      "de": "Wolfenstein®: The New Order ist ein neuer Erfolg der Reihe, die das Ego-Shooter-Genre begründet hat. Entdecke in einer alternativen Version der 1960er-Jahre eine unbekannte Welt, beherrscht von einem bekannten Feind, der die Geschichte, wie du sie kennst, umgeschrieben und verzerrt hat.",
+      "tr": "Wolfenstein®: The New Order, birinci şahıs nişancı türünü yaratan seriyi yeniden canlandırıyor. Alternatif bir 1960'lar döneminde geçen bu oyunda, bildiğimiz tarihi çarpık bir şekilde değiştiren tanıdık bir düşman tarafından yönetilen sıra dışı bir dünyayı keşfet.",
+      "pl": "Wolfenstein®: The New Order wskrzesza serię, która zapoczątkowała gatunek pierwszoosobowych strzelanek. Poznaj alternatywną wersję lat 60. i odkryj nieznany świat rządzony przez znajomego wroga, który wywrócił do góry nogami znaną Ci historię.",
+      "ru": "Wolfenstein®: The New Order — это возрождение серии, которая когда-то положила начало жанру шутеров. Действие игры происходит в альтернативной вселенной в 1960-е годы. Вас ждёт незнакомый мир, которым правит знакомый враг, изменивший и исказивший известную вам историю.",
+      "ar": "تعيد Wolfenstein®‎: The New Order إحياء السلسلة التي أسست لفئة ألعاب التصويب من منظور الشخص الأول. تدور أحداث اللعبة في كواليس حقبة ستينيات القرن العشرين البديلة، حيث تكتشف عالَمًا غير مألوف يحكمه عدو مألوف—ذاك الذي غيّر وحوّر التاريخ كما تعرفه.",
+      "zh": "《Wolfenstein®: The New Order》再次引燃创造出第一人称射击类型的游戏系列。 20 世纪 60 年代，这个陌生的平行世界被熟悉的敌人所统治——没错，就是那个改变并扭曲了你所认知的历史的敌人。",
+      "ja": "『Wolfenstein®: The New Order』は、一人称視点のシューターゲームというジャンルを確立した『Wolfenstein』シリーズのリブートとなるゲーム。 奴らは我々の歴史を変え、世界を歪めてしまった。1960年代のパラレルワールドを舞台に、誰もが知る敵によって支配されている未知の世界を発見しよう。"
+    }
   },
   "yooka-laylee-and-the-impossible-lair": {
     "description": "Yooka-Laylee and the Impossible Lair is a brand-new platform adventure from some of the key creative talent behind 'Donkey Kong Country'. With their arch-nemesis Capital B up to no good the buddy duo needs to spring into action once again to save the day!",
     "developer": "Playtonic Games Ltd.",
     "publisher": "Team17 Digital Ltd",
-    "source": "epic"
+    "source": "epic",
+    "t": {
+      "es": "Yooka-Laylee and the Impossible Lair es una nueva aventura de plataformas obra de algunos de los principales talentos creativos detrás de \"Donkey Kong Country\". Su archienemigo, Capital B, no trama nada bueno, así que los dos amigos tendrán que entrar en acción una vez más para salvar la situación.",
+      "pt-br": "Yooka-Laylee and the Impossible Lair é uma aventura de plataforma totalmente nova de alguns dos principais talentos criativos por trás de “Donkey Kong Country”. Com seu arqui-inimigo Capital B planejando o mal, a dupla de amigos precisa entrar em ação mais uma vez para salvar o dia!",
+      "de": "Yooka-Laylee and the Impossible Lair ist ein brandneuer Abenteuer-Plattformer von einigen der wichtigsten kreativen Talente hinter „Donkey Kong Country“. Ihr Erzfeind Capital B führt nichts Gutes im Schilde und die beiden Kumpel machen sich auf, den Tag zu retten!",
+      "tr": "Yooka-Laylee and the Impossible Lair, \"Donkey Kong Country\" arka planındaki birkaç önemli yaratıcı yeteneğin ellerinden çıkan yepyeni bir platform macerasıdır. Hayırsız baş düşmanları Capital B'ye karşı dost ikilinin durumu kurtarmak için bir kez daha harekete geçmesi gerekiyor!",
+      "pl": "Yooka-Laylee i Niemożliwe Legowisko to nowa platformówka twórców gry Donkey Kong Country. Dwójka przyjaciół musi ponownie pokrzyżować knowania swojego największego wroga: Capital B.",
+      "ru": "Yooka-Laylee and the Impossible Lair — это новый приключенческий платформер от ведущих разработчиков Donkey Kong Country. Их заклятый враг Капитал-Б снова замыслил недоброе, поэтому друзьям снова предстоит отправиться в опасное приключение, чтобы спасти мир от злодея!",
+      "ar": "Yooka-Laylee و The Impossible Lair هي مغامرة تنقل بين المنصات جديدة من بعض المواهب الإبداعية الرئيسية وراء \"Donkey Kong Country\". فمع كون عدوهم اللدود Capital B لا ينوي خيرًا، يحتاج الثنائي الصديق إلى التحرك مرة أخرى لإنقاذ اليوم!",
+      "zh": "《Yooka-Laylee and the Impossible Lair》是《Donkey Kong Country》幕后核心成员制作的一款全新开放世界平台跳跃游戏。死敌企业B（Capital B）想做坏事，双人组需要再次挺身而出拯救世界！",
+      "ja": "『Yooka-Laylee and the Impossible Lair』は、あの『Donkey Kong Country』に携わったキークリエイター達が手がける新たなスクロールアドベンチャーゲーム。宿敵Capital Bがなにやら悪巧みをしているようだ。彼の魔の手から世界を救うべく、YookaとLayleeは再び立ち上がった。"
+    }
   }
 }

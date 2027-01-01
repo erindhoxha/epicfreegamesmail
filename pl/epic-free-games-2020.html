@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -198,7 +198,7 @@
                 <span class="sub">31 gru 2020–7 sty 2021</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="torchlight ii"><a class="row" href="/game/torchlight-ii">
+            <li data-name="torchlight ii"><a class="row" href="/pl/game/torchlight-ii">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Torchlight II</span>
@@ -240,7 +240,7 @@
                 <span class="sub">25–26 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="inside"><a class="row" href="/game/inside">
+            <li data-name="inside"><a class="row" href="/pl/game/inside">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Inside</span>
@@ -254,21 +254,21 @@
                 <span class="sub">23–24 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="metro 2033 redux"><a class="row" href="/game/metro-2033-redux">
+            <li data-name="metro 2033 redux"><a class="row" href="/pl/game/metro-2033-redux">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Metro 2033 Redux</span>
                 <span class="sub">22–23 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="alien: isolation"><a class="row" href="/game/alien-isolation">
+            <li data-name="alien: isolation"><a class="row" href="/pl/game/alien-isolation">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Alien: Isolation</span>
                 <span class="sub">21–22 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="defense grid: the awakening"><a class="row" href="/game/defense-grid-the-awakening">
+            <li data-name="defense grid: the awakening"><a class="row" href="/pl/game/defense-grid-the-awakening">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/18500/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Defense Grid: The Awakening</span>
@@ -289,7 +289,7 @@
                 <span class="sub">18–19 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="cities: skylines"><a class="row" href="/game/cities-skylines">
+            <li data-name="cities: skylines"><a class="row" href="/pl/game/cities-skylines">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cities: Skylines</span>
@@ -310,7 +310,7 @@
                 <span class="sub">10–17 gru 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="cave story+"><a class="row" href="/game/cave-story-plus">
+            <li data-name="cave story+"><a class="row" href="/pl/game/cave-story-plus">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200900/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cave Story+</span>
@@ -382,7 +382,7 @@
                 <span class="sub">29 paź–5 lis 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="costume quest 2"><a class="row" href="/game/costume-quest-2">
+            <li data-name="costume quest 2"><a class="row" href="/pl/game/costume-quest-2">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275180/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Costume Quest 2</span>
@@ -403,21 +403,21 @@
                 <span class="sub">15–22 paź 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="kingdom: new lands"><a class="row" href="/game/kingdom-new-lands">
+            <li data-name="kingdom: new lands"><a class="row" href="/pl/game/kingdom-new-lands">
               <span class="thumb" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/496300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Kingdom: New Lands</span>
                 <span class="sub">15–22 paź 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="abzû"><a class="row" href="/game/abzu">
+            <li data-name="abzû"><a class="row" href="/pl/game/abzu">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/384190/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Abzû</span>
                 <span class="sub">8–15 paź 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="rising storm 2: vietnam"><a class="row" href="/game/rising-storm-2-vietnam">
+            <li data-name="rising storm 2: vietnam"><a class="row" href="/pl/game/rising-storm-2-vietnam">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418460/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Rising Storm 2: Vietnam</span>
@@ -439,7 +439,7 @@
             <span class="count">7 gier</span>
           </summary>
           <ul>
-            <li data-name="rollercoaster tycoon 3 complete edition"><a class="row" href="/game/rollercoaster-tycoon-3-complete-edition">
+            <li data-name="rollercoaster tycoon 3 complete edition"><a class="row" href="/pl/game/rollercoaster-tycoon-3-complete-edition">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1368820/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">RollerCoaster Tycoon 3 Complete Edition</span>
@@ -481,7 +481,7 @@
                 <span class="sub">10–17 wrz 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="into the breach"><a class="row" href="/game/into-the-breach">
+            <li data-name="into the breach"><a class="row" href="/pl/game/into-the-breach">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590380/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Into the Breach</span>
@@ -503,7 +503,7 @@
                 <span class="sub">27 sie–3 wrz 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="enter the gungeon"><a class="row" href="/game/enter-the-gungeon">
+            <li data-name="enter the gungeon"><a class="row" href="/pl/game/enter-the-gungeon">
               <span class="thumb" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Enter the Gungeon</span>
@@ -524,7 +524,7 @@
                 <span class="sub">13–14 sie 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="remnant: from the ashes"><a class="row" href="/game/remnant-from-the-ashes">
+            <li data-name="remnant: from the ashes"><a class="row" href="/pl/game/remnant-from-the-ashes">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/617290/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Remnant: From the Ashes</span>
@@ -595,14 +595,14 @@
                 <span class="sub">23–30 lip 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="torchlight ii"><a class="row" href="/game/torchlight-ii">
+            <li data-name="torchlight ii"><a class="row" href="/pl/game/torchlight-ii">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Torchlight II</span>
                 <span class="sub">16–23 lip 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="killing floor 2"><a class="row" href="/game/killing-floor-2">
+            <li data-name="killing floor 2"><a class="row" href="/pl/game/killing-floor-2">
               <span class="thumb" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Killing Floor 2</span>
@@ -659,7 +659,7 @@
                 <span class="sub">18–25 cze 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="ark: survival evolved"><a class="row" href="/game/ark-survival-evolved">
+            <li data-name="ark: survival evolved"><a class="row" href="/pl/game/ark-survival-evolved">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ark: Survival Evolved</span>
@@ -673,7 +673,7 @@
                 <span class="sub">11–18 cze 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="overcooked"><a class="row" href="/game/overcooked">
+            <li data-name="overcooked"><a class="row" href="/pl/game/overcooked">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Overcooked</span>
@@ -745,7 +745,7 @@
                 <span class="sub">30 kwi–7 maj 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="for the king"><a class="row" href="/game/for-the-king">
+            <li data-name="for the king"><a class="row" href="/pl/game/for-the-king">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/527230/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">For the King</span>
@@ -816,7 +816,7 @@
             <span class="count">10 gier</span>
           </summary>
           <ul>
-            <li data-name="figment"><a class="row" href="/game/figment">
+            <li data-name="figment"><a class="row" href="/pl/game/figment">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/493540/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Figment</span>
@@ -879,7 +879,7 @@
                 <span class="sub">5–12 mar 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="offworld trading company"><a class="row" href="/game/offworld-trading-company">
+            <li data-name="offworld trading company"><a class="row" href="/pl/game/offworld-trading-company">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Offworld Trading Company</span>
@@ -922,7 +922,7 @@
                 <span class="sub">13–20 lut 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="kingdom come: deliverance"><a class="row" href="/game/kingdom-come-deliverance">
+            <li data-name="kingdom come: deliverance"><a class="row" href="/pl/game/kingdom-come-deliverance">
               <span class="thumb" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379430/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Kingdom Come: Deliverance</span>
@@ -958,7 +958,7 @@
                 <span class="sub">30 sty–6 lut 2020</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the bridge"><a class="row" href="/game/the-bridge">
+            <li data-name="the bridge"><a class="row" href="/pl/game/the-bridge">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Bridge</span>
@@ -1019,7 +1019,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

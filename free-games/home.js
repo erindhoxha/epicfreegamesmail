@@ -163,7 +163,7 @@ function repeatLinks(games, lang) {
             <h3 id="repeats" class="font-bold text-ink">${esc(s.repeats)}</h3>
             <ul class="mt-2 text-sm">${top
               .map((p) => `
-              <li class="flex justify-between gap-3 border-b border-navy-line py-1.5"><a href="${p.path}" class="text-link underline">${esc(p.title.replace(/[®™]/g, ""))}</a><span class="shrink-0 text-muted">${esc(s.times(p.giveaways.length))}</span></li>`)
+              <li class="flex justify-between gap-3 border-b border-navy-line py-1.5"><a href="${i18n.LANGS[lang].prefix}${p.path}" class="text-link underline">${esc(p.title.replace(/[®™]/g, ""))}</a><span class="shrink-0 text-muted">${esc(s.times(p.giveaways.length))}</span></li>`)
               .join("")}
             </ul>
             <p class="mt-3 text-sm">${s.mysteryLine(mystery)}</p>

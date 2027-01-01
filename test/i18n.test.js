@@ -71,3 +71,20 @@ test("the home page: every English text is still in index.html, and every langua
     for (const [key, text] of Object.entries(H[code].page)) if (!/^<|^>|<\/a>$/.test(text)) assert.ok(!text.includes('"'), `${code} ${key}`);
   }
 });
+
+test("the game pages in another language", () => {
+  const { G } = require("../free-games/game-i18n");
+  for (const code of CODES) assert.deepEqual(Object.keys(G[code]).sort(), Object.keys(G.en).sort(), code);
+  const { gamePages } = require("../free-games/data");
+  const game = require("../free-games/game");
+  const list = [giveaway("Alien: Isolation", "2026-11-19", "2026-11-26"), giveaway("Alien: Isolation", "2025-03-01", "2025-03-08")];
+  const pages = gamePages(list);
+  const info = { "alien-isolation": { description: "Horror in space.", source: "epic", t: { es: "Terror en el espacio." } } };
+  const es = game.render(pages.get("alienisolation"), pages, NOW, [2025, 2026], info, "es");
+  assert.match(es, /<html lang="es">/);
+  assert.match(es, /<link rel="canonical" href="https:\/\/epicfreegamesmail.com\/es\/game\/alien-isolation" \/>/);
+  assert.match(es, /Ahora mismo no.<\/strong> Epic ha regalado Alien: Isolation 2 veces/);
+  assert.match(es, /<p class="about">Terror en el espacio.<\/p>/);
+  const de = game.render(pages.get("alienisolation"), pages, NOW, [2025, 2026], info, "de");
+  assert.match(de, /<p class="about" lang="en">Horror in space.<\/p>/);
+});

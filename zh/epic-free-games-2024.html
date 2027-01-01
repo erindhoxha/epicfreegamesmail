@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -191,7 +191,7 @@
             <span class="count">16 款游戏</span>
           </summary>
           <ul>
-            <li data-name="sifu"><a class="row" href="/game/sifu">
+            <li data-name="sifu"><a class="row" href="/zh/game/sifu">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Sifu</span>
@@ -205,7 +205,7 @@
                 <span class="sub">2024年12月30日 – 12月31日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="orcs must die! 3"><a class="row" href="/game/orcs-must-die-3">
+            <li data-name="orcs must die! 3"><a class="row" href="/zh/game/orcs-must-die-3">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1522820/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Orcs Must Die! 3</span>
@@ -226,14 +226,14 @@
                 <span class="sub">2024年12月27日 – 12月28日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="ghostrunner 2"><a class="row" href="/game/ghostrunner-2">
+            <li data-name="ghostrunner 2"><a class="row" href="/zh/game/ghostrunner-2">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2144740/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ghostrunner 2</span>
                 <span class="sub">2024年12月26日 – 12月27日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="control"><a class="row" href="/game/control">
+            <li data-name="control"><a class="row" href="/zh/game/control">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Control</span>
@@ -268,7 +268,7 @@
                 <span class="sub">2024年12月21日 – 12月22日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="astrea six sided oracles"><a class="row" href="/game/astrea-six-sided-oracles">
+            <li data-name="astrea six sided oracles"><a class="row" href="/zh/game/astrea-six-sided-oracles">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1755830/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Astrea Six Sided Oracles</span>
@@ -296,7 +296,7 @@
                 <span class="sub">2024年12月5日 – 12月12日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="lego® star wars™: the skywalker saga"><a class="row" href="/game/lego-star-wars-the-skywalker-saga">
+            <li data-name="lego® star wars™: the skywalker saga"><a class="row" href="/zh/game/lego-star-wars-the-skywalker-saga">
               <span class="thumb" aria-hidden="true">L<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">LEGO® Star Wars™: The Skywalker Saga</span>
@@ -332,7 +332,7 @@
                 <span class="sub">2024年11月14日 – 11月21日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="snakebird complete"><a class="row" href="/game/snakebird-complete">
+            <li data-name="snakebird complete"><a class="row" href="/zh/game/snakebird-complete">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/357300/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Snakebird Complete</span>
@@ -361,7 +361,7 @@
             <span class="count">8 款游戏</span>
           </summary>
           <ul>
-            <li data-name="ghostwire: tokyo"><a class="row" href="/game/ghostwire-tokyo">
+            <li data-name="ghostwire: tokyo"><a class="row" href="/zh/game/ghostwire-tokyo">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1475810/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ghostwire: Tokyo</span>
@@ -375,14 +375,14 @@
                 <span class="sub">2024年10月31日 – 11月7日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="moving out"><a class="row" href="/game/moving-out">
+            <li data-name="moving out"><a class="row" href="/zh/game/moving-out">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/996770/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Moving Out</span>
                 <span class="sub">2024年10月24日 – 10月31日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="invincible presents: atom eve"><a class="row" href="/game/invincible-presents-atom-eve">
+            <li data-name="invincible presents: atom eve"><a class="row" href="/zh/game/invincible-presents-atom-eve">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2060870/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Invincible Presents: Atom Eve</span>
@@ -503,7 +503,7 @@
                 <span class="sub">2024年8月22日 – 8月29日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the callisto protocol"><a class="row" href="/game/the-callisto-protocol">
+            <li data-name="the callisto protocol"><a class="row" href="/zh/game/the-callisto-protocol">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1544020/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Callisto Protocol</span>
@@ -538,7 +538,7 @@
                 <span class="sub">2024年8月8日 – 8月15日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="dnf duel"><a class="row" href="/game/dnf-duel">
+            <li data-name="dnf duel"><a class="row" href="/zh/game/dnf-duel">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1216060/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">DNF Duel</span>
@@ -574,7 +574,7 @@
                 <span class="sub">2024年7月25日 – 8月1日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/game/fist-forged-in-s-torch">
+            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/zh/game/fist-forged-in-s-torch">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">F.I.S.T.: Forged In S. Torch</span>
@@ -638,7 +638,7 @@
                 <span class="sub">2024年6月20日 – 6月27日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="idle champions of the forgotten realms"><a class="row" href="/game/idle-champions-of-the-forgotten-realms">
+            <li data-name="idle champions of the forgotten realms"><a class="row" href="/zh/game/idle-champions-of-the-forgotten-realms">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/627690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Idle Champions of the Forgotten Realms</span>
@@ -667,7 +667,7 @@
             <span class="count">7 款游戏</span>
           </summary>
           <ul>
-            <li data-name="chivalry 2"><a class="row" href="/game/chivalry-2">
+            <li data-name="chivalry 2"><a class="row" href="/zh/game/chivalry-2">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1824220/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Chivalry 2</span>
@@ -702,14 +702,14 @@
                 <span class="sub">2024年5月9日 – 5月16日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="cat quest ii"><a class="row" href="/game/cat-quest-ii">
+            <li data-name="cat quest ii"><a class="row" href="/zh/game/cat-quest-ii">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/914710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cat Quest II</span>
                 <span class="sub">2024年5月2日 – 5月9日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="orcs must die! 3"><a class="row" href="/game/orcs-must-die-3">
+            <li data-name="orcs must die! 3"><a class="row" href="/zh/game/orcs-must-die-3">
               <span class="thumb" aria-hidden="true">O<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1522820/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Orcs Must Die! 3</span>
@@ -752,14 +752,14 @@
                 <span class="sub">2024年4月18日 – 4月25日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="ghostrunner"><a class="row" href="/game/ghostrunner">
+            <li data-name="ghostrunner"><a class="row" href="/zh/game/ghostrunner">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1139900/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ghostrunner</span>
                 <span class="sub">2024年4月11日 – 4月18日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the outer worlds: spacer&#39;s choice edition"><a class="row" href="/game/the-outer-worlds-spacers-choice-edition">
+            <li data-name="the outer worlds: spacer&#39;s choice edition"><a class="row" href="/zh/game/the-outer-worlds-spacers-choice-edition">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1920490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Outer Worlds: Spacer&#39;s Choice Edition</span>
@@ -795,7 +795,7 @@
                 <span class="sub">2024年3月21日 – 3月28日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="invincible presents: atom eve"><a class="row" href="/game/invincible-presents-atom-eve">
+            <li data-name="invincible presents: atom eve"><a class="row" href="/zh/game/invincible-presents-atom-eve">
               <span class="thumb" aria-hidden="true">I<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2060870/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Invincible Presents: Atom Eve</span>
@@ -809,7 +809,7 @@
                 <span class="sub">2024年3月14日 – 3月21日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the bridge"><a class="row" href="/game/the-bridge">
+            <li data-name="the bridge"><a class="row" href="/zh/game/the-bridge">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Bridge</span>
@@ -909,7 +909,7 @@
                 <span class="sub">2024年1月4日 – 1月11日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="a plague tale: innocence"><a class="row" href="/game/a-plague-tale-innocence">
+            <li data-name="a plague tale: innocence"><a class="row" href="/zh/game/a-plague-tale-innocence">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/752590/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">A Plague Tale: Innocence</span>
@@ -923,7 +923,7 @@
                 <span class="sub">2024年1月2日 – 1月3日</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="escape academy"><a class="row" href="/game/escape-academy">
+            <li data-name="escape academy"><a class="row" href="/zh/game/escape-academy">
               <span class="thumb" aria-hidden="true">E<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812090/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Escape Academy</span>
@@ -949,7 +949,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));

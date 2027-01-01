@@ -159,7 +159,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -205,35 +205,35 @@
                 <span class="sub">29. Dez. 2022 – 5. Jan. 2023</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="mortal shell"><a class="row" href="/game/mortal-shell">
+            <li data-name="mortal shell"><a class="row" href="/de/game/mortal-shell">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1110910/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Mortal Shell</span>
                 <span class="sub">28.–29. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="severed steel"><a class="row" href="/game/severed-steel">
+            <li data-name="severed steel"><a class="row" href="/de/game/severed-steel">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1227690/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Severed Steel</span>
                 <span class="sub">27.–28. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/game/fist-forged-in-s-torch">
+            <li data-name="f.i.s.t.: forged in s. torch"><a class="row" href="/de/game/fist-forged-in-s-torch">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">F.I.S.T.: Forged In S. Torch</span>
                 <span class="sub">26.–27. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="death stranding"><a class="row" href="/game/death-stranding">
+            <li data-name="death stranding"><a class="row" href="/de/game/death-stranding">
               <span class="thumb" aria-hidden="true">D<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Death Stranding</span>
                 <span class="sub">25.–26. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="metro last light redux"><a class="row" href="/game/metro-last-light-redux">
+            <li data-name="metro last light redux"><a class="row" href="/de/game/metro-last-light-redux">
               <span class="thumb" aria-hidden="true">M<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287390/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Metro Last Light Redux</span>
@@ -275,7 +275,7 @@
                 <span class="sub">21.–22. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="wolfenstein the new order"><a class="row" href="/game/wolfenstein-the-new-order">
+            <li data-name="wolfenstein the new order"><a class="row" href="/de/game/wolfenstein-the-new-order">
               <span class="thumb" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201810/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Wolfenstein The New Order</span>
@@ -289,28 +289,28 @@
                 <span class="sub">19.–20. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="sable"><a class="row" href="/game/sable">
+            <li data-name="sable"><a class="row" href="/de/game/sable">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757310/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Sable</span>
                 <span class="sub">18.–19. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="costume quest 2"><a class="row" href="/game/costume-quest-2">
+            <li data-name="costume quest 2"><a class="row" href="/de/game/costume-quest-2">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275180/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Costume Quest 2</span>
                 <span class="sub">17.–18. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="horizon chase turbo"><a class="row" href="/game/horizon-chase-turbo">
+            <li data-name="horizon chase turbo"><a class="row" href="/de/game/horizon-chase-turbo">
               <span class="thumb" aria-hidden="true">H<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Horizon Chase Turbo</span>
                 <span class="sub">16.–17. Dez. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="bloons td 6"><a class="row" href="/game/bloons-td-6">
+            <li data-name="bloons td 6"><a class="row" href="/de/game/bloons-td-6">
               <span class="thumb" aria-hidden="true">B<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Bloons TD 6</span>
@@ -381,7 +381,7 @@
                 <span class="sub">10.–17. Nov. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="shadow tactics: blades of the shogun"><a class="row" href="/game/shadow-tactics-blades-of-the-shogun">
+            <li data-name="shadow tactics: blades of the shogun"><a class="row" href="/de/game/shadow-tactics-blades-of-the-shogun">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418240/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Shadow Tactics: Blades of the Shogun</span>
@@ -395,7 +395,7 @@
                 <span class="sub">3.–10. Nov. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="rising storm 2: vietnam"><a class="row" href="/game/rising-storm-2-vietnam">
+            <li data-name="rising storm 2: vietnam"><a class="row" href="/de/game/rising-storm-2-vietnam">
               <span class="thumb" aria-hidden="true">R<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418460/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Rising Storm 2: Vietnam</span>
@@ -431,7 +431,7 @@
                 <span class="sub">20.–27. Okt. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="fallout 3: game of the year edition"><a class="row" href="/game/fallout-3-game-of-the-year-edition">
+            <li data-name="fallout 3: game of the year edition"><a class="row" href="/de/game/fallout-3-game-of-the-year-edition">
               <span class="thumb" aria-hidden="true">F<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22370/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Fallout 3: Game of the Year Edition</span>
@@ -488,7 +488,7 @@
                 <span class="sub">29. Sept. – 6. Okt. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="ark: survival evolved"><a class="row" href="/game/ark-survival-evolved">
+            <li data-name="ark: survival evolved"><a class="row" href="/de/game/ark-survival-evolved">
               <span class="thumb" aria-hidden="true">A<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Ark: Survival Evolved</span>
@@ -537,7 +537,7 @@
                 <span class="sub">1.–8. Sept. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="shadow of the tomb raider: definitive edition"><a class="row" href="/game/shadow-of-the-tomb-raider-definitive-edition">
+            <li data-name="shadow of the tomb raider: definitive edition"><a class="row" href="/de/game/shadow-of-the-tomb-raider-definitive-edition">
               <span class="thumb" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/750920/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Shadow of the Tomb Raider: Definitive Edition</span>
@@ -650,7 +650,7 @@
                 <span class="sub">7.–14. Juli 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="killing floor 2"><a class="row" href="/game/killing-floor-2">
+            <li data-name="killing floor 2"><a class="row" href="/de/game/killing-floor-2">
               <span class="thumb" aria-hidden="true">K<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Killing Floor 2</span>
@@ -714,7 +714,7 @@
                 <span class="sub">9.–16. Juni 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="wolfenstein the new order"><a class="row" href="/game/wolfenstein-the-new-order">
+            <li data-name="wolfenstein the new order"><a class="row" href="/de/game/wolfenstein-the-new-order">
               <span class="thumb" aria-hidden="true">W<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201810/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Wolfenstein The New Order</span>
@@ -757,14 +757,14 @@
                 <span class="sub">19.–26. Mai 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="jotun: valhalla edition"><a class="row" href="/game/jotun-valhalla-edition">
+            <li data-name="jotun: valhalla edition"><a class="row" href="/de/game/jotun-valhalla-edition">
               <span class="thumb" aria-hidden="true">J<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323580/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Jotun: Valhalla Edition</span>
                 <span class="sub">12.–19. Mai 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="prey"><a class="row" href="/game/prey">
+            <li data-name="prey"><a class="row" href="/de/game/prey">
               <span class="thumb" aria-hidden="true">P<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/480490/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Prey</span>
@@ -842,7 +842,7 @@
                 <span class="sub">7.–14. Apr. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="the vanishing of ethan carter"><a class="row" href="/game/the-vanishing-of-ethan-carter">
+            <li data-name="the vanishing of ethan carter"><a class="row" href="/de/game/the-vanishing-of-ethan-carter">
               <span class="thumb" aria-hidden="true">T<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/258520/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">The Vanishing of Ethan Carter</span>
@@ -857,7 +857,7 @@
             <span class="count">8 Spiele</span>
           </summary>
           <ul>
-            <li data-name="city of brass"><a class="row" href="/game/city-of-brass">
+            <li data-name="city of brass"><a class="row" href="/de/game/city-of-brass">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/301840/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">City of Brass</span>
@@ -885,7 +885,7 @@
                 <span class="sub">17.–24. März 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="cities: skylines"><a class="row" href="/game/cities-skylines">
+            <li data-name="cities: skylines"><a class="row" href="/de/game/cities-skylines">
               <span class="thumb" aria-hidden="true">C<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Cities: Skylines</span>
@@ -942,7 +942,7 @@
                 <span class="sub">10.–17. Feb. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="yooka-laylee and the impossible lair"><a class="row" href="/game/yooka-laylee-and-the-impossible-lair">
+            <li data-name="yooka-laylee and the impossible lair"><a class="row" href="/de/game/yooka-laylee-and-the-impossible-lair">
               <span class="thumb" aria-hidden="true">Y<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846870/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Yooka-Laylee and the Impossible Lair</span>
@@ -971,7 +971,7 @@
                 <span class="sub">20.–27. Jan. 2022</span>
               </span>
               <span class="go" aria-hidden="true">&rarr;</span></a></li>
-            <li data-name="galactic civilizations iii"><a class="row" href="/game/galactic-civilizations-iii">
+            <li data-name="galactic civilizations iii"><a class="row" href="/de/game/galactic-civilizations-iii">
               <span class="thumb" aria-hidden="true">G<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/226860/header.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="info">
                 <span class="name">Galactic Civilizations III</span>
@@ -1004,7 +1004,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       var months = Array.prototype.slice.call(document.querySelectorAll("details.month"));
