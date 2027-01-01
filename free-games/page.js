@@ -4,8 +4,10 @@
 // Everything is in the HTML, so search engines see the whole list; the controls only hide parts.
 // The same code also writes one page per year (epic-free-games-2025.html and so on), for people
 // searching for a year's giveaways: that year's months only, all open, with no year picker.
+// Every page is also written in other languages (i18n.js), at /<prefix>/free-games and so on.
 const SITE = "https://epicfreegamesmail.com";
 const { gamePages, pageFor } = require("./data");
+const i18n = require("./i18n");
 
 const yearPath = (y) => `/epic-free-games-${y}`;
 
@@ -37,9 +39,9 @@ const money = (g) =>
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: g.currency || "USD" }).format(g.original_price)
     : "";
 
-function status(g, now) {
-  if (new Date(g.free_from) > now) return "Next week";
-  if (!g.free_until || new Date(g.free_until) > now) return "Free now";
+function status(g, now, t = i18n.LANGS.en) {
+  if (new Date(g.free_from) > now) return t.nextWeek;
+  if (!g.free_until || new Date(g.free_until) > now) return t.freeNow;
   return "";
 }
 
@@ -59,8 +61,11 @@ function group(games) {
 
 // A past giveaway of a game with its own page (see gamePages in data.js) links there; games
 // that are free now or next week link straight to Epic, so they can be claimed.
-function row(g, now, pages) {
-  const tag = status(g, now);
+function row(g, now, pages, lang = "en") {
+  const t = i18n.LANGS[lang];
+  const tag = status(g, now, t);
+  const when = lang === "en" ? dateRange(g) : i18n.dateRange(lang, g);
+  const price = lang === "en" ? money(g) : i18n.money(lang, g);
   const page = !tag && pageFor(pages, g);
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   // The letter sits behind the picture and shows if there's no picture or it fails to load.
@@ -69,8 +74,8 @@ function row(g, now, pages) {
   const inner = `
               <span class="thumb" aria-hidden="true">${letter}${img}</span>
               <span class="info">
-                <span class="name">${esc(g.title)}${tag ? ` <span class="pill">${tag}</span>` : ""}</span>
-                <span class="sub">${esc(dateRange(g))}${money(g) ? ` · normally ${esc(money(g))}` : ""}</span>
+                <span class="name">${t.dir === "rtl" ? `<bdi>${esc(g.title)}</bdi>` : esc(g.title)}${tag ? ` <span class="pill">${esc(tag)}</span>` : ""}</span>
+                <span class="sub">${esc(when)}${price ? ` · ${esc(t.normally(price))}` : ""}</span>
               </span>`;
   const search = esc(g.title.toLowerCase());
   if (page)
@@ -88,7 +93,8 @@ function row(g, now, pages) {
 // Structured data for the list page: a collection page within the site, and a breadcrumb trail
 // (Home > Free games) that Google can show in search results. "<" is escaped so a game name can't
 // close the script tag.
-function structuredData(url, name, description, year) {
+function structuredData(url, name, description, year, lang = "en") {
+  const t = i18n.LANGS[lang];
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -98,7 +104,7 @@ function structuredData(url, name, description, year) {
         url,
         name,
         description,
-        inLanguage: "en",
+        inLanguage: t.hreflang,
         isPartOf: { "@id": `${SITE}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
@@ -106,13 +112,13 @@ function structuredData(url, name, description, year) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 1, name: t.home, item: `${SITE}/` },
           ...(year
             ? [
-                { "@type": "ListItem", position: 2, name: "Free games", item: `${SITE}/free-games` },
+                { "@type": "ListItem", position: 2, name: t.freeGames, item: `${SITE}${t.prefix}/free-games` },
                 { "@type": "ListItem", position: 3, name: String(year), item: url },
               ]
-            : [{ "@type": "ListItem", position: 2, name: "Free games", item: url }]),
+            : [{ "@type": "ListItem", position: 2, name: t.freeGames, item: url }]),
         ],
       },
     ],
@@ -213,29 +219,59 @@ const STYLE = `<style>
       .signup strong { color: var(--ink); }
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
       a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      /* The same page in other languages. */
+      .langs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+      .langs a[aria-current] { color: var(--ink); text-decoration: none; }
+      /* Arabic is written right to left: mirror what points or sits on one side. */
+      [dir="rtl"] .go { transform: scaleX(-1); }
+      [dir="rtl"] .month a:hover .go { transform: scaleX(-1) translateX(3px); }
+      [dir="rtl"] .years > a:first-child { padding-left: 14px; padding-right: 2px; }
+      [dir="rtl"] .years details { margin-left: 0; margin-right: auto; }
+      [dir="rtl"] .years summary { padding-left: 4px; padding-right: 14px; }
+      [dir="rtl"] .years details > div { right: auto; left: 0; }
+      [dir="rtl"] .tools select { padding: 0 12px 0 36px; background-position: left 12px center; }
+      [dir="rtl"] .pill { margin-left: 0; margin-right: 4px; }
+      [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>`;
 
 // Links to every year's page: tabs for the newest years, a menu for the older ones. The one being shown is marked.
 const TAB_YEARS = 4;
-function yearLinks(allYears, current) {
-  const link = (href, label, isCurrent) => `<a href="${href}"${isCurrent ? ' aria-current="page"' : ""}>${label}</a>`;
+function yearLinks(allYears, current, lang = "en") {
+  const t = i18n.LANGS[lang];
+  const link = (href, label, isCurrent) => `<a href="${t.prefix}${href}"${isCurrent ? ' aria-current="page"' : ""}>${label}</a>`;
   const older = allYears.slice(TAB_YEARS);
   const inMenu = older.includes(current);
   return `
-      <nav class="years" aria-label="Free games by year">
-        ${link("/free-games", "All", !current)}${allYears.slice(0, TAB_YEARS).map((y) => `
+      <nav class="years" aria-label="${esc(t.byYear)}">
+        ${link("/free-games", esc(t.all), !current)}${allYears.slice(0, TAB_YEARS).map((y) => `
         ${link(yearPath(y), y, y === current)}`).join("")}${older.length ? `
-        <details><summary${inMenu ? ' class="current"' : ""}>${inMenu ? current : "Older"}</summary><div>${older.map((y) => link(yearPath(y), y, y === current)).join("")}</div></details>` : ""}
+        <details><summary${inMenu ? ' class="current"' : ""}>${inMenu ? current : esc(t.older)}</summary><div>${older.map((y) => link(yearPath(y), y, y === current)).join("")}</div></details>` : ""}
       </nav>
-      <p class="also">Looking for the December ones? <a href="/epic-mystery-games">See every holiday mystery game</a></p>`;
+      <p class="also">${t.mystery((text) => `<a href="/epic-mystery-games">${esc(text)}</a>`)}</p>`;
+}
+
+// The same page in every language: hreflang links for search engines, and links for people.
+function alternates(path) {
+  return [
+    ...i18n.CODES.map((code) => `<link rel="alternate" hreflang="${i18n.LANGS[code].hreflang}" href="${SITE}${i18n.LANGS[code].prefix}${path}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${path}" />`,
+  ].join("\n    ");
+}
+function languageLinks(path, lang) {
+  return `
+        <nav class="langs" aria-label="${esc(i18n.LANGS[lang].languages)}">${i18n.CODES.map((code) => {
+          const l = i18n.LANGS[code];
+          return `<a href="${l.prefix}${path}" hreflang="${l.hreflang}" lang="${l.hreflang}"${code === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`;
+        }).join("")}</nav>`;
 }
 
 // Years with a page of their own. A year with only a few games (2018 had two) would be a thin
 // page, so its games are only on the full list.
 const pageYears = (games) => [...group(games).entries()].filter(([, months]) => [...months.values()].flat().length >= 10).map(([y]) => y);
 
-// The full list (no year), or one year's page.
-function render(allGames, now, year) {
+// The full list (no year), or one year's page, in English or another language (i18n.js).
+function render(allGames, now, year, lang = "en") {
+  const t = i18n.LANGS[lang];
   const allYears = [...group(allGames).keys()];
   const pages = gamePages(allGames);
   const linkYears = pageYears(allGames);
@@ -244,10 +280,10 @@ function render(allGames, now, year) {
   const yearList = [...years.keys()];
   const newest = allYears[0];
   const first = allYears[allYears.length - 1];
-  const updated = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const updated = i18n.longDate(lang, now);
 
   const options = [
-    `<option value="all" selected>All years</option>`,
+    `<option value="all" selected>${esc(t.allYears)}</option>`,
     ...yearList.map((y) => `<option value="${y}">${y}</option>`),
   ].join("");
 
@@ -257,38 +293,35 @@ function render(allGames, now, year) {
         ([m, list], mi) => `
         <details class="month" data-year="${y}" id="${MONTHS[m].toLowerCase()}-${y}"${year || (yi === 0 && mi < 2) ? " open" : ""}>
           <summary>
-            <span>${MONTHS[m]} ${y}</span>
-            <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
+            <span>${lang === "en" ? `${MONTHS[m]} ${y}` : esc(i18n.monthName(lang, y, m))}</span>
+            <span class="count">${esc(t.games(list.length))}</span>
           </summary>
-          <ul>${list.map((g) => row(g, now, pages)).join("")}
+          <ul>${list.map((g) => row(g, now, pages, lang)).join("")}
           </ul>
         </details>`,
       ),
     )
     .join("");
 
-  const soFar = year === newest ? " so far" : "";
-  const title = year
-    ? `Epic Free Games ${year}: All ${games.length} Free Games${soFar ? " So Far" : ""} on the Epic Games Store`
-    : `Epic Free Games List & History ${first}–${newest}: Every Free Game on the Epic Games Store`;
-  const description = year
-    ? `Every game the Epic Games Store gave away for free in ${year}${soFar}: ${games.length} giveaways, month by month, with the dates each one was free.`
-    : `The full history of every game the Epic Games Store has given away for free since December ${first}: ${games.length} giveaways, with the dates each one was free.`;
-  const url = year ? `${SITE}${yearPath(year)}` : `${SITE}/free-games`;
-  const h1 = year ? `Epic free games ${year}` : "Epic free games list and history";
-  const lead = year
-    ? `All ${games.length} games the Epic Games Store gave away in ${year}${soFar}, month by month, and when each one was free.`
-    : `All ${games.length} games Epic has given away since December ${first}, and when each one was free.`;
+  const soFar = year === newest;
+  const n = games.length;
+  const title = year ? t.titleYear(year, n, soFar) : t.titleAll(first, newest);
+  const description = year ? t.descYear(year, n, soFar) : t.descAll(first, n);
+  const path = year ? yearPath(year) : "/free-games";
+  const url = `${SITE}${t.prefix}${path}`;
+  const h1 = year ? t.h1Year(year) : t.h1All;
+  const lead = year ? t.leadYear(year, n, soFar) : t.leadAll(first, n);
   const tools = year
     ? `
-        <input type="search" id="q" placeholder="Search ${games.length} games from ${year}" aria-label="Search games" />`
+        <input type="search" id="q" placeholder="${esc(t.searchYear(n, year))}" aria-label="${esc(t.searchLabel)}" />`
     : `
-        <input type="search" id="q" placeholder="Search ${games.length} games" aria-label="Search games" />
-        <select id="year" aria-label="Year">${options}</select>`;
+        <input type="search" id="q" placeholder="${esc(t.searchAll(n))}" aria-label="${esc(t.searchLabel)}" />
+        <select id="year" aria-label="${esc(t.yearLabel)}">${options}</select>`;
+  const arrow = t.dir === "rtl" ? "&larr;" : "&rarr;";
 
   return `<!DOCTYPE html>
 <!-- Generated by free-games/build.js and free-games/page.js. Edit those, not this file. -->
-<html lang="en">
+<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,7 +333,9 @@ function render(allGames, now, year) {
     <meta property="og:url" content="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Epic Free Games Mail" />
+    <meta property="og:locale" content="${t.og}" />
     <link rel="canonical" href="${url}" />
+    ${alternates(path)}
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -310,40 +345,40 @@ function render(allGames, now, year) {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
-    <link href="./styles/nav.css" rel="stylesheet" />
+    <link href="/styles/nav.css" rel="stylesheet" />
     ${STYLE}
-    ${structuredData(url, title, description, year)}
+    ${structuredData(url, title, description, year, lang)}
   </head>
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
         <a class="site-nav-brand" href="/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
-          <a href="/free-games" aria-current="page">All free games</a>
-          <a href="/advertise">Advertise</a>
-          <a class="site-nav-cta" href="/#subscribe">Subscribe</a>
+          <a href="${t.prefix}/free-games" aria-current="page">${esc(t.navAll)}</a>
+          <a href="/advertise">${esc(t.navAdvertise)}</a>
+          <a class="site-nav-cta" href="/#subscribe">${esc(t.navSubscribe)}</a>
         </div>
       </div>
     </nav>
     <main>
       <h1>${esc(h1)}</h1>
       <p class="lead">${esc(lead)}</p>
-      <p class="updated">Updated ${updated}</p>${yearLinks(linkYears, year)}
+      <p class="updated">${esc(t.updated(updated))}</p>${yearLinks(linkYears, year, lang)}
 
       <div class="tools">${tools}
       </div>
-      <p class="empty" id="empty" hidden>No games match that search.</p>
+      <p class="empty" id="empty" hidden>${esc(t.empty)}</p>
 ${sections}
 
       <div class="signup">
-        <p><strong>Want the next ones in your inbox?</strong></p>
-        <p>Epic Free Games Mail emails you the new free games every Thursday.</p>
-        <a href="/">Sign up for free &rarr;</a>
+        <p><strong>${esc(t.signupTitle)}</strong></p>
+        <p>${esc(t.signupText)}</p>
+        <a href="/">${esc(t.signupLink)} ${arrow}</a>
       </div>
       <footer>
-        Free games on Epic, Steam and GOG in one list: <a href="https://freegamesmail.com/free-games">Free PC games right now</a>.
-        Images from Steam and the Epic Games Store. Not affiliated with Epic Games or Valve.
-        <a href="/privacy-policy">Privacy Policy</a>
+        ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.
+        ${esc(t.credits)}
+        <a href="/privacy-policy">${esc(t.privacy)}</a>${languageLinks(path, lang)}
       </footer>
     </main>
     <script>

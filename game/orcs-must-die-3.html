@@ -115,6 +115,19 @@
       .signup strong { color: var(--ink); }
       footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
       a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+      /* The same page in other languages. */
+      .langs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+      .langs a[aria-current] { color: var(--ink); text-decoration: none; }
+      /* Arabic is written right to left: mirror what points or sits on one side. */
+      [dir="rtl"] .go { transform: scaleX(-1); }
+      [dir="rtl"] .month a:hover .go { transform: scaleX(-1) translateX(3px); }
+      [dir="rtl"] .years > a:first-child { padding-left: 14px; padding-right: 2px; }
+      [dir="rtl"] .years details { margin-left: 0; margin-right: auto; }
+      [dir="rtl"] .years summary { padding-left: 4px; padding-right: 14px; }
+      [dir="rtl"] .years details > div { right: auto; left: 0; }
+      [dir="rtl"] .tools select { padding: 0 12px 0 36px; background-position: left 12px center; }
+      [dir="rtl"] .pill { margin-left: 0; margin-right: 4px; }
+      [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }

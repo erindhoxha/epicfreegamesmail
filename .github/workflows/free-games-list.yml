@@ -63,6 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add free-games/data.json free-games/extras.json free-games/game-info.json free-games.html epic-free-games-*.html epic-mystery-games.html \
             game/*.html index.html welcome.html welcome-email.json sitemap.xml \
+            es pt-br de tr pl ru ar hi zh ja \
             img/email.webp example-email.html example-email-sponsored.html
           if git diff --cached --quiet; then
             echo "Nothing changed"

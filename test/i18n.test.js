@@ -1,0 +1,49 @@
+// Run with: npm test. Checks the free games list and year pages in other languages
+// (free-games/i18n.js and page.js). No network is used.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { LANGS, CODES, dateRange } = require("../free-games/i18n");
+const { render } = require("../free-games/page");
+
+const NOW = new Date("2027-01-01T12:00:00Z");
+const giveaway = (title, from, until, more = {}) => ({
+  title, url: "https://store.epicgames.com/en-US/p/x", image: "", original_price: 29.99, currency: "USD",
+  free_from: `${from}T16:00:00.000Z`, free_until: `${until}T16:00:00.000Z`, source: "epic", ...more,
+});
+const GAMES = Array.from({ length: 12 }, (_, i) => giveaway(`Game ${i + 1}`, `2026-0${(i % 9) + 1}-05`, `2026-0${(i % 9) + 1}-12`));
+GAMES.push(giveaway("PlateUp!", "2026-12-30", "2027-01-07"));
+
+test("every language has every string English has", () => {
+  for (const code of CODES) assert.deepEqual(Object.keys(LANGS[code]).sort(), Object.keys(LANGS.en).sort(), code);
+});
+
+test("plurals follow each language's rules", () => {
+  assert.equal(LANGS.pl.games(1), "1 gra");
+  assert.equal(LANGS.pl.games(3), "3 gry");
+  assert.equal(LANGS.pl.games(17), "17 gier");
+  assert.equal(LANGS.ru.games(101), "101 игра");
+  assert.equal(LANGS.ru.games(17), "17 игр");
+  assert.equal(LANGS.ar.games(2), "لعبتان");
+});
+
+test("Chinese and Japanese dates are written out", () => {
+  const g = giveaway("X", "2026-11-19", "2026-11-26");
+  assert.equal(dateRange("zh", g), "2026年11月19日 – 11月26日");
+  assert.equal(dateRange("ja", g), "2026年11月19日～11月26日");
+});
+
+test("each language's page links to every other and is marked as that language", () => {
+  const html = render(GAMES, NOW, 2026, "de");
+  assert.match(html, /<html lang="de">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/epicfreegamesmail.com\/de\/epic-free-games-2026" \/>/);
+  assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, CODES.length + 1);
+  assert.match(html, /hreflang="x-default" href="https:\/\/epicfreegamesmail.com\/epic-free-games-2026"/);
+  assert.match(html, /<a href="\/de\/free-games"/);
+  assert.match(html, /\(die E-Mail ist auf Englisch\)/);
+});
+
+test("Arabic runs right to left and keeps game names in order", () => {
+  const html = render(GAMES, NOW, 2026, "ar");
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<bdi>PlateUp!<\/bdi>/);
+});

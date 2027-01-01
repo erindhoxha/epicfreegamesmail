@@ -78,6 +78,7 @@ async function fetchFromEpic() {
 }
 
 const { render, yearPath, years } = require("./page");
+const i18n = require("./i18n");
 const mystery = require("./mystery");
 const game = require("./game");
 const gameInfo = require("./game-info");
@@ -118,8 +119,10 @@ const SITEMAP = path.join(ROOT, "sitemap.xml");
 function updateSitemap(now, newestYear, allYears) {
   const day = now.toISOString().slice(0, 10);
   let xml = fs.readFileSync(SITEMAP, "utf8");
-  const changing = ["/", "/free-games", yearPath(newestYear), "/epic-mystery-games"];
-  const listed = [...changing, ...allYears.map(yearPath)];
+  // The list and year pages in other languages too (i18n.js), under their prefix.
+  const inEvery = (pages) => i18n.CODES.flatMap((code) => pages.map((p) => `${i18n.LANGS[code].prefix}${p}`));
+  const changing = ["/", ...inEvery(["/free-games", yearPath(newestYear)]), "/epic-mystery-games"];
+  const listed = [...changing, ...inEvery(allYears.map(yearPath))];
   for (const page of new Set(listed)) {
     const loc = `${SITE}${page}`;
     const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
@@ -181,6 +184,13 @@ function writeGamePages(games, now, allYears, info) {
   fs.writeFileSync(OUT, render(games, now));
   const allYears = years(games);
   for (const y of allYears) fs.writeFileSync(path.join(ROOT, `${yearPath(y).slice(1)}.html`), render(games, now, y));
+  // The same pages in other languages, in a folder each (es/free-games.html and so on).
+  for (const code of i18n.CODES.filter((c) => c !== "en")) {
+    const dir = path.join(ROOT, i18n.LANGS[code].prefix.slice(1));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "free-games.html"), render(games, now, undefined, code));
+    for (const y of allYears) fs.writeFileSync(path.join(dir, `${yearPath(y).slice(1)}.html`), render(games, now, y, code));
+  }
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
   updateHome(games, now, upcoming, extras, allYears);
   updateSitemap(now, allYears[0], allYears);
