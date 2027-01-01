@@ -87,24 +87,29 @@ const { renderHome, homeHead } = require("./home");
 const { H, phrase, missingPhrases } = require("./home-i18n");
 const pageI18n = require("./page-i18n");
 
-// The other pages the nav and footers link to, hand-written in English (advertise.html...) and
-// translated with pages-i18n.json into <prefix>/advertise.html and so on (page-i18n.js). The
-// example emails, confirm and welcome pages stay in English, like the emails themselves.
-const OTHER_PAGES = [{ path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true }];
+// The other pages, hand-written in English (advertise.html...) and translated with
+// pages-i18n.json into <prefix>/advertise.html and so on (page-i18n.js). The example emails stay
+// in English, like the emails themselves. /confirm and /welcome are opened after signing up on a
+// page in that language (signup.js), so they aren't in the sitemap; the welcome page's free games
+// section is the language's own.
+const OTHER_PAGES = [
+  { path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true },
+  { path: "/confirm", hidden: true, menu: false }, { path: "/welcome", hidden: true },
+];
 const PAGE_NAMES = [["Epic Free Games Mail", "{site}"], ["EpicFreeGamesMail", "{siteId}"], ["epicfreegamesmail.com", "{domain}"]];
-const inEnglishOnly = (p) => /^\/(example-email|confirm|welcome|admin)/.test(p) || /\.\w+$/.test(p);
-function writeOtherPages() {
+const inEnglishOnly = (p) => /^\/(example-email|admin)/.test(p) || /\.\w+$/.test(p);
+function writeOtherPages(live) {
   const opts = {
     SITE, LANGS: i18n.LANGS, CODES: i18n.CODES, switcher: i18n.switcher, names: PAGE_NAMES,
     dict: pageI18n.readDict(path.join(__dirname, "pages-i18n.json")), missing: new Set(),
     translated: (p) => !inEnglishOnly(p), navEnd: /<\/div>(?=\s*<\/div>\s*<\/nav>)/, legalClass: "mt-2 text-sm text-muted",
   };
-  for (const { path: p, legal } of OTHER_PAGES) {
+  for (const { path: p, legal, menu } of OTHER_PAGES) {
     const file = path.join(ROOT, `${p.slice(1)}.html`);
-    const english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", opts);
+    const english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", { ...opts, menu });
     fs.writeFileSync(file, english);
     for (const code of i18n.CODES.filter((c) => c !== "en")) {
-      fs.writeFileSync(path.join(ROOT, i18n.LANGS[code].prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal }));
+      fs.writeFileSync(path.join(ROOT, i18n.LANGS[code].prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal, menu, live }));
     }
   }
   return opts.missing;
@@ -195,7 +200,7 @@ function updateSitemap(now, newestYear, allYears) {
   // The list and year pages in other languages too (i18n.js), under their prefix.
   const inEvery = (pages) => i18n.CODES.flatMap((code) => pages.map((p) => `${i18n.LANGS[code].prefix}${p}`));
   const changing = inEvery(["/", "/free-games", yearPath(newestYear), "/epic-mystery-games"]);
-  const listed = [...changing, ...inEvery(allYears.map(yearPath)), ...inEvery(OTHER_PAGES.map((p) => p.path))];
+  const listed = [...changing, ...inEvery(allYears.map(yearPath)), ...inEvery(OTHER_PAGES.filter((p) => !p.hidden).map((p) => p.path))];
   for (const page of new Set(listed)) {
     const loc = `${SITE}${page}`;
     const entry = new RegExp(`(<loc>${loc.replace(/[.]/g, "\\.")}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`);
@@ -272,7 +277,7 @@ function writeGamePages(games, now, allYears, info) {
   }
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));
   updateHome(games, now, upcoming, extras, allYears);
-  const untranslated = writeOtherPages();
+  const untranslated = writeOtherPages((lang) => renderHome(games, now, upcoming, extras, [], lang));
   if (untranslated.size) console.warn(`::warning::translate in free-games/pages-i18n.json: ${[...untranslated].join(" | ")}`);
   updateSitemap(now, allYears[0], allYears);
   const missing = missingPhrases(fs.readFileSync(INDEX, "utf8"));
