@@ -121,7 +121,7 @@ function updateSitemap(now, newestYear, allYears) {
   let xml = fs.readFileSync(SITEMAP, "utf8");
   // The list and year pages in other languages too (i18n.js), under their prefix.
   const inEvery = (pages) => i18n.CODES.flatMap((code) => pages.map((p) => `${i18n.LANGS[code].prefix}${p}`));
-  const changing = ["/", ...inEvery(["/free-games", yearPath(newestYear)]), "/epic-mystery-games"];
+  const changing = ["/", ...inEvery(["/free-games", yearPath(newestYear), "/epic-mystery-games"])];
   const listed = [...changing, ...inEvery(allYears.map(yearPath))];
   for (const page of new Set(listed)) {
     const loc = `${SITE}${page}`;
@@ -189,6 +189,7 @@ function writeGamePages(games, now, allYears, info) {
     const dir = path.join(ROOT, i18n.LANGS[code].prefix.slice(1));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "free-games.html"), render(games, now, undefined, code));
+    fs.writeFileSync(path.join(dir, "epic-mystery-games.html"), mystery.render(games, now, code));
     for (const y of allYears) fs.writeFileSync(path.join(dir, `${yearPath(y).slice(1)}.html`), render(games, now, y, code));
   }
   fs.writeFileSync(path.join(ROOT, "epic-mystery-games.html"), mystery.render(games, now));

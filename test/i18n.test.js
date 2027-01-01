@@ -47,3 +47,14 @@ test("Arabic runs right to left and keeps game names in order", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<bdi>PlateUp!<\/bdi>/);
 });
+
+test("the mystery games page in another language", () => {
+  const mystery = require("../free-games/mystery");
+  const { M } = require("../free-games/mystery-i18n");
+  for (const code of CODES) assert.deepEqual(Object.keys(M[code]).sort(), Object.keys(M.en).sort(), code);
+  const days = [1, 2, 3].map((d) => giveaway(`Day ${d}`, `2025-12-${18 + d}`, `2025-12-${19 + d}`));
+  const html = mystery.render([...GAMES, ...days], NOW, "ru");
+  assert.match(html, /<link rel="canonical" href="https:\/\/epicfreegamesmail.com\/ru\/epic-mystery-games" \/>/);
+  assert.match(html, /3 дня · 3 игры/);
+  assert.match(html, /День 1 · /);
+});

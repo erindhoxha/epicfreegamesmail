@@ -367,4 +367,4 @@ const longDate = (lang, date) =>
 const money = (lang, g) =>
   g.original_price ? new Intl.NumberFormat(LANGS[lang].locale, { style: "currency", currency: g.currency || "USD" }).format(g.original_price) : "";
 
-module.exports = { LANGS, CODES, dateRange, monthName, longDate, money };
+module.exports = { LANGS, CODES, plural, dateRange, monthName, longDate, money };

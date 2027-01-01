@@ -247,7 +247,7 @@ function yearLinks(allYears, current, lang = "en") {
         ${link(yearPath(y), y, y === current)}`).join("")}${older.length ? `
         <details><summary${inMenu ? ' class="current"' : ""}>${inMenu ? current : esc(t.older)}</summary><div>${older.map((y) => link(yearPath(y), y, y === current)).join("")}</div></details>` : ""}
       </nav>
-      <p class="also">${t.mystery((text) => `<a href="/epic-mystery-games">${esc(text)}</a>`)}</p>`;
+      <p class="also">${t.mystery((text) => `<a href="${t.prefix}/epic-mystery-games">${esc(text)}</a>`)}</p>`;
 }
 
 // The same page in every language: hreflang links for search engines, and links for people.
@@ -431,4 +431,4 @@ ${sections}
 const resized = (url, width) =>
   /^https:\/\/cdn1\.epicgames\.com\/[^?]+$/.test(url) ? `${url}?h=${Math.round((width * 215) / 460)}&w=${width}&resize=1` : url;
 
-module.exports = { render, yearPath, row, esc, dateRange, money, structuredData, resized, STYLE, SITE, years: pageYears };
+module.exports = { render, yearPath, row, esc, dateRange, money, structuredData, resized, alternates, languageLinks, STYLE, SITE, years: pageYears };
