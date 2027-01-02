@@ -61,6 +61,7 @@ jobs:
           node email-v2/examples.js || echo "::warning::Couldn't rebuild the example emails"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BEFORE=$(git rev-parse HEAD) # for IndexNow: the pages this run changes
           git add free-games/data.json free-games/extras.json free-games/game-info.json free-games.html epic-free-games-*.html epic-mystery-games.html \
             game/*.html index.html welcome.html welcome-email.json sitemap.xml \
             es pt-br de tr pl ru ar hi zh ja \
@@ -72,3 +73,4 @@ jobs:
           git commit -m "Add this week's free games to the list"
           git pull --rebase --autostash
           git push
+          node indexnow.js "$BEFORE" || true # tell Bing and co. which pages changed

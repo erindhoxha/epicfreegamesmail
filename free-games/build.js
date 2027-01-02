@@ -185,6 +185,7 @@ function translatedHome(english, games, now, upcoming, extras, allYears, lang) {
     .replace(/(property="twitter:url" content=")[^"]*"/, `$1${url}"`)
     .replace(/href="\/(free-games|epic-mystery-games|advertise|privacy-policy|terms-and-conditions)"/g, `href="${t.prefix}/$1"`)
     .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
+    .replace(/(<a href="https:\/\/(?:(?:epic|steam|gog)free|free)gamesmail\.com)\/(?=["?])/g, `$1${t.prefix}/`) // the other sites, in this language
     .replace('class="site-nav-brand" href="/"', `class="site-nav-brand" href="${t.prefix}/"`)
     .replace('"@id": "https://epicfreegamesmail.com/#faq",\n            "url": "https://epicfreegamesmail.com/"', `"@id": "${url}#faq",\n            "url": "${url}",\n            "inLanguage": "${t.hreflang}"`);
   return localHome(html, games, now, upcoming, extras, allYears, lang);

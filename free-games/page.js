@@ -377,9 +377,10 @@ ${sections}
         <a href="${t.prefix}/#subscribe">${esc(t.signupLink)} ${arrow}</a>
       </div>
       <footer>
-        ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.
+        ${esc(t.footerLead)} <a href="https://freegamesmail.com${t.prefix}/free-games">${esc(t.footerLink)}</a>.
         ${esc(t.credits)}
         <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>${languageLinks(path, lang)}
+        <p class="sites" style="margin-top: 8px">${i18n.otherSites("https://epicfreegamesmail.com", lang)}</p>
       </footer>
     </main>
     <script>

@@ -200,9 +200,10 @@ ${past.map((y, i) => seasonSection(y, seasons.get(y), now, i === 0, pages, lang)
       </div>
       <footer>
         <a href="${t.prefix}/free-games">${esc(m.footerAll)}</a> ·
-        ${esc(t.footerLead)} <a href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.
+        ${esc(t.footerLead)} <a href="https://freegamesmail.com${t.prefix}/free-games">${esc(t.footerLink)}</a>.
         ${esc(t.credits)}
         <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>${languageLinks(PATH, lang)}
+        <p class="sites" style="margin-top: 8px">${i18n.otherSites("https://epicfreegamesmail.com", lang)}</p>
       </footer>
     </main>
   </body>

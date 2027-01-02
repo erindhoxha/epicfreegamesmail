@@ -392,4 +392,18 @@ const longDate = (lang, date) =>
 const money = (lang, g) =>
   g.original_price ? new Intl.NumberFormat(LANGS[lang].locale, { style: "currency", currency: g.currency || "USD" }).format(g.original_price) : "";
 
-module.exports = { LANGS, CODES, plural, switcher, dateRange, monthName, longDate, money };
+
+// The other three sites, linked in the reader's language (/es/ and so on): plain links between
+// the four sites, for readers and for search engines. self: this site, left out.
+const SITES = [
+  ["https://freegamesmail.com", "Free Games Mail"],
+  ["https://epicfreegamesmail.com", "Epic Free Games Mail"],
+  ["https://steamfreegamesmail.com", "Steam Free Games Mail"],
+  ["https://gogfreegamesmail.com", "GOG Free Games Mail"],
+];
+function otherSites(self, lang, attrs = "") {
+  const { prefix } = LANGS[lang];
+  return SITES.filter(([url]) => url !== self).map(([url, name]) => `<a href="${url}${prefix}/"${attrs}>${name}</a>`).join(" · ");
+}
+
+module.exports = { LANGS, CODES, plural, switcher, dateRange, monthName, longDate, money, otherSites };

@@ -254,6 +254,7 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
       <footer>
         ${esc(w.footer)}
         <a href="${t.prefix}/privacy-policy">${esc(t.privacy)}</a>
+        <p class="sites" style="margin-top: 8px">${i18n.otherSites("https://epicfreegamesmail.com", lang)}</p>
       </footer>
     </main>
     <script>
