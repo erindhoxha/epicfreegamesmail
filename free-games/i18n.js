@@ -15,8 +15,8 @@ const LANGS = {
   en: {
     locale: "en-US", hreflang: "en", prefix: "", name: "English", og: "en_US", dir: "ltr",
     games: plural("en-US", { one: "# game", other: "# games" }),
-    titleAll: (first, newest) => `Epic Free Games List & History ${first}–${newest}: Every Free Game on the Epic Games Store`,
-    titleYear: (year, n, soFar) => `Epic Free Games ${year}: All ${n} Free Games${soFar ? " So Far" : ""} on the Epic Games Store`,
+    titleAll: (first) => `Epic Free Games List & History: Every Free Game Since ${first}`, // under 70 characters
+    titleYear: (year, n) => `Epic Free Games ${year}: All ${n} Free Games on the Epic Games Store`,
     descAll: (first, n) => `The full history of every game the Epic Games Store has given away for free since December ${first}: ${n} giveaways, with the dates each one was free.`,
     descYear: (year, n, soFar) => `Every game the Epic Games Store gave away for free in ${year}${soFar ? " so far" : ""}: ${n} giveaways, month by month, with the dates each one was free.`,
     h1All: "Epic free games list and history",

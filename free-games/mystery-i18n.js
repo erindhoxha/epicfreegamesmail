@@ -6,7 +6,7 @@ const { plural } = require("./i18n");
 
 const M = {
   en: {
-    title: (s) => `Epic Mystery Games ${s}: Today's Free Game and Every Past Holiday Giveaway`,
+    title: (s) => `Epic Mystery Games ${s}: Today's Free Game and Past Giveaways`,
     description: (total, a, b) => `Epic's holiday mystery games: a new free game every day for about two weeks in December. Today's game, and all ${total} from ${a}–${b}, day by day.`,
     h1: "Epic mystery games",
     lead: "Every December the Epic Games Store gives away a new free game each day for about two weeks, kept secret until it unlocks at 11 AM Eastern (4 PM UK, 5 PM CET). Each one is free for 24 hours.",
