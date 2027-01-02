@@ -171,7 +171,7 @@ function render(games, now, lang = "en") {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true" focusable="false"><rect width="512" height="512" fill="#0E1424"/><path fill="#F1F4F8" d="M146 112h224v64H230v48h120v64H230v48h140v64H146z"/></svg><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games">${esc(t.navAll)}</a>
           <a class="site-nav-advertise" href="${t.prefix}/advertise">${esc(t.navAdvertise)}</a>

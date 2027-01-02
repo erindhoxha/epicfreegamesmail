@@ -191,6 +191,21 @@ function translatedHome(english, games, now, upcoming, extras, allYears, lang) {
   return localHome(html, games, now, upcoming, extras, allYears, lang);
 }
 
+// Shortens the titles that are too long for search results (page-i18n.js fitTitle), on every
+// page the site serves: the pages in the root and game/, in English and in each language.
+function fitTitles() {
+  const dirs = i18n.CODES.flatMap((c) => [i18n.LANGS[c].prefix.slice(1), path.join(i18n.LANGS[c].prefix.slice(1), "game")]);
+  for (const dir of dirs) {
+    const full = path.join(ROOT, dir);
+    if (!fs.existsSync(full)) continue;
+    for (const file of fs.readdirSync(full).filter((f) => f.endsWith(".html"))) {
+      const html = fs.readFileSync(path.join(full, file), "utf8");
+      const fitted = pageI18n.fitTitle(html);
+      if (fitted !== html) fs.writeFileSync(path.join(full, file), fitted);
+    }
+  }
+}
+
 // Tells search engines when the pages that change were last updated, and adds pages that
 // aren't listed yet (a new year's page). Past years' pages keep the date they were added.
 const SITE = "https://epicfreegamesmail.com";
@@ -284,6 +299,7 @@ function writeGamePages(games, now, allYears, info) {
   const missing = missingPhrases(fs.readFileSync(INDEX, "utf8"));
   if (missing.length) console.warn(`::warning::index.html changed: translate ${missing.join(", ")} in free-games/home-i18n.js`);
   const gameCount = writeGamePages(games, now, allYears, info);
+  fitTitles();
   console.log(`${games.length} games -> free-games.html, ${allYears.length} year pages, epic-mystery-games.html, ${gameCount} game pages`);
 })().catch((err) => {
   console.error(err.message);

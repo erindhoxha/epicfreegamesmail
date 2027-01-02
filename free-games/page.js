@@ -70,7 +70,7 @@ function row(g, now, pages, lang = "en") {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
   // The letter sits behind the picture and shows if there's no picture or it fails to load.
   // Pictures load lazily, so closed months don't download theirs.
-  const img = g.image ? `<img src="${esc(resized(g.image, 240))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  const img = g.image ? `<img src="${esc(resized(g.image, 240))}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">` : "";
   const inner = `
               <span class="thumb" aria-hidden="true">${letter}${img}</span>
               <span class="info">
@@ -352,7 +352,7 @@ function render(allGames, now, year, lang = "en") {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav-inner">
-        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><img src="/favicon.svg" alt="" /><span>Epic Free Games Mail</span></a>
+        <a class="site-nav-brand" href="${t.prefix}/" aria-label="Epic Free Games Mail home"><svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true" focusable="false"><rect width="512" height="512" fill="#0E1424"/><path fill="#F1F4F8" d="M146 112h224v64H230v48h120v64H230v48h140v64H146z"/></svg><span>Epic Free Games Mail</span></a>
         <div class="site-nav-links">
           <a href="${t.prefix}/free-games" aria-current="page">${esc(t.navAll)}</a>
           <a class="site-nav-advertise" href="${t.prefix}/advertise">${esc(t.navAdvertise)}</a>
