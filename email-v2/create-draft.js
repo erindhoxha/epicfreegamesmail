@@ -1,6 +1,6 @@
-// Creates this week's Mailjet campaign draft with the V2 email, sends a test copy, schedules the
-// draft to go out 30 minutes later (auto-send.js), and emails a reminder saying when. The repo
-// variable AUTO_SEND=off leaves it as a draft for you to send.
+// Creates this week's Mailjet campaign draft with the V2 email, sends a test copy, then sends the
+// campaign to the list right away (auto-send.js) and emails a note saying so. The repo variable
+// AUTO_SEND=off leaves it as a draft for you to send.
 // Runs every day, but makes a draft only on Thursdays (Epic's weekly switch-over) or during
 // the holiday event, when Epic gives away a new game each day: then there's a draft a day,
 // named in the subject. Other days it stops without doing anything.
@@ -12,7 +12,7 @@ const { fetchItems, isHoliday } = require("./items");
 const { fetchExtras } = require("../free-games/extras");
 const { buildHtml, buildText } = require("./template");
 const { sponsorFor } = require("./sponsor");
-const { autoSend, scheduleSend, timeLabel, SEND_DELAY_MINUTES } = require("./auto-send");
+const { autoSend, sendNow, timeLabel } = require("./auto-send");
 
 const CONTACT_LIST_ID = 10422731; // EpicFreeGamesMail list
 const SENDER_EMAIL = "hello@epicfreegamesmail.com";
@@ -100,14 +100,14 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday, at =
       {
         From: { Email: SENDER_EMAIL, Name: "EFGM bot" },
         To: [{ Email: REVIEWER }],
-        Subject: at ? `Scheduled: Epic email goes out at ${timeLabel(at)} (${new Date().toDateString()})` : `Review needed: Epic draft ready (${new Date().toDateString()})`,
+        Subject: at ? `Sent: Epic email went out at ${timeLabel(at)} (${new Date().toDateString()})` : `Review needed: Epic draft ready (${new Date().toDateString()})`,
         TextPart: at ? [
-          `${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail email goes out to subscribers at ${timeLabel(at)}, ${SEND_DELAY_MINUTES} minutes after the test copy.`,
+          `${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail email went out to subscribers at ${timeLabel(at)}, right after the test copy.`,
           "",
           `Draft #${id}: "${subject}"`,
           ...lines,
           "",
-          `Check the test copy in your inbox. To stop it, open Mailjet > Campaigns before then and cancel the scheduled campaign: ${MAILJET_CAMPAIGNS_URL}`,
+          `It's in Mailjet > Campaigns: ${MAILJET_CAMPAIGNS_URL}`,
         ].join("\n") : [
           `${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.`,
           "",
@@ -118,10 +118,10 @@ async function sendReminder(mailjet, { id, subject, items, extras, holiday, at =
           `2. Open Mailjet > Campaigns > Drafts: ${MAILJET_CAMPAIGNS_URL}`,
           "3. Click Send (or schedule it).",
         ].join("\n"),
-        HTMLPart: at ? `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail email goes out to subscribers at <b>${timeLabel(at)}</b>, ${SEND_DELAY_MINUTES} minutes after the test copy.</p>
+        HTMLPart: at ? `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail email went out to subscribers at <b>${timeLabel(at)}</b>, right after the test copy.</p>
 <p><b>Draft #${id}:</b> ${esc(subject)}</p>
 <ul>${listed.map((i) => `<li><b>${esc(i.title)}</b>: ${esc(i.status)}</li>`).join("")}</ul>
-<p>Check the test copy in your inbox. To stop it, open <a href="${MAILJET_CAMPAIGNS_URL}">Mailjet &rsaquo; Campaigns</a> before then and cancel the scheduled campaign.</p>` : `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
+<p>It's in <a href="${MAILJET_CAMPAIGNS_URL}">Mailjet &rsaquo; Campaigns</a>.</p>` : `<p>${holiday ? "Today's holiday" : "This week's"} Epic Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
 <p><b>Draft #${id}:</b> ${esc(subject)}</p>
 <ul>${listed.map((i) => `<li><b>${esc(i.title)}</b>: ${esc(i.status)}</li>`).join("")}</ul>
 <ol><li>Check the test copy in your inbox.</li><li>Open <a href="${MAILJET_CAMPAIGNS_URL}">Mailjet &rsaquo; Campaigns &rsaquo; Drafts</a>.</li><li>Click <b>Send</b> (or schedule it).</li></ol>`,
@@ -161,15 +161,15 @@ async function main() {
   const id = await createDraft(mailjet, { subject, title, html: buildHtml(items, sponsor, extras), text: buildText(items, sponsor, extras) });
   console.log(`created draft ${id} "${subject}" with ${items.length} games and ${extras.length} extras, test sent to ${REVIEWER}`);
 
-  // Scheduled to go out on its own (auto-send.js). If Mailjet refuses, it stays a draft and the
+  // Sent to the list right away (auto-send.js). If Mailjet refuses, it stays a draft and the
   // reminder asks you to send it.
   let at = null;
   if (autoSend()) {
     try {
-      at = await scheduleSend(mailjet, id);
-      console.log(`draft ${id} scheduled for ${at.toISOString()}`);
+      at = await sendNow(mailjet, id);
+      console.log(`draft ${id} sent to the list`);
     } catch (err) {
-      console.error(`scheduling draft ${id} failed: ${err.response?.data ? JSON.stringify(err.response.data) : err.message}`);
+      console.error(`sending draft ${id} failed: ${err.response?.data ? JSON.stringify(err.response.data) : err.message}`);
     }
   }
 
