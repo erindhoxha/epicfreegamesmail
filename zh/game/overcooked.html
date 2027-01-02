@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Overcooked 在 Epic 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>Epic 已免费赠送 Overcooked 2 次，最近一次是 2020年6月4日 – 6月11日。</p>
+      <div class="signup signup-top">
+        <p><strong>想知道它何时再次免费吗？</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 Epic Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/448510/header.jpg" alt="Overcooked" decoding="async" onerror="this.remove()">
       <p class="about">《Overcooked》是一款乱作一团的合作烹饪游戏，可供一到四人游玩。 你与其他大厨同伴必须在客人气走之前，携手合作备料、烹饪，然后呈上各式各样的美味佳肴。 磨利你的刀，洗净你的大厨战衣，在这疯狂的厨房里不会给你犯错的机会，惊险异常，不容有失！ 洋葱王国岌岌可危，只有最精湛的厨艺方能拯救它！ 在《Overcooked》里，玩家要在不同严酷又异常的厨房中冒险来蜕变为厨神，并消灭肆虐大地的上古邪恶。 可以单人游戏，也可以在经典又混乱的合作模式中，体验多达四人的互助但又充满竞争性的挑战模式。 你们将会烹煮各式风格迥异的美食，并且一同合作成为最有效率的终极团队！ 烹饪任务…</p>
       <p class="by">开发商：Ghost Town Games Ltd.，发行商：team17. 描述来自 Epic Games Store。</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

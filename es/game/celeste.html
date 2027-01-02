@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>¿Celeste es gratis en Epic Games?</h1>
       <p class="answer"><strong>Ahora mismo no.</strong> Epic ha regalado Celeste 2 veces, la última 24–25 dic 2019.</p>
+      <div class="signup signup-top">
+        <p><strong>¿Quieres saber cuándo vuelve a ser gratis?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Suscríbete a Epic Free Games Mail">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deja esto vacío</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Suscribirme</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Acepto recibir correos, sabiendo que puedo darme de baja fácilmente en cualquier momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  No ha funcionado. Puede que un bloqueador de anuncios lo impida: prueba a desactivarlo en esta web o
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">escríbeme</a>
+                  y te añado yo.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>¡Casi listo! Revisa tu correo.</strong></p>
+              <p>Hemos enviado un enlace de confirmación a <strong data-email></strong>. Haz clic en él para empezar a recibir juegos gratis.</p>
+              <p class="backup-small">¿No lo encuentras? Revisa la carpeta de spam. Si ya estás suscrito, no recibirás otro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="Celeste" decoding="async" onerror="this.remove()">
       <p class="about">Ayuda a Madeline a sobrevivir a los demonios de su interior en su viaje hasta la cima de la montaña Celeste, en este ajustadísimo juego de plataformas obra de los creadores de TowerFall. Enfréntate a cientos de desafíos diseñados a mano, desvela retorcidos secretos y reconstruye el misterio de la montaña.</p>
       <p class="by">De Maddy Makes Games. Descripción de Epic Games Store.</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

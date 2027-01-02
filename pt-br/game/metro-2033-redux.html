@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Metro 2033 Redux está grátis na Epic Games?</h1>
       <p class="answer"><strong>Agora não.</strong> A Epic já deu Metro 2033 Redux de graça 2 vezes, a última em 22 – 23 de dez. de 2020.</p>
+      <div class="signup signup-top">
+        <p><strong>Quer saber quando ele ficar grátis de novo?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Inscreva-se no Epic Free Games Mail">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deixe em branco</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Inscrever-se</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Aceito receber e-mails, sabendo que posso cancelar a inscrição facilmente a qualquer momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Não funcionou. Um bloqueador de anúncios pode estar impedindo: tente desativá-lo neste site ou
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">me mande um e-mail</a>
+                  que eu te adiciono.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Quase lá! Confira seu e-mail.</strong></p>
+              <p>Enviamos um link de confirmação para <strong data-email></strong>. Clique nele para começar a receber jogos grátis.</p>
+              <p class="backup-small">Não encontrou? Confira a pasta de spam. Se você já está inscrito, não vai receber outro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg" alt="Metro 2033 Redux" decoding="async" onerror="this.remove()">
       <p class="about">Em 2013, o mundo foi devastado por um evento apocalíptico, aniquilando quase toda a humanidade e transformando a superfície terrestre em um deserto tóxico. Alguns sobreviventes se refugiaram nas profundezas do metrô de Moscou e a civilização humana entrou em uma nova idade das trevas. O ano é 2033.</p>
       <p class="by">De 4A Games, publicado por Deep Silver. Descrição da Epic Games Store.</p>
@@ -284,5 +317,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

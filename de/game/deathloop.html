@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Ist DEATHLOOP bei Epic Games gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> Epic hat DEATHLOOP schon 2-mal verschenkt, zuletzt 25.–26. Dez. 2026.</p>
+      <div class="signup signup-top">
+        <p><strong>Willst du wissen, wann es wieder gratis ist?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für Epic Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93?h=299&amp;w=640&amp;resize=1" alt="DEATHLOOP" decoding="async" onerror="this.remove()">
       <p class="about">DEATHLOOP ist ein innovativer Next-Gen-FPS von Arkane Lyon, den preisgekrönten Machern von Dishonored. In DEATHLOOP sehen sich zwei rivalisierende Assassinen auf der Insel Blackreef in einer Zeitschleife, einem Loop, gefangen und sind dazu verdammt, den gleichen Tag bis in alle Ewigkeit wieder und wieder zu durchleben.</p>
       <p class="by">Von Arkane Studios, veröffentlicht von Bethesda Softworks. Beschreibung aus dem Epic Games Store.</p>
@@ -284,5 +317,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

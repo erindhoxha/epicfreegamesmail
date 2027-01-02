@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Yooka-Laylee and the Impossible Lair está grátis na Epic Games?</h1>
       <p class="answer"><strong>Agora não.</strong> A Epic já deu Yooka-Laylee and the Impossible Lair de graça 2 vezes, a última em 3 – 10 de fev. de 2022.</p>
+      <div class="signup signup-top">
+        <p><strong>Quer saber quando ele ficar grátis de novo?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Inscreva-se no Epic Free Games Mail">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deixe em branco</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Inscrever-se</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Aceito receber e-mails, sabendo que posso cancelar a inscrição facilmente a qualquer momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Não funcionou. Um bloqueador de anúncios pode estar impedindo: tente desativá-lo neste site ou
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">me mande um e-mail</a>
+                  que eu te adiciono.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Quase lá! Confira seu e-mail.</strong></p>
+              <p>Enviamos um link de confirmação para <strong data-email></strong>. Clique nele para começar a receber jogos grátis.</p>
+              <p class="backup-small">Não encontrou? Confira a pasta de spam. Se você já está inscrito, não vai receber outro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846870/header.jpg" alt="Yooka-Laylee and the Impossible Lair" decoding="async" onerror="this.remove()">
       <p class="about">Yooka-Laylee and the Impossible Lair é uma aventura de plataforma totalmente nova de alguns dos principais talentos criativos por trás de “Donkey Kong Country”. Com seu arqui-inimigo Capital B planejando o mal, a dupla de amigos precisa entrar em ação mais uma vez para salvar o dia!</p>
       <p class="by">De Playtonic Games Ltd., publicado por Team17 Digital Ltd. Descrição da Epic Games Store.</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

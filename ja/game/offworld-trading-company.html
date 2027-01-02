@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Offworld Trading Company は Epic で無料？</h1>
       <p class="answer"><strong>いまは無料ではありません。</strong>Epic は Offworld Trading Company を2回無料配布しました。最近は2021年7月15日～7月22日です。</p>
+      <div class="signup signup-top">
+        <p><strong>また無料になったら知りたいですか？</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Epic Free Games Mail に登録">
+              <label for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">空欄のままにしてください</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="送信中…">登録する</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                メールの受信に同意します。いつでも簡単に配信を停止できることを理解しています。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  うまくいきませんでした。広告ブロッカーが原因かもしれません。このサイトでオフにするか、
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">メールでご連絡ください</a>
+                  。こちらで登録します。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>あと少しです！メールを確認してください。</strong></p>
+              <p>確認用リンクを次のアドレスに送信しました： <strong data-email></strong>. リンクをクリックすると、無料ゲームのお知らせが始まります。</p>
+              <p class="backup-small">見つかりませんか？迷惑メールフォルダを確認してください。すでに登録済みの場合は届きません。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271240/header.jpg" alt="Offworld Trading Company" decoding="async" onerror="this.remove()">
       <p class="about">火星がコロニーになった。地球で最も偉大な企業家が、この新しい市場を支配するため闘う。Civilization IVのトップデザイナーであるソレン・ジョンソン氏による、このペースの速い経済RTSゲームで、競争が日々激しくなっている。</p>
       <p class="by">開発：Mohawk Games、販売：Stardock Entertainment. 説明は Epic Games Store より。</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

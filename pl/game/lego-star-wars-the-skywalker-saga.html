@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>Czy LEGO Star Wars: The Skywalker Saga jest za darmo w Epic Games?</h1>
       <p class="answer"><strong>Teraz nie.</strong> Epic rozdało LEGO Star Wars: The Skywalker Saga 2 razy, ostatnio 4–5 maj 2025.</p>
+      <div class="signup signup-top">
+        <p><strong>Chcesz wiedzieć, kiedy znów będzie za darmo?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Zapisz się do Epic Free Games Mail">
+              <label for="email">Adres e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Zostaw puste</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wysyłanie…">Zapisz się</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Zgadzam się na otrzymywanie maili i wiem, że w każdej chwili mogę łatwo zrezygnować.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Nie udało się. Może blokuje to bloker reklam: spróbuj go wyłączyć na tej stronie albo
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">napisz do mnie</a>
+                  , a dodam cię ręcznie.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Prawie gotowe! Sprawdź skrzynkę.</strong></p>
+              <p>Wysłaliśmy link potwierdzający na adres <strong data-email></strong>. Kliknij go, żeby zacząć dostawać darmowe gry.</p>
+              <p class="backup-small">Nie możesz znaleźć? Sprawdź folder spam. Jeśli już jesteś zapisany, nie dostaniesz kolejnego.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/header.jpg" alt="LEGO Star Wars: The Skywalker Saga" decoding="async" onerror="this.remove()">
       <p class="about">Zagraj we wszystkie dziewięć filmów sagi Skywalkerów w grze, jakiej jeszcze nie było. Ponad 300 grywalnych postaci, przeszło 100 pojazdów i 23 planety do odkrycia – odległa galaktyka nigdy nie była tak fajna! Zawiera klasyczną i grywalną postać Obi-Wana Kenobiego</p>
       <p class="by">Twórca: TT Games, wydawca: Warner Bros. Games. Opis z Epic Games Store.</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

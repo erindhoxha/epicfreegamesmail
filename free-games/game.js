@@ -98,6 +98,8 @@ function structuredData(page, url, title, description, storeUrl, about, lang = "
 }
 
 const GAME_STYLE = `<style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -157,7 +159,8 @@ function card(p, info, now, lang = "en") {
 }
 
 // In English or another language (game-i18n.js), at /<prefix>/game/<slug>.
-function render(page, pages, now, linkYears, info = {}, lang = "en") {
+// form: the signup form in this language (build.js signupForm), shown right under the answer.
+function render(page, pages, now, linkYears, info = {}, lang = "en", form = "") {
   const t = i18n.LANGS[lang];
   const w = G[lang];
   const name = clean(page.title);
@@ -208,6 +211,7 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     ${STYLE}
     ${GAME_STYLE}
     ${structuredData(page, url, title, description, store, about, lang)}
@@ -226,7 +230,11 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
     </nav>
     <main>
       <h1>${esc(w.h1(name))}</h1>
-      ${answer(page, now, lang)}
+      ${answer(page, now, lang)}${form ? `
+      <div class="signup signup-top">
+        <p><strong>${esc(w.signupTitle)}</strong></p>
+        ${form}
+      </div>` : ""}
       ${image ? `<img class="hero" src="${esc(resized(image, 640))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
       ${about ? `<p class="about"${text.english ? ' lang="en"' : ""}>${esc(text.text)}</p>
       <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from[about.source === "steam" ? "steam" : "epic"])}</p>` : ""}
@@ -266,6 +274,7 @@ function render(page, pages, now, linkYears, info = {}, lang = "en") {
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>
 `;

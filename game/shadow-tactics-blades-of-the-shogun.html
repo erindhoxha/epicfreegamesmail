@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,37 @@
     <main>
       <h1>Is Shadow Tactics: Blades of the Shogun free on Epic Games?</h1>
       <p class="answer"><strong>Not right now.</strong> Epic has given Shadow Tactics: Blades of the Shogun away for free twice, most recently Nov 10 – Nov 17, 2022.</p>
+      <div class="signup signup-top">
+        <p><strong>Want to know when it&#39;s free again?</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Sign up for Epic Free Games Mail">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button>Sign up</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                I agree to receive emails, with the understanding that I may easily opt-out of these communications at
+                any time after signing up.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  That didn't work. An ad blocker may be stopping it: try turning it off for this site, or
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">email me</a>
+                  and I'll add you.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Almost done! Check your email.</strong></p>
+              <p>We've sent a confirmation link to <strong data-email></strong>. Click it to start getting free games.</p>
+              <p class="backup-small">Can't find it? Check your spam folder. If you're already signed up, you won't get one.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418240/header.jpg" alt="Shadow Tactics: Blades of the Shogun" decoding="async" onerror="this.remove()">
       <p class="about">Shadow Tactics is a hardcore tactical stealth game set in Japan around the Edo period. A new Shogun seizes power over Japan and enforces nationwide peace. He recruits five specialists with extraordinary skills for assassination, sabotage and espionage.</p>
       <p class="by">By Mimimi Games, published by Daedalic Entertainment. Description from the Epic Games Store.</p>
@@ -285,5 +319,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

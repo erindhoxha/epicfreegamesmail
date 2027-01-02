@@ -233,9 +233,20 @@ function updateSitemap(now, newestYear, allYears) {
 // one, and lists them in the sitemap. A game page's date is the day its latest giveaway began,
 // so it only changes when the game is given away again.
 const GAME_DIR = path.join(ROOT, "game");
+// The signup form from index.html (the one shown when Mailjet's is blocked), in a language: the
+// same swaps as the translated home pages (H[lang].page). The game pages show it under the answer.
+function signupForm(lang) {
+  const block = fs.readFileSync(INDEX, "utf8").match(/<div id="backup" hidden>[\s\S]*?<\/div>\s*(?=<script src="\/signup\.js")/)?.[0];
+  if (!block) throw new Error("signup form (#backup) missing from index.html");
+  let html = block.trim();
+  if (lang !== "en") for (const [key, text] of Object.entries(H.en.page)) html = html.replace(phrase(text), () => H[lang].page[key]);
+  return html;
+}
+
 function writeGamePages(games, now, allYears, info) {
   const pages = gamePages(games);
   // English in game/, the other languages in <prefix>/game/ (es/game/alien-isolation.html).
+  const forms = Object.fromEntries(i18n.CODES.map((c) => [c, signupForm(c)]));
   for (const code of i18n.CODES) {
     const dir = path.join(ROOT, i18n.LANGS[code].prefix.slice(1), "game");
     fs.mkdirSync(dir, { recursive: true });
@@ -243,7 +254,7 @@ function writeGamePages(games, now, allYears, info) {
     for (const page of pages.values()) {
       const file = `${page.slug}.html`;
       keep.add(file);
-      fs.writeFileSync(path.join(dir, file), game.render(page, pages, now, allYears, info, code));
+      fs.writeFileSync(path.join(dir, file), game.render(page, pages, now, allYears, info, code, forms[code]));
     }
     for (const file of fs.readdirSync(dir)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(dir, file));
   }

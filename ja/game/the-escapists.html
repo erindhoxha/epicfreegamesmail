@@ -36,6 +36,7 @@
     <meta name="theme-color" content="#0E1424" />
     <meta name="robots" content="index, follow" />
     <link href="/styles/nav.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <style>
       /* Navy, the same as the email's dark mode (email-v2/template.js). */
       :root {
@@ -143,6 +144,8 @@
       [dir="rtl"] .month summary::after { margin: 0 6px 0 4px; }
     </style>
     <style>
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .answer { margin: 0 0 12px; color: var(--ink); font-size: 18px; }
       .answer strong { color: #fff; }
       .hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: var(--raised); object-fit: cover; }
@@ -196,6 +199,36 @@
     <main>
       <h1>The Escapists は Epic で無料？</h1>
       <p class="answer"><strong>いまは無料ではありません。</strong>Epic は The Escapists を2回無料配布しました。最近は2021年9月23日～9月30日です。</p>
+      <div class="signup signup-top">
+        <p><strong>また無料になったら知りたいですか？</strong></p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Epic Free Games Mail に登録">
+              <label for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">空欄のままにしてください</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="送信中…">登録する</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                メールの受信に同意します。いつでも簡単に配信を停止できることを理解しています。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  うまくいきませんでした。広告ブロッカーが原因かもしれません。このサイトでオフにするか、
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20Epic%20Free%20Games%20Mail">メールでご連絡ください</a>
+                  。こちらで登録します。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>あと少しです！メールを確認してください。</strong></p>
+              <p>確認用リンクを次のアドレスに送信しました： <strong data-email></strong>. リンクをクリックすると、無料ゲームのお知らせが始まります。</p>
+              <p class="backup-small">見つかりませんか？迷惑メールフォルダを確認してください。すでに登録済みの場合は届きません。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298630/header.jpg" alt="The Escapists" decoding="async" onerror="this.remove()">
       <p class="about">刑務所に舞い戻ってしまった君の唯一の望みは、あらゆる手段を使い、策略を練って脱獄に成功することだ。どのような方法を採るかは君次第！たとえば、刑務所で暴動を起こしてみては？あるいは、刑務所の壁の真下にトンネルを掘るのは？それとも、看守の制服を盗んで、紛れて逃げるというのもアリかも？</p>
       <p class="by">開発：Mouldy Toof Studios、販売：Team17 Digital Limited. 説明は Epic Games Store より。</p>
@@ -285,5 +318,6 @@
         document.querySelector("[data-after]").hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>
